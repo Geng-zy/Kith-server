@@ -22,36 +22,36 @@
 
 | 批次号 | 模块主题 | 文件数 | 总行数 | 审计状态 |
 | :--- | :--- | ---: | ---: | :--- |
-| B001 | 根配置与工程治理（1/2） | 10 | 1,025 | 讨论中 |
-| B002 | 根配置与工程治理（2/2） | 4 | 389 | 讨论中 |
+| B001 | 根配置与工程治理（1/2） | 10 | 1,025 | 已定案 |
+| B002 | 根配置与工程治理（2/2） | 4 | 389 | 已定案 |
 | B003 | 历史变更日志（超 2,000 行单文件：CHANGELOG.md） | 1 | 3,460 | 已定案 |
-| B004 | 旧仓核心设计/架构文档（1/2） | 8 | 1,626 | 讨论中 |
-| B005 | 旧仓核心设计/架构文档（2/2） | 2 | 1,506 | 讨论中 |
+| B004 | 旧仓核心设计/架构文档（1/2） | 8 | 1,626 | 已定案 |
+| B005 | 旧仓核心设计/架构文档（2/2） | 2 | 1,506 | 已定案 |
 | B006 | 旧仓验收日志（超 2,000 行单文件：docs/ACCEPTANCE-LOG.md） | 1 | 6,083 | 已定案 |
-| B007 | 领域 TypeScript 契约与主入口/人格模板（1/2） | 9 | 750 | 讨论中 |
-| B008 | 领域 TypeScript 契约与主入口/人格模板（2/2） | 4 | 1,110 | 讨论中 |
-| B009 | 核心层：配置系统与归一化 | 8 | 1,933 | 讨论中 |
-| B010 | 核心层：备份、归档与原子恢复（1/2） | 7 | 1,495 | 讨论中 |
-| B011 | 核心层：备份、归档与原子恢复（2/2） | 4 | 556 | 讨论中 |
-| B012 | 核心层：权限、群策略、时钟与日历 | 9 | 1,409 | 讨论中 |
-| B013 | 核心层：LLM/网络/媒体与运行环境工具（1/4） | 10 | 1,187 | 讨论中 |
-| B014 | 核心层：LLM/网络/媒体与运行环境工具（2/4） | 9 | 1,675 | 讨论中 |
-| B015 | 核心层：LLM/网络/媒体与运行环境工具（3/4） | 9 | 1,379 | 讨论中 |
-| B016 | 核心层：LLM/网络/媒体与运行环境工具（4/4） | 4 | 822 | 讨论中 |
-| B017 | 安全与防泄漏核心（security） | 8 | 1,654 | 讨论中 |
-| B018 | 宿主适配与生命周期（host）（1/2） | 9 | 1,895 | 讨论中 |
-| B019 | 宿主适配与生命周期（host）（2/2） | 10 | 1,186 | 讨论中 |
-| B020 | 用户扩展引擎（extensions） | 4 | 1,111 | 讨论中 |
-| B021 | 对话中枢：Hub 组合与运行时控制（1/2） | 5 | 1,116 | 未读 |
-| B022 | 对话中枢：Hub 组合与运行时控制（2/2） | 2 | 1,103 | 未读 |
-| B023 | 对话中枢：入站门禁、命令与注意力 | 8 | 1,499 | 未读 |
-| B024 | 对话中枢：去人机味与回复风格/流水 | 10 | 1,302 | 未读 |
-| B025 | 对话中枢：出站投递与文件/媒体发送 | 9 | 721 | 未读 |
-| B026 | 对话中枢：会话挂载、恢复与子任务调度（1/2） | 10 | 1,071 | 未读 |
-| B027 | 对话中枢：会话挂载、恢复与子任务调度（2/2） | 6 | 806 | 未读 |
-| B028 | 对话中枢：群聊上下文、引用与视觉记忆辅助（1/3） | 10 | 789 | 未读 |
-| B029 | 对话中枢：群聊上下文、引用与视觉记忆辅助（2/3） | 10 | 804 | 未读 |
-| B030 | 对话中枢：群聊上下文、引用与视觉记忆辅助（3/3） | 9 | 1,100 | 未读 |
+| B007 | 领域 TypeScript 契约与主入口/人格模板（1/2） | 9 | 750 | 已定案 |
+| B008 | 领域 TypeScript 契约与主入口/人格模板（2/2） | 4 | 1,110 | 已定案 |
+| B009 | 核心层：配置系统与归一化 | 8 | 1,933 | 已定案 |
+| B010 | 核心层：备份、归档与原子恢复（1/2） | 7 | 1,495 | 已定案 |
+| B011 | 核心层：备份、归档与原子恢复（2/2） | 4 | 556 | 已定案 |
+| B012 | 核心层：权限、群策略、时钟与日历 | 9 | 1,409 | 已定案 |
+| B013 | 核心层：LLM/网络/媒体与运行环境工具（1/4） | 10 | 1,187 | 已定案 |
+| B014 | 核心层：LLM/网络/媒体与运行环境工具（2/4） | 9 | 1,675 | 已定案 |
+| B015 | 核心层：LLM/网络/媒体与运行环境工具（3/4） | 9 | 1,379 | 已定案 |
+| B016 | 核心层：LLM/网络/媒体与运行环境工具（4/4） | 4 | 822 | 已定案 |
+| B017 | 安全与防泄漏核心（security） | 8 | 1,654 | 已定案 |
+| B018 | 宿主适配与生命周期（host）（1/2） | 9 | 1,895 | 已定案 |
+| B019 | 宿主适配与生命周期（host）（2/2） | 10 | 1,186 | 已定案 |
+| B020 | 用户扩展引擎（extensions） | 4 | 1,111 | 已定案 |
+| B021 | 对话中枢：Hub 组合与运行时控制（1/2） | 5 | 1,116 | 讨论中 |
+| B022 | 对话中枢：Hub 组合与运行时控制（2/2） | 2 | 1,103 | 讨论中 |
+| B023 | 对话中枢：入站门禁、命令与注意力 | 8 | 1,499 | 讨论中 |
+| B024 | 对话中枢：去人机味与回复风格/流水 | 10 | 1,302 | 讨论中 |
+| B025 | 对话中枢：出站投递与文件/媒体发送 | 9 | 721 | 讨论中 |
+| B026 | 对话中枢：会话挂载、恢复与子任务调度（1/2） | 10 | 1,071 | 讨论中 |
+| B027 | 对话中枢：会话挂载、恢复与子任务调度（2/2） | 6 | 806 | 讨论中 |
+| B028 | 对话中枢：群聊上下文、引用与视觉记忆辅助（1/3） | 10 | 789 | 讨论中 |
+| B029 | 对话中枢：群聊上下文、引用与视觉记忆辅助（2/3） | 10 | 804 | 讨论中 |
+| B030 | 对话中枢：群聊上下文、引用与视觉记忆辅助（3/3） | 9 | 1,100 | 讨论中 |
 | B031 | IM 通道：通用桥接与共享原语（1/2） | 7 | 1,085 | 未读 |
 | B032 | IM 通道：通用桥接与共享原语（2/2） | 4 | 1,056 | 未读 |
 | B033 | IM 通道：多平台适配器（Telegram/飞书/钉钉/企微/微信/QQBot）（1/2） | 4 | 1,626 | 未读 |
@@ -103,8 +103,8 @@
 | B079 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（1/2） | 6 | 1,464 | 未读 |
 | B080 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（2/2） | 4 | 1,025 | 未读 |
 | B081 | 旧版前端样式表（依红线严禁参考，仅记录留档） | 6 | 1,481 | 已定案 |
-| B082 | 工程构建、回放与验收脚本（scripts）（1/2） | 6 | 285 | 未读 |
-| B083 | 工程构建、回放与验收脚本（scripts）（2/2） | 5 | 1,459 | 未读 |
+| B082 | 工程构建、回放与验收脚本（scripts）（1/2） | 6 | 285 | 已定案 |
+| B083 | 工程构建、回放与验收脚本（scripts）（2/2） | 5 | 1,459 | 已定案 |
 | B084 | 旧版 UI 基线夹具（api-fixtures.json）（超 2,000 行单文件：docs/ui-baseline/api-fixtures.json） | 1 | 12,422 | 已定案 |
 | B085 | 旧版 UI 基线元信息与历史分批审计清单（docs/repo-audit）（1/7） | 10 | 275 | 已定案 |
 | B086 | 旧版 UI 基线元信息与历史分批审计清单（docs/repo-audit）（2/7） | 10 | 152 | 已定案 |
@@ -156,215 +156,215 @@
 
 | 批次 | 文件路径 | 行数 | 模块/职责 | 状态 | 结论摘要 |
 | :--- | :--- | ---: | :--- | :--- | :--- |
-| B001 | `.dependency-cruiser.cjs` | 170 | 旧仓模块依赖边界检查规则 | 讨论中 | 全仓DAG零循环与跨层禁令 |
-| B001 | `.github/workflows/pr-check.yml` | 134 | GitHub Actions CI 工作流（pr-check.yml） | 讨论中 | 双平台CI清单构建打包门禁 |
-| B001 | `.github/workflows/release.yml` | 111 | GitHub Actions CI 工作流（release.yml） | 讨论中 | Tag发版校验与SHA256发布 |
-| B001 | `.gitignore` | 11 | 旧仓 Git 忽略规则 | 讨论中 | 忽略依赖日志缓存与打包产物 |
-| B001 | `.oxlintrc.json` | 17 | 旧仓 Oxlint 静态检查配置 | 讨论中 | ES2024零警告Lint配置 |
-| B001 | `AGENTS.md` | 48 | Kith（kith-mac） — Agent 工作指南 | 讨论中 | 旧仓Agent路由与硬约束 |
-| B001 | `LICENSE` | 21 | 旧仓开源许可证声明 | 讨论中 | MIT开源许可证声明 |
-| B001 | `README.md` | 255 | Kith for macOS | 讨论中 | 8平台心智多模态中文总览 |
-| B001 | `README_EN.md` | 194 | Kith for macOS | 讨论中 | 8平台心智多模态英文总览 |
-| B001 | `THIRD-PARTY-NOTICES.md` | 64 | 第三方组件署名与许可（THIRD-PARTY NOTICES） | 讨论中 | 第三方素材模型与组件许可声明 |
-| B002 | `cordis.patch.yml` | 239 | Kith —— DSH bundle patch（插件自带的挂载声明） | 讨论中 | DSH五套预设挂载声明 |
-| B002 | `package.json` | 101 | 旧仓 Node 包清单与脚本定义 | 讨论中 | 零运行依赖配置与发布白名单 |
-| B002 | `tsconfig.client.json` | 17 | TypeScript 编译配置（tsconfig.client.json） | 讨论中 | 前端严格TS无隐式any配置 |
-| B002 | `tsconfig.json` | 32 | TypeScript 编译配置（tsconfig.json） | 讨论中 | 全仓严格TS类型检查配置 |
+| B001 | `.dependency-cruiser.cjs` | 170 | 旧仓模块依赖边界检查规则 | 已定案 | 全仓DAG零循环与跨层禁令（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `.github/workflows/pr-check.yml` | 134 | GitHub Actions CI 工作流（pr-check.yml） | 已定案 | 双平台CI清单构建打包门禁（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `.github/workflows/release.yml` | 111 | GitHub Actions CI 工作流（release.yml） | 已定案 | Tag发版校验与SHA256发布（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `.gitignore` | 11 | 旧仓 Git 忽略规则 | 已定案 | 忽略依赖日志缓存与打包产物（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `.oxlintrc.json` | 17 | 旧仓 Oxlint 静态检查配置 | 已定案 | ES2024零警告Lint配置（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `AGENTS.md` | 48 | Kith（kith-mac） — Agent 工作指南 | 已定案 | 旧仓Agent路由与硬约束（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `LICENSE` | 21 | 旧仓开源许可证声明 | 已定案 | MIT开源许可证声明（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `README.md` | 255 | Kith for macOS | 已定案 | 8平台心智多模态中文总览（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `README_EN.md` | 194 | Kith for macOS | 已定案 | 8平台心智多模态英文总览（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B001 | `THIRD-PARTY-NOTICES.md` | 64 | 第三方组件署名与许可（THIRD-PARTY NOTICES） | 已定案 | 第三方素材模型与组件许可声明（保留DAG/CI/脱敏理念；废弃JS栈与NC素材） |
+| B002 | `cordis.patch.yml` | 239 | Kith —— DSH bundle patch（插件自带的挂载声明） | 已定案 | DSH五套预设挂载声明（废弃DSH/Cordis/Node配置） |
+| B002 | `package.json` | 101 | 旧仓 Node 包清单与脚本定义 | 已定案 | 零运行依赖配置与发布白名单（废弃DSH/Cordis/Node配置） |
+| B002 | `tsconfig.client.json` | 17 | TypeScript 编译配置（tsconfig.client.json） | 已定案 | 前端严格TS无隐式any配置（废弃DSH/Cordis/Node配置） |
+| B002 | `tsconfig.json` | 32 | TypeScript 编译配置（tsconfig.json） | 已定案 | 全仓严格TS类型检查配置（废弃DSH/Cordis/Node配置） |
 | B003 | `CHANGELOG.md` | 3460 | 更新记录 | 已定案 | 跳过非业务历史资产（全量原生零债务重写，疑点时定向回查） |
-| B004 | `docs/DESIGN.md` | 34 | 设计要点与实现取舍 | 讨论中 | 人设记忆群聊与媒体设计取舍 |
-| B004 | `docs/EXTERNAL-ACCEPTANCE.md` | 72 | 外部验收清单 | 讨论中 | 8类真机账号硬件外部验收清单 |
-| B004 | `docs/FEATURES-AND-IMPLEMENTATION.md` | 88 | Kith for macOS 功能与实现 | 讨论中 | 工作台与全功能源码映射索引 |
-| B004 | `docs/HOST-COMPAT.md` | 72 | 宿主兼容判定（DSH 0.2.2-rc.3） | 讨论中 | DSH宿主符号兼容逐项核验 |
-| B004 | `docs/MODULE-TUTORIAL.md` | 120 | 为 Kith for macOS 编写模块 | 讨论中 | 旧模块开发发布与子代理红线 |
-| B004 | `docs/OVERLAP-AUDIT.md` | 44 | 与 DSH 的能力重叠审计 | 讨论中 | 与DSH宿主能力重叠去留审计 |
-| B004 | `docs/REFACTOR-PLAN.md` | 165 | Kith 重构总纲（目标架构 · 审计口径 · 批次计划） | 讨论中 | 分层架构深模块与分批重构总纲 |
-| B004 | `docs/REPO-INVENTORY.md` | 1031 | 全仓清单与审计结论 | 讨论中 | 1003文件全仓审计事实清单 |
-| B005 | `docs/SESSION-HANDOFF.md` | 1309 | Kith macOS 新会话交接 | 讨论中 | 旧仓交接部署发版排障与坑点 |
-| B005 | `docs/USER-MANUAL.md` | 197 | Kith for macOS 使用手册 | 讨论中 | 功能配置心智规则与排障手册 |
+| B004 | `docs/DESIGN.md` | 34 | 设计要点与实现取舍 | 已定案 | 人设记忆群聊与媒体设计取舍（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/EXTERNAL-ACCEPTANCE.md` | 72 | 外部验收清单 | 已定案 | 8类真机账号硬件外部验收清单（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/FEATURES-AND-IMPLEMENTATION.md` | 88 | Kith for macOS 功能与实现 | 已定案 | 工作台与全功能源码映射索引（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/HOST-COMPAT.md` | 72 | 宿主兼容判定（DSH 0.2.2-rc.3） | 已定案 | DSH宿主符号兼容逐项核验（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/MODULE-TUTORIAL.md` | 120 | 为 Kith for macOS 编写模块 | 已定案 | 旧模块开发发布与子代理红线（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/OVERLAP-AUDIT.md` | 44 | 与 DSH 的能力重叠审计 | 已定案 | 与DSH宿主能力重叠去留审计（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/REFACTOR-PLAN.md` | 165 | Kith 重构总纲（目标架构 · 审计口径 · 批次计划） | 已定案 | 分层架构深模块与分批重构总纲（吸收验收/防坑规则；废弃DSH文档） |
+| B004 | `docs/REPO-INVENTORY.md` | 1031 | 全仓清单与审计结论 | 已定案 | 1003文件全仓审计事实清单（吸收验收/防坑规则；废弃DSH文档） |
+| B005 | `docs/SESSION-HANDOFF.md` | 1309 | Kith macOS 新会话交接 | 已定案 | 旧仓交接部署发版排障与坑点（精简入v1.0/v1.1；吸收静音WAV防坑） |
+| B005 | `docs/USER-MANUAL.md` | 197 | Kith for macOS 使用手册 | 已定案 | 功能配置心智规则与排障手册（精简入v1.0/v1.1；吸收静音WAV防坑） |
 | B006 | `docs/ACCEPTANCE-LOG.md` | 6083 | 验收记录（每批四类证据） | 已定案 | 跳过非业务历史资产（全量原生零债务重写，疑点时定向回查） |
-| B007 | `personas/dafeiyu.md` | 87 | 示例角色设定模板（dafeiyu.md） | 讨论中 | 默认角色人格卡与真人打字范例 |
-| B007 | `src/integration/README.md` | 22 | 宿主工具接缝（integration） | 讨论中 | DSH宿主工具探测接缝说明 |
-| B007 | `src/integration/host-tools.js` | 88 | 宿主全局工具的发现与探测。 | 讨论中 | 宿主全局工具名多级探测与兜底 |
-| B007 | `src/panel/route-kit.js` | 35 | 面板路由的共享小工具。 | 讨论中 | 面板路由统一回执与心智注入壳 |
-| B007 | `src/persona/personas.js` | 174 | 人格卡：Markdown 文件（可带 --- 头），放在 ~/.dsh/plugins-data/kith/personas/。 | 讨论中 | 人格卡加载校验与动态规则拼装 |
-| B007 | `src/tools/tools.js` | 2 | 兼容出口：工具定义已下沉至 core/tools.js。 | 讨论中 | 工具定义历史兼容转发出口 |
-| B007 | `types/dsh-host.d.ts` | 94 | 领域 TypeScript 类型契约（dsh-host.d.ts） | 讨论中 | DSH宿主UI与服务类型声明 |
-| B007 | `types/kith-channels.d.ts` | 73 | Channels domain TypeScript contracts (Phase 1-C2) | 讨论中 | 多渠道统一接口与能力协商契约 |
-| B007 | `types/kith-chat.d.ts` | 175 | Chat domain shared types (expanded in Phase 1-C2 Task 3) | 讨论中 | 对话枢纽配置与入站调度契约 |
-| B008 | `types/kith-core.d.ts` | 333 | Core & Security & Persona & Integration domain TypeScript contracts  | 讨论中 | 核心配置模型与运行环境契约 |
-| B008 | `types/kith-extensions.d.ts` | 189 | 用户扩展引擎（src/extensions/）共享 TypeScript 契约（M5-C1） | 讨论中 | 权限化扩展与TOFU信任契约 |
-| B008 | `types/kith-features.d.ts` | 388 | Kith 内置能力（Built-in Features）公共类型声明。 | 讨论中 | 内置能力总线与事件心智契约 |
-| B008 | `types/kith-mind.d.ts` | 200 | Mind & Mind-Adapter domain TypeScript contracts (Phase 1-C2) | 讨论中 | 心智记忆线索与视觉记忆契约 |
-| B009 | `src/core/config-defaults.js` | 365 | 插件配置的默认值表（纯数据，不读写文件）。 | 讨论中 | 全量功能配置默认值定义表 |
-| B009 | `src/core/config-normalize-chat.js` | 260 | 配置归一化子模块（群聊策略、对话/心智迁移、云备份、内置模块与桥接）。 | 讨论中 | 群聊对话心智备份与扩展归一化 |
-| B009 | `src/core/config-normalize-media.js` | 365 | 配置归一化子模块（语音/TTS/ASR、表情、日记、空间互动、本地模型、生图与翻唱）。 | 讨论中 | 音视频表情日记生图翻唱归一化 |
-| B009 | `src/core/config-normalize.js` | 294 | 配置归一化：把「手改过的 / 旧版本留下的 / 面板刚提交的」原始对象整理成当前形状。 | 讨论中 | 核心平台安全成本配置主归一化 |
-| B009 | `src/core/config.js` | 303 | 插件配置的对外门面：读数、存数、对外公开、面板合并。 | 讨论中 | 配置读写密钥脱敏与端点防泄露 |
-| B009 | `src/core/local-image-schema.js` | 101 | 本地生图配置的共享枚举白名单与纯输入校验（置于 core 层，供 config-normalize-media、config 与 fea | 讨论中 | 本地生图枚举与路径安全校验 |
-| B009 | `src/core/store.js` | 140 | 数据目录、JSON 读写（UTF-8 无 BOM、先写临时文件再改名）。 | 讨论中 | 原子写盘严格读档与权限收紧 |
-| B009 | `src/core/workspace-move.js` | 105 | 工作区搬家：DSH 把会话路径写在日志头、工作区表和缓存里，没有改路径的接口，运行中也不能动这些文件。 | 讨论中 | 工作区事务化搬家校验与回滚 |
-| B010 | `src/core/backup-fs.js` | 161 | 备份的路径安全层：所有落盘动作都经过这里。 | 讨论中 | 备份路径防穿越与事务回滚原语 |
-| B010 | `src/core/backup-pack.js` | 262 | 备份归档生成与校验：安全遍历数据目录/DSH 会话、写入 ZIP + 清单，并做只读完整性检验。 | 讨论中 | 流式打包校验与原子发布归档 |
-| B010 | `src/core/backup-policy.js` | 250 | 备份策略、文件名校验、本地保留与恢复状态查询（纯路径/清单策略，不执行打包与落盘替换）。 | 讨论中 | 备份过滤策略与留底清理规则 |
-| B010 | `src/core/backup-publish.js` | 101 | 恢复的发布事务：把暂存好的 .restore 换上去，换失败就回滚，进程中途死掉也能在下次启动时收拾。 | 讨论中 | 恢复暂存日志化发布与断电恢复 |
-| B010 | `src/core/backup-push.js` | 309 | 云备份推送：把 backups/ 里最新的备份 zip 推到 Gitee 私有仓库，按保留份数清旧的。 | 讨论中 | Gitee私有仓分卷云备份 |
-| B010 | `src/core/backup-restore.js` | 364 | 恢复暂存与重启前原子替换：解包校验至 .restore/、启动期替换数据与会话、回滚留底及延期会话迁移。 | 讨论中 | 两阶段暂存与重启前原子恢复 |
-| B010 | `src/core/backup-shared.js` | 48 | 云备份里「多个后端都要用」的东西：测试钩子、令牌打码、保留计划、文件名规则。 | 讨论中 | 云备份共享脱敏校验与淘汰计划 |
-| B011 | `src/core/backup-webdav.js` | 189 | 云备份的 WebDAV 后端：设置校验、建文件夹、列目录、下载、上传。 | 讨论中 | WebDAV云备份同步与恢复 |
-| B011 | `src/core/backup-zip.js` | 215 | 备份用的 ZIP 编解码（写头 / 读目录 / 边解压边校验）。 | 讨论中 | 流式安全ZIP编解码与防爆仓 |
-| B011 | `src/core/backup.js` | 30 | 一键备份公开门面：聚合并再导出策略与保留（backup-policy）、打包与校验（backup-pack）、暂存与恢复（backup- | 讨论中 | 本地备份与恢复公开门面汇总 |
-| B011 | `src/core/zip.js` | 122 | 极简 zip 读取：只支持「不压缩」和「deflate」两种（几乎所有 zip 都是这两种），够导入模型用。 | 讨论中 | 双安全级别内存ZIP读取器 |
-| B012 | `src/core/access.js` | 149 | 谁能跟她说话、她在每个会话里有多大权限。纯函数。 | 讨论中 | 多平台白名单与分级工具权限 |
-| B012 | `src/core/chat-model.js` | 73 | 按聊天选模型：管理员在面板 / 配置里指定「哪个私聊、哪个群、所有私聊、所有群」各用哪个模型。纯函数。 | 讨论中 | 按会话分级指定模型与思考深度 |
-| B012 | `src/core/chinese-calendar.js` | 360 | 中国传统节日、常见公历节日与 24 节气（零运行时依赖：Jean Meeus 太阳视黄经定气算法 + Node 24 内置 Intl 农 | 讨论中 | 零依赖农历传统节日与24节气 |
-| B012 | `src/core/clock.js` | 304 | 时间：取系统时间，按她自己的时区换算成当地的日期、时刻、星期。 | 讨论中 | 角色独立时区时钟与口语时段解析 |
-| B012 | `src/core/group-policy.js` | 156 | 群聊回复策略：什么时候必回、什么时候插话、什么时候闭嘴。纯函数，便于测试。 | 讨论中 | 群聊必回插话闭嘴与防刷屏策略 |
-| B012 | `src/core/ids.js` | 142 | 聊天和人的 id：全程带平台，不同平台的号不会撞。和心智核心（src/mind/place.js）是同一个约定。 | 讨论中 | 跨平台会话与人物ID统一规范 |
-| B012 | `src/core/member-filter.js` | 65 | 群消息成员触发限制：纯配置判断，不联网、不创建计时器。 | 讨论中 | 群特定成员忽略与仅观察过滤 |
-| B012 | `src/core/offpeak.js` | 107 | DeepSeek 峰谷定价：判断「现在是不是峰时」，给后台模型调用让路（默认关，管理员手动开）。 | 讨论中 | DeepSeek峰谷错峰调度判定 |
-| B012 | `src/core/qzone-audience.js` | 53 | QQ 空间的说说可见范围：权限位和空间自身一致，发说说时按它算 ugc_right / target_uins。 | 讨论中 | QQ空间说说可见范围防误公开 |
-| B013 | `src/core/bridge.js` | 251 | 联动：让 DSH 里别的插件、别的会话，还有电脑上别的程序也能用她。 | 讨论中 | 开放HTTP/事件流与跨进程联动 |
-| B013 | `src/core/changelog.js` | 9 | CHANGELOG.md 里某个版本那一段（「## 0.3.0」到下一个「## 」）。只读展示，不参与更新。 | 讨论中 | 按版本号截取变更日志片段 |
-| B013 | `src/core/delivery-text.js` | 20 | 投递结果 → 给管理员看的一句话。纯函数，不碰状态。 | 讨论中 | 投递回执状态转中文摘要 |
-| B013 | `src/core/github-mirror.js` | 181 | GitHub 镜像加速与直连回退：供插件自更新与社区模块索引/压缩包下载共用。 | 讨论中 | GitHub镜像回退与SSRF护栏 |
-| B013 | `src/core/image-info.js` | 60 | 图片的小工具：类型、尺寸、GIF 帧数、表情包尺寸够不够。纯函数，和平台无关。 | 讨论中 | 图尺寸MIME与表情合规校验 |
-| B013 | `src/core/img.js` | 137 | 图片小工具：找 ffmpeg、把图缩小（生图的结果要回传给模型时用，太大的图不能直接塞进上下文）。 | 讨论中 | 缩图预览回传与多引擎兜底 |
-| B013 | `src/core/input-rejection.js` | 56 | 网关/模型内容拒收与敏感词拦截识别：供聊天恢复、输入撤回与记忆编码复用。 | 讨论中 | 模型敏感内容与纯图拒收识别 |
-| B013 | `src/core/keywords.js` | 49 | 从一句话里挑出能拿来找记忆的词（关键词线索）。 | 讨论中 | 中文分词与二字词记忆线索提取 |
-| B013 | `src/core/llm.js` | 286 | 直接问一次宿主模型（不进会话）：给表情起备注、心情判断、记忆提炼等后台小任务用。 | 讨论中 | 独立识图/思考强度探测与重试 |
-| B013 | `src/core/logger.js` | 138 | 日志：按天写文件 + 内存里留最近几百条给面板看。所有文本先脱敏。 | 讨论中 | 按天轮转/体积淘汰与脱敏日志 |
-| B014 | `src/core/media.js` | 34 | 面向模块的媒体读取：返回字节，不暴露全局数据目录或素材文件路径。 | 讨论中 | 面向插件的字节级媒体只读代理 |
-| B014 | `src/core/models-list.js` | 71 | 「获取可用模型」：给面板里的生图 / 语音识别 / 向量 / 精排服务用，按 baseUrl + apiKey | 讨论中 | 外部服务模型探测与用途分类 |
-| B014 | `src/core/net.js` | 301 | 下载图片 / 语音：限大小、限协议、挡掉内网地址（防 SSRF）。也支持 base64:// 和本地文件。 | 讨论中 | SSRF拦截与流式限容媒体下载 |
-| B014 | `src/core/persona-limits.js` | 8 | 人格卡的字数上限。 | 讨论中 | 人格卡字数上限防提示词膨胀 |
-| B014 | `src/core/python.js` | 240 | 插件里所有用 Python 的功能（心智核心的本地小模型、本地生图、翻唱、语音组件……）共用同一份 Python 和同一个 uv， | 讨论中 | 共享uv底座与国内源测速切换 |
-| B014 | `src/core/qr-svg.js` | 353 | 零依赖 ISO/IEC 18004 Byte 模式二维码 SVG 编码器（Version 1–10，纠错等级 L）。 | 讨论中 | 零依赖二维码矩阵与SVG编码 |
-| B014 | `src/core/qr.js` | 320 | 统一二维码扫码会话基础设施：创建、状态轮询（并发去重）、超时过期、自动清理与防泄漏。 | 讨论中 | 多平台扫码会话池与凭据隔离 |
-| B014 | `src/core/redact.js` | 48 | 出站文本和日志脱敏：token、密码、Cookie 一律不能原样出现。 | 讨论中 | 凭据正则与动态秘钥双层脱敏 |
-| B014 | `src/core/runtime-manifest.js` | 300 | 运行时单一真相源（Single Source of Truth）： | 讨论中 | 运行环境包对齐与缓存白名单 |
-| B015 | `src/core/runtime-migrate.js` | 297 | 共享 Python 与 uv 运行时底座零软链彻底搬迁与受管 venv 原地自愈： | 讨论中 | 运行时底座无软链迁移与自愈 |
-| B015 | `src/core/sticker-path.js` | 17 | 表情包文件的安全路径解析：只接受「纯文件名 + 图片扩展名」，否则返回空串。 | 讨论中 | 表情文件名防穿越路径校验 |
-| B015 | `src/core/tags.js` | 69 | 平台消息里的格式标签：QQ 小黄脸、表情包、戳一戳。收发核心只处理标签语义， | 讨论中 | 语音/表情标签解析与TTS清洗 |
-| B015 | `src/core/tasks.js` | 153 | `core` 模块源码（tasks.js） | 讨论中 | 多模态任务状态机与请求者取消 |
-| B015 | `src/core/text.js` | 13 | 文字处理的小工具。 | 讨论中 | 孤立UTF-16代理符清理防400 |
-| B015 | `src/core/tokens.js` | 62 | 每天的后台模型预算：记下每种用途花了多少，超了就不做（排到第二天），聊天不走这里、不受影响。 | 讨论中 | 后台每日Token预算与并发预占 |
-| B015 | `src/core/tools-managed.js` | 326 | Apple Silicon macOS 专用 FFmpeg 外置工具管理（探测链、SHA256 校验下载与原子安装）。 | 讨论中 | 托管FFmpeg探测校验与原子装 |
-| B015 | `src/core/tools.js` | 60 | 工具的写法。具体的工具都在各个模块里（src/modules/*），按会话注册（agent.ctx.tools.register），只出 | 讨论中 | 慢工具提示与跨平台工具名别名 |
-| B015 | `src/core/update.js` | 382 | 插件更新检查与一键更新：支持 GitHub Release + 镜像回退、tar.gz 安全校验解包，并严格保护 link（软链接）与  | 讨论中 | Release校验自更新与重启标记 |
-| B016 | `src/core/usage-pricing.js` | 208 | token 计费与模块归属：价目表、模型匹配、花费换算、工具→模块映射。 | 讨论中 | 多模型峰谷阶梯价目与模块归账 |
-| B016 | `src/core/usage.js` | 264 | token 用量与花费：按「每次调用一行」存，读的时候再聚合（口径参考 qq-agent-plus）。 | 讨论中 | 按天用量明细聚合与缓存命中率 |
-| B016 | `src/core/video-frames.js` | 288 | 短视频关键帧提取（底层公共模块）：严格 SSRF 校验 + 体积上限下载到临时目录， | 讨论中 | 短视频SSRF下载与均匀关键帧 |
-| B016 | `src/core/wav.js` | 62 | WAV 小工具：把任意 PCM16 WAV 转成 DSH 语音识别要的 16kHz 单声道 PCM16 WAV。纯函数。 | 讨论中 | PCM16解析与16k单声道重采样 |
-| B017 | `src/security/approval.js` | 130 | DSH 要授权时，在管理员 QQ 私聊里问一句，回复「确认」就批准这一次（#162）。 | 讨论中 | IM私聊审批队列与双端竞态 |
-| B017 | `src/security/danger-parse.js` | 64 | 危险命令判定用的「命令串切分」工具：token 化、去引号、取 basename、按 ; ／ && 分段。 | 讨论中 | Shell命令切分与前缀剥离 |
-| B017 | `src/security/danger-rules.js` | 361 | 危险命令规则与 shell 解析（纯函数，不接触 QQ / 配置）。 | 讨论中 | 危险命令分层规则与递归扫描 |
-| B017 | `src/security/danger.js` | 167 | 危险终端命令确认（可选保护，默认关）。 | 讨论中 | 危险终端命令私聊确认护栏 |
-| B017 | `src/security/html-fragments.js` | 212 | 模型偶尔会在正文前后吐出一段 HTML 收尾片段（`</p>`、`</div>`、`</section>`）。 | 讨论中 | 落单块级HTML残片清理器 |
-| B017 | `src/security/leak-guard.js` | 253 | 出口清洗使用的提示词指纹与原文区间；这里只做识别，不负责投递。 | 讨论中 | 提示词指纹与系统注入防漏 |
-| B017 | `src/security/outbound-clean.js` | 191 | 出站文本清洗：洗 Markdown、剥掉模型漏出的工具调用/泄漏标记、按长度上限截断。 | 讨论中 | 出站全链路清洗截断与私密拦截 |
-| B017 | `src/security/tool-text-guard.js` | 276 | 出站协议/工具调用文本防御：识别并剥离 DSML / antml / XML 协议标签、伪装 JSON 调用、自然语言调用语句与通用工具 | 讨论中 | 出站协议标签与伪工具调用剥离 |
-| B018 | `src/host.js` | 325 | Kith · 宿主半边（DSH 插件组合根） | 讨论中 | DSH插件组合根与全模块装配 |
-| B018 | `src/host/avatar.js` | 13 | 形象图的位置与状态：自定义头像放在数据目录（重装插件不丢），没有就用插件自带的那张。 | 讨论中 | 自定义形象图路径与状态读取 |
-| B018 | `src/host/backup-schedule.js` | 112 | 云备份的定时器：每天到点自动打包，并把最新备份推到 Gitee / WebDAV。 | 讨论中 | 每日定时云备份调度与中止控制 |
-| B018 | `src/host/builtin-feature-api.js` | 277 | 原生内置能力 API 构造与 core 边界隔离（三审 #177：原型链斩断、QR 隔离、只读配置快照）。 | 讨论中 | 内置能力隔离API与代理封装 |
-| B018 | `src/host/builtin-features.js` | 293 | 原生内置能力宿主：静态直接装配 9 个通用能力与 7 个 QQ 平台特性，零磁盘扫描、零动态 import、零轮询。 | 讨论中 | 静态内置能力宿主与钩子总线 |
-| B018 | `src/host/channel-wiring.js` | 253 | 平台连接管理器装配、入站事件串行分发与宿主模型列表缓存（从 src/host.js 拆出）。 | 讨论中 | 多渠道接线与串行入站钩子 |
-| B018 | `src/host/config-reactions.js` | 169 | 配置变更响应与敏感凭据脱敏登记（从 src/host.js 拆出）。 | 讨论中 | 配置变更热响应与密钥脱敏登记 |
-| B018 | `src/host/disconnect-alert.js` | 215 | QQ 网关断线多渠道告警：仅在启用且非试运行/调试模式下，对 connected -> disconnected／error 做防抖与冷 | 讨论中 | 网关断线多渠道防抖冷却告警 |
-| B018 | `src/host/http.js` | 238 | 面板接口的 HTTP 小工具与访问闸。 | 讨论中 | 管理面回环Host与CSRF闸 |
-| B019 | `src/host/mind.js` | 107 | 心智核心的装配：把聊天中枢、人格卡、模型调用接到 createMindAdapter 上。 | 讨论中 | 心智装配、主动触达与醒来回放 |
-| B019 | `src/host/notice-compose.js` | 57 | 审批 / 提问上报的「文案与工作区定位」：把 DSH 里卡住的事写成她能用自己话说出去的 facts。 | 讨论中 | 宿主卡住事项转述文案与节流 |
-| B019 | `src/host/notice-handlers.js` | 69 | 审批 / 提问的「上报」入口：只上报、不代答，DSH 界面照常弹。 | 讨论中 | 宿主审批与提问事件上报监听 |
-| B019 | `src/host/overview.js` | 83 | 面板概览聚合：把宿主状态压成一个 /state 响应。 | 讨论中 | 面板状态概览数据聚合接口 |
-| B019 | `src/host/panel-save.js` | 41 | 面板「保存设置」的副作用编排：合并配置、模型缓存、总开关、模块同步和调试会话。 | 讨论中 | 面板保存设置副作用编排 |
-| B019 | `src/host/post-only.js` | 56 | 需要请求包体的面板接口：一律只接受 POST。 | 讨论中 | 含包体接口强制POST白名单 |
-| B019 | `src/host/prompt-vars.js` | 97 | 人格与规则提示词变量。 | 讨论中 | 人格与规则提示词动态变量注入 |
-| B019 | `src/host/routes.js` | 253 | 面板路由的唯一注册点：host.js 只把依赖递进来，不关心具体有哪些页面。 | 讨论中 | 管理面板全量路由聚合注册表 |
-| B019 | `src/host/safety-lifecycle.js` | 223 | 宿主安全防护（危险命令 / 审批转述）、事件监听、看门狗启动与确定性卸载收尾（从 src/host.js 拆出）。 | 讨论中 | 安全护栏、看门狗与确定性卸载 |
-| B019 | `src/host/web-routes.js` | 200 | Web 面板路由挂载与 desktop / web / headless 按需注入适配（从 src/host.js 拆出）。 | 讨论中 | 面板挂载与Webhook扫码路由 |
-| B020 | `src/extensions/context.js` | 297 | 权限化用户扩展上下文（ExtensionContext）：权限门控、命名空间强制前缀、原子 KV 存储与超时/故障隔离。 | 讨论中 | 扩展权限上下文与超时隔离 |
-| B020 | `src/extensions/dispatch.js` | 217 | 扩展运行时隔离分发器（工具/命令/规则/上下文/事件/钩子/子路由）与旧模块目录只读提示。 | 讨论中 | 扩展隔离分发与脚手架UI读取 |
-| B020 | `src/extensions/engine.js` | 298 | 权限化用户扩展引擎：按需扫描（零轮询）、SHA-256 TOFU 信任校验、全局安全模式与管理生命周期。 | 讨论中 | TOFU扩展引擎与安全模式 |
-| B020 | `src/extensions/manifest.js` | 299 | 用户扩展清单解析、路径安全边界（防穿越/软链逃逸/APFS 大小写绕过）与确定性 SHA-256 信任哈希。 | 讨论中 | 扩展清单校验与防软链哈希 |
-| B021 | `src/chat/deliver-turn.js` | 244 | `chat` 模块源码（deliver-turn.js） | 未读 | - |
-| B021 | `src/chat/hub-delivery.js` | 300 | 出站投递与消息装配管线：文本、语音、语音文件、文件（含中继）、表情包、图片与轮次多气泡投递。 | 未读 | - |
-| B021 | `src/chat/hub-media.js` | 205 | 媒体感知与输入预备管线：引用解析、语音转写、图片缩放/准入、正在输入状态、历史补全与视觉路由。 | 未读 | - |
-| B021 | `src/chat/hub-pure.js` | 98 | hub 里那些「不依赖任何会话状态」的小工具。 | 未读 | - |
-| B021 | `src/chat/hub-push.js` | 269 | 会话入队与轮次调度：提示词钩子、视觉裁剪、心智前置、历史补全、图片准入、steer/followup 与错误恢复。 | 未读 | - |
-| B022 | `src/chat/hub-runtime.js` | 604 | 消息中枢运行时状态、队列与确定性释放（dispose）控制器。 | 未读 | - |
-| B022 | `src/chat/hub.js` | 499 | 消息中枢组合根：QQ / Telegram 等平台会话 ↔ DSH 会话。 | 未读 | - |
-| B023 | `src/chat/attention.js` | 442 | `chat` 模块源码（attention.js） | 未读 | - |
-| B023 | `src/chat/commands.js` | 256 | QQ 里的管理员命令：/silent /active 之类，直接在 QQ 上管她。只认管理员；在总开关关着时也能用（所以 /on 才有用 | 未读 | - |
-| B023 | `src/chat/notify-events.js` | 105 | QQ 通知和戳一戳：记流水、过滤白名单、把戳一戳转成一条消息。 | 未读 | - |
-| B023 | `src/chat/on-delivered.js` | 37 | 收到有效回执后的记账：消息 ID、心智发言、投喂回执和回复流水。 | 未读 | - |
-| B023 | `src/chat/on-message-gate.js` | 225 | 入站消息决策闸：管理员斜杠命令执行、群聊插话/必回决策与心智回复门禁。 | 未读 | - |
-| B023 | `src/chat/on-message.js` | 290 | 入站消息主流程：自发消息/过滤/群聊缓冲、媒体与语音感知、调用门禁判断后组装上下文入队。 | 未读 | - |
-| B023 | `src/chat/owner-intake.js` | 100 | 外部入口（已鉴权管理员消息）摄入：复用已有聊天会话、语音转写、心智感知、聊天流水与入队逻辑。 | 未读 | - |
-| B023 | `src/chat/typing-indicator.js` | 44 | 「对方正在输入」的心跳：只对私聊、开着、非试运行、且渠道声明支持 typing 的会话生效； | 未读 | - |
-| B024 | `src/chat/chat-log.js` | 150 | 聊天流水：近几天的工作文件（完整经历在心智核心）。 | 未读 | - |
-| B024 | `src/chat/html-fragments.js` | 2 | 兼容出口：实现已下沉至 security/html-fragments.js。 | 未读 | - |
-| B024 | `src/chat/humanize-rules.js` | 236 | 去人机味漏斗第 1 层（0ms 规则清洗）与第 2 层（0ms 精准打分器 + 近 6 轮防复读）。 | 未读 | - |
-| B024 | `src/chat/humanize.js` | 217 | 去人机味三层省 Token 漏斗与第 3 层极精瘦单次「判定 + 自然口语补写」引擎。 | 未读 | - |
-| B024 | `src/chat/outbound-clean.js` | 2 | 兼容出口：出站文本清洗已下沉至 security/outbound-clean.js，供 chat 与 channels 共用。 | 未读 | - |
-| B024 | `src/chat/output-guard.js` | 122 | `chat` 模块源码（output-guard.js） | 未读 | - |
-| B024 | `src/chat/privacy-cleaning.js` | 158 | 隐私与出站清洗辅助：按对象版本隔离提示词原文与隐私屏蔽标记，记录会话用量并清理被网关拒收的上下文输入。 | 未读 | - |
-| B024 | `src/chat/reply-journal.js` | 48 | 她实际发出回复后的流水：群话题计时、私聊/群聊最后发言、代发记录和活动通知。 | 未读 | - |
-| B024 | `src/chat/reply-style.js` | 46 | `chat` 模块源码（reply-style.js） | 未读 | - |
-| B024 | `src/chat/reply.js` | 321 | 把模型的一轮回复拆成要发到 QQ 的「一条条消息」。 | 未读 | - |
-| B025 | `src/chat/file-policy.js` | 74 | 发文件/发图的路径与大小策略：宿主目录、面板额外目录和本机文件校验。 | 未读 | - |
-| B025 | `src/chat/file-relay.js` | 115 | 给「看不到本机文件」的 QQ 网关递大文件：网关跑在 Docker / 虚拟机里时，本机路径对它不存在， | 未读 | - |
-| B025 | `src/chat/send-file.js` | 96 | 把一个文件发到聊天平台：本机路径优先、明确失败才回落 base64/本机下载口。 | 未读 | - |
-| B025 | `src/chat/send-image.js` | 62 | 发图：本地路径优先直发，明确失败才回 base64；结果不确定不重发。 | 未读 | - |
-| B025 | `src/chat/send-segments.js` | 113 | 消息段最终出口：清洗、扩展钩子、隐私检查、截断、调试/试运行、网关发送和回执。 | 未读 | - |
-| B025 | `src/chat/send-sticker.js` | 48 | 发表情：平台原生表情优先，否则按普通图片降级；只有收到回执才记使用。 | 未读 | - |
-| B025 | `src/chat/send-text.js` | 57 | 发文字：清洗、表情标签、群 @、引用以及锚点被拒后的正文重发。 | 未读 | - |
-| B025 | `src/chat/send-voice.js` | 107 | 发语音：TTS 合成、时长补齐、失败回退文字、表情单独补发。 | 未读 | - |
-| B025 | `src/chat/voice-file.js` | 49 | 语音条文件发送：时长探测 + 音频文件 base64 发送。 | 未读 | - |
-| B026 | `src/chat/agent-resolve.js` | 195 | `chat` 模块源码（agent-resolve.js） | 未读 | - |
-| B026 | `src/chat/debug-say.js` | 50 | 面板里的「调试对话」：走正常的管理员私聊链路（带此刻、记忆、心情、眼前的人）， | 未读 | - |
-| B026 | `src/chat/model-target.js` | 74 | `chat` 模块源码（model-target.js） | 未读 | - |
-| B026 | `src/chat/mount-debug.js` | 61 | 调试模式的「建一条调试会话 + 第一次开场白」。 | 未读 | - |
-| B026 | `src/chat/mount-plan.js` | 32 | 会话挂载的决策：是否为管理员私聊完整权限会话、以及挂载指纹是什么。 | 未读 | - |
-| B026 | `src/chat/mount.js` | 210 | `chat` 模块源码（mount.js） | 未读 | - |
-| B026 | `src/chat/run-subagent-turn.js` | 116 | `chat` 模块源码（run-subagent-turn.js） | 未读 | - |
-| B026 | `src/chat/run-system-turn.js` | 205 | 后台轮次（系统任务 / 主动草稿 / 日记生成）：在专用 system 会话里跑一轮并支持超时恢复与冷却退避。 | 未读 | - |
-| B026 | `src/chat/session-archive.js` | 124 | 会话归档与重置：只管理 Kith 自己映射的 DSH 会话；归档前检查工作树标记以免误删用户自行创建的 worktree。 | 未读 | - |
-| B026 | `src/chat/session-backoff.js` | 4 | 调度器只判断这个标识；退避状态和梯度统一由 hub 管理。 | 未读 | - |
-| B027 | `src/chat/session-create.js` | 125 | `chat` 模块源码（session-create.js） | 未读 | - |
-| B027 | `src/chat/session-events.js` | 313 | `chat` 模块源码（session-events.js） | 未读 | - |
-| B027 | `src/chat/session-ownership.js` | 78 | 「这个会话 / 这一轮是谁的」几个判定：管理员私聊、这一轮有没有管理员、说话的是谁、 | 未读 | - |
-| B027 | `src/chat/session-recovery.js` | 129 | `chat` 模块源码（session-recovery.js） | 未读 | - |
-| B027 | `src/chat/subagent-delegation.js` | 91 | 子智能体委派辅助：维护常驻父级 agent 句柄、判断调用来源（管理员最近活跃 vs 后台），并在卸载时中止运行中子任务。 | 未读 | - |
-| B027 | `src/chat/workspace.js` | 70 | `chat` 模块源码（workspace.js） | 未读 | - |
-| B028 | `src/chat/access.js` | 4 | 兼容出口：实现在 src/core/access.js。 | 未读 | - |
-| B028 | `src/chat/chat-model.js` | 4 | 兼容出口：实现在 src/core/chat-model.js。 | 未读 | - |
-| B028 | `src/chat/context-notes.js` | 29 | 交给她之前，往这一轮的内容里补两段「上下文备注」，都在读后即删： | 未读 | - |
-| B028 | `src/chat/group-context.js` | 365 | `chat` 模块源码（group-context.js） | 未读 | - |
-| B028 | `src/chat/group-policy.js` | 4 | 兼容出口：实现在 src/core/group-policy.js。 | 未读 | - |
-| B028 | `src/chat/group-roles.js` | 73 | 她在每个群里的身份（群主 / 群管理员 / 普通成员）：决定能不能做群管。查一次缓存 10 分钟。 | 未读 | - |
-| B028 | `src/chat/history-seed.js` | 97 | 新会话第一次说话时「补看最近几条历史」（默认开，由 chat.seedHistory 控制）： | 未读 | - |
-| B028 | `src/chat/image-admission.js` | 43 | 给模型的图片准入：把这条消息里的图片交给 DSH 的 attachments 服务校验；数量或总大小超限时 | 未读 | - |
-| B028 | `src/chat/images.js` | 60 | 收到图片的下载、缩小和动图说明。 | 未读 | - |
-| B028 | `src/chat/mentions.js` | 110 | 群里真 @：她写的 <at:QQ号>、<at:名字> 或顺手打的「@名字」，发的时候换成 QQ 的 @ 消息段（对方会收到提醒）。 | 未读 | - |
-| B029 | `src/chat/privileged-tools.js` | 15 | 只有「这一轮说话的人全是管理员」时才能用的 QQ 工具。 | 未读 | - |
-| B029 | `src/chat/quote-format.js` | 44 | 引用内容的文字格式化：谁说的、说了什么、什么时候、有哪些附件。 | 未读 | - |
-| B029 | `src/chat/quote.js` | 78 | 引用消息解析：QQ 引用只有 message_id，正文要再取一次；带短期缓存。 | 未读 | - |
-| B029 | `src/chat/react-sticker.js` | 172 | 给对方的某条消息「贴个表情」：要不要贴、贴哪个由她（心智）与语境、配置一起决定， | 未读 | - |
-| B029 | `src/chat/recall-cache.js` | 166 | 纯内存撤回原文短期缓存：按规范化会话 ID 严格隔离，带 TTL 与容量上限，绝不落盘。 | 未读 | - |
-| B029 | `src/chat/recent-media.js` | 73 | 最近图片 / 表情的短期引用：按聊天保留 6 张，重启恢复时不重置 30 分钟有效期。 | 未读 | - |
-| B029 | `src/chat/reference.js` | 62 | 消息引用/最近媒体到图片附件的转换，以及「是否在回复机器人」判断。 | 未读 | - |
-| B029 | `src/chat/steps.js` | 84 | 一轮里的多段正文。 | 未读 | - |
-| B029 | `src/chat/sticker-collect.js` | 36 | 看到别人发的表情要不要收：按 collectMode（auto 全收 / ask 她挑 / owner 只听管理员）决定， | 未读 | - |
-| B029 | `src/chat/sticker-stash.js` | 74 | 「她挑表情」的暂存：这一轮收到的表情按会话记着，她想收时凭编号来取。 | 未读 | - |
-| B030 | `src/chat/tags.js` | 2 | 兼容出口：标签解析已下沉至 core/tags.js。 | 未读 | - |
-| B030 | `src/chat/title-filter.js` | 106 | 按群头衔不回：在勾选的群里，专属头衔正好是某个词（默认「大肥鱼」）的成员说话、戳她，她都不理。 | 未读 | - |
-| B030 | `src/chat/tool-scope.js` | 80 | 会话级的工具闸：群聊里「管理员开口才给本机工具」，以及给非完整权限会话 | 未读 | - |
-| B030 | `src/chat/transcribe.js` | 85 | 语音转文字：云端 ASR、QQ 网关和 DSH SenseVoice。 | 未读 | - |
-| B030 | `src/chat/turn-helpers.js` | 79 | 戳回去、静默、一轮投递入口和后台发送的排队辅助。 | 未读 | - |
-| B030 | `src/chat/turn-state.js` | 247 | `chat` 模块源码（turn-state.js） | 未读 | - |
-| B030 | `src/chat/usage-accounting.js` | 50 | 一轮模型调用的用量怎么记账。 | 未读 | - |
-| B030 | `src/chat/vision-routing.js` | 116 | 识图路由与兜底描述：决定聊天里的图片是直传模型、交给独立识图模型转述，还是降级成文字提示。 | 未读 | - |
-| B030 | `src/chat/visual-memory.js` | 335 | 后台视觉记忆沉淀：把聊天收到的照片、短视频关键帧、QQ 空间好友动态配图异步提炼为简洁中文摘要 | 未读 | - |
+| B007 | `personas/dafeiyu.md` | 87 | 示例角色设定模板（dafeiyu.md） | 已定案 | 默认角色人格卡与真人打字范例（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `src/integration/README.md` | 22 | 宿主工具接缝（integration） | 已定案 | DSH宿主工具探测接缝说明（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `src/integration/host-tools.js` | 88 | 宿主全局工具的发现与探测。 | 已定案 | 宿主全局工具名多级探测与兜底（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `src/panel/route-kit.js` | 35 | 面板路由的共享小工具。 | 已定案 | 面板路由统一回执与心智注入壳（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `src/persona/personas.js` | 174 | 人格卡：Markdown 文件（可带 --- 头），放在 ~/.dsh/plugins-data/kith/personas/。 | 已定案 | 人格卡加载校验与动态规则拼装（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `src/tools/tools.js` | 2 | 兼容出口：工具定义已下沉至 core/tools.js。 | 已定案 | 工具定义历史兼容转发出口（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `types/dsh-host.d.ts` | 94 | 领域 TypeScript 类型契约（dsh-host.d.ts） | 已定案 | DSH宿主UI与服务类型声明（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `types/kith-channels.d.ts` | 73 | Channels domain TypeScript contracts (Phase 1-C2) | 已定案 | 多渠道统一接口与能力协商契约（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B007 | `types/kith-chat.d.ts` | 175 | Chat domain shared types (expanded in Phase 1-C2 Task 3) | 已定案 | 对话枢纽配置与入站调度契约（留ChannelCaps/0ms清洗；弃DSH宿主） |
+| B008 | `types/kith-core.d.ts` | 333 | Core & Security & Persona & Integration domain TypeScript contracts  | 已定案 | 核心配置模型与运行环境契约（留契约边界/TOFU/盘点；弃进程内扩展） |
+| B008 | `types/kith-extensions.d.ts` | 189 | 用户扩展引擎（src/extensions/）共享 TypeScript 契约（M5-C1） | 已定案 | 权限化扩展与TOFU信任契约（留契约边界/TOFU/盘点；弃进程内扩展） |
+| B008 | `types/kith-features.d.ts` | 388 | Kith 内置能力（Built-in Features）公共类型声明。 | 已定案 | 内置能力总线与事件心智契约（留契约边界/TOFU/盘点；弃进程内扩展） |
+| B008 | `types/kith-mind.d.ts` | 200 | Mind & Mind-Adapter domain TypeScript contracts (Phase 1-C2) | 已定案 | 心智记忆线索与视觉记忆契约（留契约边界/TOFU/盘点；弃进程内扩展） |
+| B009 | `src/core/config-defaults.js` | 365 | 插件配置的默认值表（纯数据，不读写文件）。 | 已定案 | 全量功能配置默认值定义表（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/config-normalize-chat.js` | 260 | 配置归一化子模块（群聊策略、对话/心智迁移、云备份、内置模块与桥接）。 | 已定案 | 群聊对话心智备份与扩展归一化（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/config-normalize-media.js` | 365 | 配置归一化子模块（语音/TTS/ASR、表情、日记、空间互动、本地模型、生图与翻唱）。 | 已定案 | 音视频表情日记生图翻唱归一化（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/config-normalize.js` | 294 | 配置归一化：把「手改过的 / 旧版本留下的 / 面板刚提交的」原始对象整理成当前形状。 | 已定案 | 核心平台安全成本配置主归一化（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/config.js` | 303 | 插件配置的对外门面：读数、存数、对外公开、面板合并。 | 已定案 | 配置读写密钥脱敏与端点防泄露（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/local-image-schema.js` | 101 | 本地生图配置的共享枚举白名单与纯输入校验（置于 core 层，供 config-normalize-media、config 与 fea | 已定案 | 本地生图枚举与路径安全校验（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/store.js` | 140 | 数据目录、JSON 读写（UTF-8 无 BOM、先写临时文件再改名）。 | 已定案 | 原子写盘严格读档与权限收紧（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B009 | `src/core/workspace-move.js` | 105 | 工作区搬家：DSH 把会话路径写在日志头、工作区表和缓存里，没有改路径的接口，运行中也不能动这些文件。 | 已定案 | 工作区事务化搬家校验与回滚（留清旧Key/原子写搬家；弃旧别名补丁） |
+| B010 | `src/core/backup-fs.js` | 161 | 备份的路径安全层：所有落盘动作都经过这里。 | 已定案 | 备份路径防穿越与事务回滚原语（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-pack.js` | 262 | 备份归档生成与校验：安全遍历数据目录/DSH 会话、写入 ZIP + 清单，并做只读完整性检验。 | 已定案 | 流式打包校验与原子发布归档（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-policy.js` | 250 | 备份策略、文件名校验、本地保留与恢复状态查询（纯路径/清单策略，不执行打包与落盘替换）。 | 已定案 | 备份过滤策略与留底清理规则（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-publish.js` | 101 | 恢复的发布事务：把暂存好的 .restore 换上去，换失败就回滚，进程中途死掉也能在下次启动时收拾。 | 已定案 | 恢复暂存日志化发布与断电恢复（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-push.js` | 309 | 云备份推送：把 backups/ 里最新的备份 zip 推到 Gitee 私有仓库，按保留份数清旧的。 | 已定案 | Gitee私有仓分卷云备份（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-restore.js` | 364 | 恢复暂存与重启前原子替换：解包校验至 .restore/、启动期替换数据与会话、回滚留底及延期会话迁移。 | 已定案 | 两阶段暂存与重启前原子恢复（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B010 | `src/core/backup-shared.js` | 48 | 云备份里「多个后端都要用」的东西：测试钩子、令牌打码、保留计划、文件名规则。 | 已定案 | 云备份共享脱敏校验与淘汰计划（留轻备份/验包/留底防重放；弃Gitee分卷） |
+| B011 | `src/core/backup-webdav.js` | 189 | 云备份的 WebDAV 后端：设置校验、建文件夹、列目录、下载、上传。 | 已定案 | WebDAV云备份同步与恢复（WebDAV归v1.1；弃手写ZIP32轮子） |
+| B011 | `src/core/backup-zip.js` | 215 | 备份用的 ZIP 编解码（写头 / 读目录 / 边解压边校验）。 | 已定案 | 流式安全ZIP编解码与防爆仓（WebDAV归v1.1；弃手写ZIP32轮子） |
+| B011 | `src/core/backup.js` | 30 | 一键备份公开门面：聚合并再导出策略与保留（backup-policy）、打包与校验（backup-pack）、暂存与恢复（backup- | 已定案 | 本地备份与恢复公开门面汇总（WebDAV归v1.1；弃手写ZIP32轮子） |
+| B011 | `src/core/zip.js` | 122 | 极简 zip 读取：只支持「不压缩」和「deflate」两种（几乎所有 zip 都是这两种），够导入模型用。 | 已定案 | 双安全级别内存ZIP读取器（WebDAV归v1.1；弃手写ZIP32轮子） |
+| B012 | `src/core/access.js` | 149 | 谁能跟她说话、她在每个会话里有多大权限。纯函数。 | 已定案 | 多平台白名单与分级工具权限（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/chat-model.js` | 73 | 按聊天选模型：管理员在面板 / 配置里指定「哪个私聊、哪个群、所有私聊、所有群」各用哪个模型。纯函数。 | 已定案 | 按会话分级指定模型与思考深度（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/chinese-calendar.js` | 360 | 中国传统节日、常见公历节日与 24 节气（零运行时依赖：Jean Meeus 太阳视黄经定气算法 + Node 24 内置 Intl 农 | 已定案 | 零依赖农历传统节日与24节气（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/clock.js` | 304 | 时间：取系统时间，按她自己的时区换算成当地的日期、时刻、星期。 | 已定案 | 角色独立时区时钟与口语时段解析（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/group-policy.js` | 156 | 群聊回复策略：什么时候必回、什么时候插话、什么时候闭嘴。纯函数，便于测试。 | 已定案 | 群聊必回插话闭嘴与防刷屏策略（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/ids.js` | 142 | 聊天和人的 id：全程带平台，不同平台的号不会撞。和心智核心（src/mind/place.js）是同一个约定。 | 已定案 | 跨平台会话与人物ID统一规范（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/member-filter.js` | 65 | 群消息成员触发限制：纯配置判断，不联网、不创建计时器。 | 已定案 | 群特定成员忽略与仅观察过滤（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/offpeak.js` | 107 | DeepSeek 峰谷定价：判断「现在是不是峰时」，给后台模型调用让路（默认关，管理员手动开）。 | 已定案 | DeepSeek峰谷错峰调度判定（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B012 | `src/core/qzone-audience.js` | 53 | QQ 空间的说说可见范围：权限位和空间自身一致，发说说时按它算 ugc_right / target_uins。 | 已定案 | QQ空间说说可见范围防误公开（留时区日切/群阀/DeepSeek错峰；空间归v1.1） |
+| B013 | `src/core/bridge.js` | 251 | 联动：让 DSH 里别的插件、别的会话，还有电脑上别的程序也能用她。 | 已定案 | 开放HTTP/事件流与跨进程联动（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/changelog.js` | 9 | CHANGELOG.md 里某个版本那一段（「## 0.3.0」到下一个「## 」）。只读展示，不参与更新。 | 已定案 | 按版本号截取变更日志片段（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/delivery-text.js` | 20 | 投递结果 → 给管理员看的一句话。纯函数，不碰状态。 | 已定案 | 投递回执状态转中文摘要（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/github-mirror.js` | 181 | GitHub 镜像加速与直连回退：供插件自更新与社区模块索引/压缩包下载共用。 | 已定案 | GitHub镜像回退与SSRF护栏（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/image-info.js` | 60 | 图片的小工具：类型、尺寸、GIF 帧数、表情包尺寸够不够。纯函数，和平台无关。 | 已定案 | 图尺寸MIME与表情合规校验（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/img.js` | 137 | 图片小工具：找 ffmpeg、把图缩小（生图的结果要回传给模型时用，太大的图不能直接塞进上下文）。 | 已定案 | 缩图预览回传与多引擎兜底（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/input-rejection.js` | 56 | 网关/模型内容拒收与敏感词拦截识别：供聊天恢复、输入撤回与记忆编码复用。 | 已定案 | 模型敏感内容与纯图拒收识别（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/keywords.js` | 49 | 从一句话里挑出能拿来找记忆的词（关键词线索）。 | 已定案 | 中文分词与二字词记忆线索提取（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/llm.js` | 286 | 直接问一次宿主模型（不进会话）：给表情起备注、心情判断、记忆提炼等后台小任务用。 | 已定案 | 独立识图/思考强度探测与重试（留镜像/识图代理/日志；Bridge归v1.1） |
+| B013 | `src/core/logger.js` | 138 | 日志：按天写文件 + 内存里留最近几百条给面板看。所有文本先脱敏。 | 已定案 | 按天轮转/体积淘汰与脱敏日志（留镜像/识图代理/日志；Bridge归v1.1） |
+| B014 | `src/core/media.js` | 34 | 面向模块的媒体读取：返回字节，不暴露全局数据目录或素材文件路径。 | 已定案 | 面向插件的字节级媒体只读代理（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/models-list.js` | 71 | 「获取可用模型」：给面板里的生图 / 语音识别 / 向量 / 精排服务用，按 baseUrl + apiKey | 已定案 | 外部服务模型探测与用途分类（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/net.js` | 301 | 下载图片 / 语音：限大小、限协议、挡掉内网地址（防 SSRF）。也支持 base64:// 和本地文件。 | 已定案 | SSRF拦截与流式限容媒体下载（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/persona-limits.js` | 8 | 人格卡的字数上限。 | 已定案 | 人格卡字数上限防提示词膨胀（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/python.js` | 240 | 插件里所有用 Python 的功能（心智核心的本地小模型、本地生图、翻唱、语音组件……）共用同一份 Python 和同一个 uv， | 已定案 | 共享uv底座与国内源测速切换（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/qr-svg.js` | 353 | 零依赖 ISO/IEC 18004 Byte 模式二维码 SVG 编码器（Version 1–10，纠错等级 L）。 | 已定案 | 零依赖二维码矩阵与SVG编码（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/qr.js` | 320 | 统一二维码扫码会话基础设施：创建、状态轮询（并发去重）、超时过期、自动清理与防泄漏。 | 已定案 | 多平台扫码会话池与凭据隔离（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/redact.js` | 48 | 出站文本和日志脱敏：token、密码、Cookie 一律不能原样出现。 | 已定案 | 凭据正则与动态秘钥双层脱敏（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B014 | `src/core/runtime-manifest.js` | 300 | 运行时单一真相源（Single Source of Truth）： | 已定案 | 运行环境包对齐与缓存白名单（留SSRF/脱敏/uv/扫码池；弃Python-MLX） |
+| B015 | `src/core/runtime-migrate.js` | 297 | 共享 Python 与 uv 运行时底座零软链彻底搬迁与受管 venv 原地自愈： | 已定案 | 运行时底座无软链迁移与自愈（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/sticker-path.js` | 17 | 表情包文件的安全路径解析：只接受「纯文件名 + 图片扩展名」，否则返回空串。 | 已定案 | 表情文件名防穿越路径校验（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/tags.js` | 69 | 平台消息里的格式标签：QQ 小黄脸、表情包、戳一戳。收发核心只处理标签语义， | 已定案 | 语音/表情标签解析与TTS清洗（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/tasks.js` | 153 | `core` 模块源码（tasks.js） | 已定案 | 多模态任务状态机与请求者取消（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/text.js` | 13 | 文字处理的小工具。 | 已定案 | 孤立UTF-16代理符清理防400（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/tokens.js` | 62 | 每天的后台模型预算：记下每种用途花了多少，超了就不做（排到第二天），聊天不走这里、不受影响。 | 已定案 | 后台每日Token预算与并发预占（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/tools-managed.js` | 326 | Apple Silicon macOS 专用 FFmpeg 外置工具管理（探测链、SHA256 校验下载与原子安装）。 | 已定案 | 托管FFmpeg探测校验与原子装（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/tools.js` | 60 | 工具的写法。具体的工具都在各个模块里（src/modules/*），按会话注册（agent.ctx.tools.register），只出 | 已定案 | 慢工具提示与跨平台工具名别名（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B015 | `src/core/update.js` | 382 | 插件更新检查与一键更新：支持 GitHub Release + 镜像回退、tar.gz 安全校验解包，并严格保护 link（软链接）与  | 已定案 | Release校验自更新与重启标记（留后台日预算/托管ffmpeg/去Emoji；弃旧迁移） |
+| B016 | `src/core/usage-pricing.js` | 208 | token 计费与模块归属：价目表、模型匹配、花费换算、工具→模块映射。 | 已定案 | 多模型峰谷阶梯价目与模块归账（留账单/三级视频理解；清Claude定价） |
+| B016 | `src/core/usage.js` | 264 | token 用量与花费：按「每次调用一行」存，读的时候再聚合（口径参考 qq-agent-plus）。 | 已定案 | 按天用量明细聚合与缓存命中率（留账单/三级视频理解；清Claude定价） |
+| B016 | `src/core/video-frames.js` | 288 | 短视频关键帧提取（底层公共模块）：严格 SSRF 校验 + 体积上限下载到临时目录， | 已定案 | 短视频SSRF下载与均匀关键帧（留账单/三级视频理解；清Claude定价） |
+| B016 | `src/core/wav.js` | 62 | WAV 小工具：把任意 PCM16 WAV 转成 DSH 语音识别要的 16kHz 单声道 PCM16 WAV。纯函数。 | 已定案 | PCM16解析与16k单声道重采样（留账单/三级视频理解；清Claude定价） |
+| B017 | `src/security/approval.js` | 130 | DSH 要授权时，在管理员 QQ 私聊里问一句，回复「确认」就批准这一次（#162）。 | 已定案 | IM私聊审批队列与双端竞态（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/danger-parse.js` | 64 | 危险命令判定用的「命令串切分」工具：token 化、去引号、取 basename、按 ; ／ && 分段。 | 已定案 | Shell命令切分与前缀剥离（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/danger-rules.js` | 361 | 危险命令规则与 shell 解析（纯函数，不接触 QQ / 配置）。 | 已定案 | 危险命令分层规则与递归扫描（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/danger.js` | 167 | 危险终端命令确认（可选保护，默认关）。 | 已定案 | 危险终端命令私聊确认护栏（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/html-fragments.js` | 212 | 模型偶尔会在正文前后吐出一段 HTML 收尾片段（`</p>`、`</div>`、`</section>`）。 | 已定案 | 落单块级HTML残片清理器（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/leak-guard.js` | 253 | 出口清洗使用的提示词指纹与原文区间；这里只做识别，不负责投递。 | 已定案 | 提示词指纹与系统注入防漏（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/outbound-clean.js` | 191 | 出站文本清洗：洗 Markdown、剥掉模型漏出的工具调用/泄漏标记、按长度上限截断。 | 已定案 | 出站全链路清洗截断与私密拦截（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B017 | `src/security/tool-text-guard.js` | 276 | 出站协议/工具调用文本防御：识别并剥离 DSML / antml / XML 协议标签、伪装 JSON 调用、自然语言调用语句与通用工具 | 已定案 | 出站协议标签与伪工具调用剥离（留出站6步清洗/L2审批；弃Shell黑名单） |
+| B018 | `src/host.js` | 325 | Kith · 宿主半边（DSH 插件组合根） | 已定案 | DSH插件组合根与全模块装配（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/avatar.js` | 13 | 形象图的位置与状态：自定义头像放在数据目录（重装插件不丢），没有就用插件自带的那张。 | 已定案 | 自定义形象图路径与状态读取（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/backup-schedule.js` | 112 | 云备份的定时器：每天到点自动打包，并把最新备份推到 Gitee / WebDAV。 | 已定案 | 每日定时云备份调度与中止控制（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/builtin-feature-api.js` | 277 | 原生内置能力 API 构造与 core 边界隔离（三审 #177：原型链斩断、QR 隔离、只读配置快照）。 | 已定案 | 内置能力隔离API与代理封装（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/builtin-features.js` | 293 | 原生内置能力宿主：静态直接装配 9 个通用能力与 7 个 QQ 平台特性，零磁盘扫描、零动态 import、零轮询。 | 已定案 | 静态内置能力宿主与钩子总线（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/channel-wiring.js` | 253 | 平台连接管理器装配、入站事件串行分发与宿主模型列表缓存（从 src/host.js 拆出）。 | 已定案 | 多渠道接线与串行入站钩子（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/config-reactions.js` | 169 | 配置变更响应与敏感凭据脱敏登记（从 src/host.js 拆出）。 | 已定案 | 配置变更热响应与密钥脱敏登记（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/disconnect-alert.js` | 215 | QQ 网关断线多渠道告警：仅在启用且非试运行/调试模式下，对 connected -> disconnected／error 做防抖与冷 | 已定案 | 网关断线多渠道防抖冷却告警（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B018 | `src/host/http.js` | 238 | 面板接口的 HTTP 小工具与访问闸。 | 已定案 | 管理面回环Host与CSRF闸（留热响应/Webhook告警/HTTP防CSRF；弃DSH） |
+| B019 | `src/host/mind.js` | 107 | 心智核心的装配：把聊天中枢、人格卡、模型调用接到 createMindAdapter 上。 | 已定案 | 心智装配、主动触达与醒来回放（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/notice-compose.js` | 57 | 审批 / 提问上报的「文案与工作区定位」：把 DSH 里卡住的事写成她能用自己话说出去的 facts。 | 已定案 | 宿主卡住事项转述文案与节流（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/notice-handlers.js` | 69 | 审批 / 提问的「上报」入口：只上报、不代答，DSH 界面照常弹。 | 已定案 | 宿主审批与提问事件上报监听（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/overview.js` | 83 | 面板概览聚合：把宿主状态压成一个 /state 响应。 | 已定案 | 面板状态概览数据聚合接口（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/panel-save.js` | 41 | 面板「保存设置」的副作用编排：合并配置、模型缓存、总开关、模块同步和调试会话。 | 已定案 | 面板保存设置副作用编排（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/post-only.js` | 56 | 需要请求包体的面板接口：一律只接受 POST。 | 已定案 | 含包体接口强制POST白名单（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/prompt-vars.js` | 97 | 人格与规则提示词变量。 | 已定案 | 人格与规则提示词动态变量注入（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/routes.js` | 253 | 面板路由的唯一注册点：host.js 只把依赖递进来，不关心具体有哪些页面。 | 已定案 | 管理面板全量路由聚合注册表（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/safety-lifecycle.js` | 223 | 宿主安全防护（危险命令 / 审批转述）、事件监听、看门狗启动与确定性卸载收尾（从 src/host.js 拆出）。 | 已定案 | 安全护栏、看门狗与确定性卸载（留运维概览/环境清理；弃宿主转述与POST表） |
+| B019 | `src/host/web-routes.js` | 200 | Web 面板路由挂载与 desktop / web / headless 按需注入适配（从 src/host.js 拆出）。 | 已定案 | 面板挂载与Webhook扫码路由（留运维概览/环境清理；弃宿主转述与POST表） |
+| B020 | `src/extensions/context.js` | 297 | 权限化用户扩展上下文（ExtensionContext）：权限门控、命名空间强制前缀、原子 KV 存储与超时/故障隔离。 | 已定案 | 扩展权限上下文与超时隔离（留TOFU/safeMode/声明表单；转UDS子进程） |
+| B020 | `src/extensions/dispatch.js` | 217 | 扩展运行时隔离分发器（工具/命令/规则/上下文/事件/钩子/子路由）与旧模块目录只读提示。 | 已定案 | 扩展隔离分发与脚手架UI读取（留TOFU/safeMode/声明表单；转UDS子进程） |
+| B020 | `src/extensions/engine.js` | 298 | 权限化用户扩展引擎：按需扫描（零轮询）、SHA-256 TOFU 信任校验、全局安全模式与管理生命周期。 | 已定案 | TOFU扩展引擎与安全模式（留TOFU/safeMode/声明表单；转UDS子进程） |
+| B020 | `src/extensions/manifest.js` | 299 | 用户扩展清单解析、路径安全边界（防穿越/软链逃逸/APFS 大小写绕过）与确定性 SHA-256 信任哈希。 | 已定案 | 扩展清单校验与防软链哈希（留TOFU/safeMode/声明表单；转UDS子进程） |
+| B021 | `src/chat/deliver-turn.js` | 244 | `chat` 模块源码（deliver-turn.js） | 讨论中 | 轮次出站清洗转语音与中止投递 |
+| B021 | `src/chat/hub-delivery.js` | 300 | 出站投递与消息装配管线：文本、语音、语音文件、文件（含中继）、表情包、图片与轮次多气泡投递。 | 讨论中 | 出站各媒体发送器与回复日志装配 |
+| B021 | `src/chat/hub-media.js` | 205 | 媒体感知与输入预备管线：引用解析、语音转写、图片缩放/准入、正在输入状态、历史补全与视觉路由。 | 讨论中 | 入站引用转写识图抽帧与打字装配 |
+| B021 | `src/chat/hub-pure.js` | 98 | hub 里那些「不依赖任何会话状态」的小工具。 | 讨论中 | 无状态文本整形去图块与路径辅助 |
+| B021 | `src/chat/hub-push.js` | 269 | 会话入队与轮次调度：提示词钩子、视觉裁剪、心智前置、历史补全、图片准入、steer/followup 与错误恢复。 | 讨论中 | 会话入队插话回执与拒收兜底 |
+| B022 | `src/chat/hub-runtime.js` | 604 | 消息中枢运行时状态、队列与确定性释放（dispose）控制器。 | 讨论中 | 有界状态桶并发锁与确定性释放 |
+| B022 | `src/chat/hub.js` | 499 | 消息中枢组合根：QQ / Telegram 等平台会话 ↔ DSH 会话。 | 讨论中 | 消息中枢组合根与全链路装配 |
+| B023 | `src/chat/attention.js` | 442 | `chat` 模块源码（attention.js） | 讨论中 | 防抖合批顺延秘书闸与单注意力 |
+| B023 | `src/chat/commands.js` | 256 | QQ 里的管理员命令：/silent /active 之类，直接在 QQ 上管她。只认管理员；在总开关关着时也能用（所以 /on 才有用 | 讨论中 | 斜杠管理员命令解析与定时闭嘴 |
+| B023 | `src/chat/notify-events.js` | 105 | QQ 通知和戳一戳：记流水、过滤白名单、把戳一戳转成一条消息。 | 讨论中 | 撤回瞬时缓存通知与戳一戳路由 |
+| B023 | `src/chat/on-delivered.js` | 37 | 收到有效回执后的记账：消息 ID、心智发言、投喂回执和回复流水。 | 讨论中 | 投递回执记账与已发消息ID去重 |
+| B023 | `src/chat/on-message-gate.js` | 225 | 入站消息决策闸：管理员斜杠命令执行、群聊插话/必回决策与心智回复门禁。 | 讨论中 | 命令鉴权群聊接话与静默决策闸 |
+| B023 | `src/chat/on-message.js` | 290 | 入站消息主流程：自发消息/过滤/群聊缓冲、媒体与语音感知、调用门禁判断后组装上下文入队。 | 讨论中 | 入站过滤转发抽帧感知与合批 |
+| B023 | `src/chat/owner-intake.js` | 100 | 外部入口（已鉴权管理员消息）摄入：复用已有聊天会话、语音转写、心智感知、聊天流水与入队逻辑。 | 讨论中 | 外部已鉴权管理员消息复用摄入 |
+| B023 | `src/chat/typing-indicator.js` | 44 | 「对方正在输入」的心跳：只对私聊、开着、非试运行、且渠道声明支持 typing 的会话生效； | 讨论中 | 私聊出站正在输入定时心跳管理 |
+| B024 | `src/chat/chat-log.js` | 150 | 聊天流水：近几天的工作文件（完整经历在心智核心）。 | 讨论中 | 按天JSONL流水与跨受众读隔离 |
+| B024 | `src/chat/html-fragments.js` | 2 | 兼容出口：实现已下沉至 security/html-fragments.js。 | 讨论中 | 安全模块HTML清洗兼容转发 |
+| B024 | `src/chat/humanize-rules.js` | 236 | 去人机味漏斗第 1 层（0ms 规则清洗）与第 2 层（0ms 精准打分器 + 近 6 轮防复读）。 | 讨论中 | 0ms洗壳打分与近6轮防复读 |
+| B024 | `src/chat/humanize.js` | 217 | 去人机味三层省 Token 漏斗与第 3 层极精瘦单次「判定 + 自然口语补写」引擎。 | 讨论中 | 三层去人机味漏斗与L3模型改写 |
+| B024 | `src/chat/outbound-clean.js` | 2 | 兼容出口：出站文本清洗已下沉至 security/outbound-clean.js，供 chat 与 channels 共用。 | 讨论中 | 安全模块出站清洗兼容转发 |
+| B024 | `src/chat/output-guard.js` | 122 | `chat` 模块源码（output-guard.js） | 讨论中 | 思考/草稿拦截与复读熔断 |
+| B024 | `src/chat/privacy-cleaning.js` | 158 | 隐私与出站清洗辅助：按对象版本隔离提示词原文与隐私屏蔽标记，记录会话用量并清理被网关拒收的上下文输入。 | 讨论中 | 受众隐私版本隔离与拒收清理 |
+| B024 | `src/chat/reply-journal.js` | 48 | 她实际发出回复后的流水：群话题计时、私聊/群聊最后发言、代发记录和活动通知。 | 讨论中 | 发出后群话题计时与代发记录 |
+| B024 | `src/chat/reply-style.js` | 46 | `chat` 模块源码（reply-style.js） | 讨论中 | 聊天语感提示与原样复述豁免 |
+| B024 | `src/chat/reply.js` | 321 | 把模型的一轮回复拆成要发到 QQ 的「一条条消息」。 | 讨论中 | 标签拆条、群压缩与打字延迟 |
+| B025 | `src/chat/file-policy.js` | 74 | 发文件/发图的路径与大小策略：宿主目录、面板额外目录和本机文件校验。 | 讨论中 | 发文件/图路径白名单与大小校验 |
+| B025 | `src/chat/file-relay.js` | 115 | 给「看不到本机文件」的 QQ 网关递大文件：网关跑在 Docker / 虚拟机里时，本机路径对它不存在， | 讨论中 | 回环口令大文件临时下载中继 |
+| B025 | `src/chat/send-file.js` | 96 | 把一个文件发到聊天平台：本机路径优先、明确失败才回落 base64/本机下载口。 | 讨论中 | 文件名清洗、直发失败回落中继 |
+| B025 | `src/chat/send-image.js` | 62 | 发图：本地路径优先直发，明确失败才回 base64；结果不确定不重发。 | 讨论中 | 发图路径优先与确败回落转码 |
+| B025 | `src/chat/send-segments.js` | 113 | 消息段最终出口：清洗、扩展钩子、隐私检查、截断、调试/试运行、网关发送和回执。 | 讨论中 | 出站总闸、钩子重洗与回执确认 |
+| B025 | `src/chat/send-sticker.js` | 48 | 发表情：平台原生表情优先，否则按普通图片降级；只有收到回执才记使用。 | 讨论中 | 表情发送、降级发图与回执计数 |
+| B025 | `src/chat/send-text.js` | 57 | 发文字：清洗、表情标签、群 @、引用以及锚点被拒后的正文重发。 | 讨论中 | 文本发送、代码豁免与锚点降级 |
+| B025 | `src/chat/send-voice.js` | 107 | 发语音：TTS 合成、时长补齐、失败回退文字、表情单独补发。 | 讨论中 | 语音发送、确败回文与表情补发 |
+| B025 | `src/chat/voice-file.js` | 49 | 语音条文件发送：时长探测 + 音频文件 base64 发送。 | 讨论中 | 音频时长探测与语音文件发送 |
+| B026 | `src/chat/agent-resolve.js` | 195 | `chat` 模块源码（agent-resolve.js） | 讨论中 | DSH会话解析、轮换与交接等待 |
+| B026 | `src/chat/debug-say.js` | 50 | 面板里的「调试对话」：走正常的管理员私聊链路（带此刻、记忆、心情、眼前的人）， | 讨论中 | 面板调试对话直连RPC |
+| B026 | `src/chat/model-target.js` | 74 | `chat` 模块源码（model-target.js） | 讨论中 | 分层选模与思考强度能力收敛 |
+| B026 | `src/chat/mount-debug.js` | 61 | 调试模式的「建一条调试会话 + 第一次开场白」。 | 讨论中 | DSH调试会话预建与开场白 |
+| B026 | `src/chat/mount-plan.js` | 32 | 会话挂载的决策：是否为管理员私聊完整权限会话、以及挂载指纹是什么。 | 讨论中 | 会话挂载权限判定与缓存指纹 |
+| B026 | `src/chat/mount.js` | 210 | `chat` 模块源码（mount.js） | 讨论中 | DSH挂载、慢工具提示与群权限闸 |
+| B026 | `src/chat/run-subagent-turn.js` | 116 | `chat` 模块源码（run-subagent-turn.js） | 讨论中 | DSH子智能体委派与超时中止 |
+| B026 | `src/chat/run-system-turn.js` | 205 | 后台轮次（系统任务 / 主动草稿 / 日记生成）：在专用 system 会话里跑一轮并支持超时恢复与冷却退避。 | 讨论中 | 后台轮次单飞、退避与卡死取消 |
+| B026 | `src/chat/session-archive.js` | 124 | 会话归档与重置：只管理 Kith 自己映射的 DSH 会话；归档前检查工作树标记以免误删用户自行创建的 worktree。 | 讨论中 | DSH会话归档重置与工作树保护 |
+| B026 | `src/chat/session-backoff.js` | 4 | 调度器只判断这个标识；退避状态和梯度统一由 hub 管理。 | 讨论中 | 会话退避错误码标识 |
+| B027 | `src/chat/session-create.js` | 125 | `chat` 模块源码（session-create.js） | 讨论中 | DSH建会话去重与挂区失败退避 |
+| B027 | `src/chat/session-events.js` | 313 | `chat` 模块源码（session-events.js） | 讨论中 | 回合状态机、代际围栏与恢复 |
+| B027 | `src/chat/session-ownership.js` | 78 | 「这个会话 / 这一轮是谁的」几个判定：管理员私聊、这一轮有没有管理员、说话的是谁、 | 讨论中 | 会话归属与本轮全员主人判定 |
+| B027 | `src/chat/session-recovery.js` | 129 | `chat` 模块源码（session-recovery.js） | 讨论中 | DSH挂区重试与孤儿会话清理 |
+| B027 | `src/chat/subagent-delegation.js` | 91 | 子智能体委派辅助：维护常驻父级 agent 句柄、判断调用来源（管理员最近活跃 vs 后台），并在卸载时中止运行中子任务。 | 讨论中 | 子智能体父句柄与宿主身份注入 |
+| B027 | `src/chat/workspace.js` | 70 | `chat` 模块源码（workspace.js） | 讨论中 | DSH工作区注册与会话标题生成 |
+| B028 | `src/chat/access.js` | 4 | 兼容出口：实现在 src/core/access.js。 | 讨论中 | 兼容壳，转发访问控制模块 |
+| B028 | `src/chat/chat-model.js` | 4 | 兼容出口：实现在 src/core/chat-model.js。 | 讨论中 | 兼容壳，转发聊天模型模块 |
+| B028 | `src/chat/context-notes.js` | 29 | 交给她之前，往这一轮的内容里补两段「上下文备注」，都在读后即删： | 讨论中 | 读后即删事件与异处发言备注 |
+| B028 | `src/chat/group-context.js` | 365 | `chat` 模块源码（group-context.js） | 讨论中 | 群上下文拼装、懒转发与看图纠错 |
+| B028 | `src/chat/group-policy.js` | 4 | 兼容出口：实现在 src/core/group-policy.js。 | 讨论中 | 兼容壳，转发群策略模块 |
+| B028 | `src/chat/group-roles.js` | 73 | 她在每个群里的身份（群主 / 群管理员 / 普通成员）：决定能不能做群管。查一次缓存 10 分钟。 | 讨论中 | 群主管理员身份缓存与权限查验 |
+| B028 | `src/chat/history-seed.js` | 97 | 新会话第一次说话时「补看最近几条历史」（默认开，由 chat.seedHistory 控制）： | 讨论中 | 新会话首轮历史接续与过滤补全 |
+| B028 | `src/chat/image-admission.js` | 43 | 给模型的图片准入：把这条消息里的图片交给 DSH 的 attachments 服务校验；数量或总大小超限时 | 讨论中 | 宿主图片准入校验与超限降级 |
+| B028 | `src/chat/images.js` | 60 | 收到图片的下载、缩小和动图说明。 | 讨论中 | 图片下载、动图提示与缩图适配 |
+| B028 | `src/chat/mentions.js` | 110 | 群里真 @：她写的 <at:QQ号>、<at:名字> 或顺手打的「@名字」，发的时候换成 QQ 的 @ 消息段（对方会收到提醒）。 | 讨论中 | 群成员标签与自然@最长名展开 |
+| B029 | `src/chat/privileged-tools.js` | 15 | 只有「这一轮说话的人全是管理员」时才能用的 QQ 工具。 | 讨论中 | 全员管理员轮次特权工具白名单 |
+| B029 | `src/chat/quote-format.js` | 44 | 引用内容的文字格式化：谁说的、说了什么、什么时候、有哪些附件。 | 讨论中 | 引用正文缩进、绝对时间与防注入 |
+| B029 | `src/chat/quote.js` | 78 | 引用消息解析：QQ 引用只有 message_id，正文要再取一次；带短期缓存。 | 讨论中 | 引用消息解析缓存与嵌套转发展开 |
+| B029 | `src/chat/react-sticker.js` | 172 | 给对方的某条消息「贴个表情」：要不要贴、贴哪个由她（心智）与语境、配置一起决定， | 讨论中 | 语境感知贴表情防违和与限频 |
+| B029 | `src/chat/recall-cache.js` | 166 | 纯内存撤回原文短期缓存：按规范化会话 ID 严格隔离，带 TTL 与容量上限，绝不落盘。 | 讨论中 | 纯内存分会话撤回原文短期缓存 |
+| B029 | `src/chat/recent-media.js` | 73 | 最近图片 / 表情的短期引用：按聊天保留 6 张，重启恢复时不重置 30 分钟有效期。 | 讨论中 | 最近6图30分钟持久化引用槽 |
+| B029 | `src/chat/reference.js` | 62 | 消息引用/最近媒体到图片附件的转换，以及「是否在回复机器人」判断。 | 讨论中 | 引用及近期媒体取图与回复判定 |
+| B029 | `src/chat/steps.js` | 84 | 一轮里的多段正文。 | 讨论中 | 多步分开发送与思考定稿救援 |
+| B029 | `src/chat/sticker-collect.js` | 36 | 看到别人发的表情要不要收：按 collectMode（auto 全收 / ask 她挑 / owner 只听管理员）决定， | 讨论中 | 三模式表情包收集策略分流 |
+| B029 | `src/chat/sticker-stash.js` | 74 | 「她挑表情」的暂存：这一轮收到的表情按会话记着，她想收时凭编号来取。 | 讨论中 | 选表情暂存槽与隐蔽轻提示语 |
+| B030 | `src/chat/tags.js` | 2 | 兼容出口：标签解析已下沉至 core/tags.js。 | 讨论中 | 兼容壳，转发标签解析模块 |
+| B030 | `src/chat/title-filter.js` | 106 | 按群头衔不回：在勾选的群里，专属头衔正好是某个词（默认「大肥鱼」）的成员说话、戳她，她都不理。 | 讨论中 | 白名单群头衔过滤防机器人互聊 |
+| B030 | `src/chat/tool-scope.js` | 80 | 会话级的工具闸：群聊里「管理员开口才给本机工具」，以及给非完整权限会话 | 讨论中 | 会话级工具白名单闸门动态开合 |
+| B030 | `src/chat/transcribe.js` | 85 | 语音转文字：云端 ASR、QQ 网关和 DSH SenseVoice。 | 讨论中 | 云端渠道本地三路语音转文字 |
+| B030 | `src/chat/turn-helpers.js` | 79 | 戳回去、静默、一轮投递入口和后台发送的排队辅助。 | 讨论中 | 回戳、沉默清态、防泄密与发送锁 |
+| B030 | `src/chat/turn-state.js` | 247 | `chat` 模块源码（turn-state.js） | 讨论中 | 轮次状态机、超时恢复与空回补问 |
+| B030 | `src/chat/usage-accounting.js` | 50 | 一轮模型调用的用量怎么记账。 | 讨论中 | Token汇总与模块归因记账 |
+| B030 | `src/chat/vision-routing.js` | 116 | 识图路由与兜底描述：决定聊天里的图片是直传模型、交给独立识图模型转述，还是降级成文字提示。 | 讨论中 | 识图三态路由与独立代理转述 |
+| B030 | `src/chat/visual-memory.js` | 335 | 后台视觉记忆沉淀：把聊天收到的照片、短视频关键帧、QQ 空间好友动态配图异步提炼为简洁中文摘要 | 讨论中 | 后台视觉记忆异步提炼与配额防爆 |
 | B031 | `src/channels/adapter-facade.js` | 69 | 统一的 PlatformAdapter 外形，参考 AstrBot： | 未读 | - |
 | B031 | `src/channels/bridge/index.js` | 320 | 通用 Bridge 适配器：标准 JSON 双向协议，同时支持出站 WebSocket 客户端与入站 HMAC 签名 Webhook + | 未读 | - |
 | B031 | `src/channels/forward-format.js` | 113 | 平台无关的合并转发文本格式化与引用摘要展开辅助（供 channels/* 与 chat/* 共用）。 | 未读 | - |
@@ -700,17 +700,17 @@
 | B081 | `client/src/styles/layout.css` | 245 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
 | B081 | `client/src/styles/pages.css` | 614 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
 | B081 | `client/src/styles/tokens.css` | 110 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
-| B082 | `scripts/build-client.mjs` | 64 | 把 client/src 里的样式与 TSX 组件通过 esbuild 打包成 DSH 需要的单文件 client/client.js。 | 未读 | - |
-| B082 | `scripts/check-syntax.mjs` | 55 | 全仓语法检查：并发 node --check 每个 .js / .mjs / .cjs 源文件。 | 未读 | - |
-| B082 | `scripts/lib/release-map.mjs` | 25 | 把 `gh api ...releases?per_page=100` 的 `tag_name digest` 文本解析成映射。 | 未读 | - |
-| B082 | `scripts/mind-replay-report.js` | 54 | 工程脚本/配置文件（mind-replay-report.js） | 未读 | - |
-| B082 | `scripts/replay-mind.js` | 24 | 工程脚本/配置文件（replay-mind.js） | 未读 | - |
-| B082 | `scripts/replay-privacy.js` | 63 | 工程脚本/配置文件（replay-privacy.js） | 未读 | - |
-| B083 | `scripts/repo-inventory.mjs` | 320 | 全仓清单生成器：用 git ls-files 取受版本控制的文件，算出货真价实的事实 | 未读 | - |
-| B083 | `scripts/run-tests.mjs` | 47 | 分组测试运行器：默认将独立单测按 4 并发提速执行，test/e2e.test.js 单独严格串行执行，兼顾速度与隔离稳定性。 | 未读 | - |
-| B083 | `scripts/ui-preview.mjs` | 440 | 面板预览：不起宿主、不连 QQ，直接用 client/client.js 的真实组件渲染工作台。 | 未读 | - |
-| B083 | `scripts/ui-shot.mjs` | 531 | 面板 UI 的截图与断言：一条命令把全量页面、三态、深浅色、窄屏与按需弹窗都过一遍。 | 未读 | - |
-| B083 | `scripts/verify-release.mjs` | 121 | 终验：把「清单完整」「Release 资产与记录同源」「版本一致」三件事做成可复跑的检查。 | 未读 | - |
+| B082 | `scripts/build-client.mjs` | 64 | 把 client/src 里的样式与 TSX 组件通过 esbuild 打包成 DSH 需要的单文件 client/client.js。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B082 | `scripts/check-syntax.mjs` | 55 | 全仓语法检查：并发 node --check 每个 .js / .mjs / .cjs 源文件。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B082 | `scripts/lib/release-map.mjs` | 25 | 把 `gh api ...releases?per_page=100` 的 `tag_name digest` 文本解析成映射。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B082 | `scripts/mind-replay-report.js` | 54 | 工程脚本/配置文件（mind-replay-report.js） | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B082 | `scripts/replay-mind.js` | 24 | 工程脚本/配置文件（replay-mind.js） | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B082 | `scripts/replay-privacy.js` | 63 | 工程脚本/配置文件（replay-privacy.js） | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B083 | `scripts/repo-inventory.mjs` | 320 | 全仓清单生成器：用 git ls-files 取受版本控制的文件，算出货真价实的事实 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B083 | `scripts/run-tests.mjs` | 47 | 分组测试运行器：默认将独立单测按 4 并发提速执行，test/e2e.test.js 单独严格串行执行，兼顾速度与隔离稳定性。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B083 | `scripts/ui-preview.mjs` | 440 | 面板预览：不起宿主、不连 QQ，直接用 client/client.js 的真实组件渲染工作台。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B083 | `scripts/ui-shot.mjs` | 531 | 面板 UI 的截图与断言：一条命令把全量页面、三态、深浅色、窄屏与按需弹窗都过一遍。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
+| B083 | `scripts/verify-release.mjs` | 121 | 终验：把「清单完整」「Release 资产与记录同源」「版本一致」三件事做成可复跑的检查。 | 已定案 | 跳过（旧 JS 工具链，不迁移） |
 | B084 | `docs/ui-baseline/api-fixtures.json` | 12422 | 旧版 UI 基线快照/接口夹具（api-fixtures.json） | 已定案 | 跳过非业务历史资产（全量原生零债务重写，疑点时定向回查） |
 | B085 | `docs/repo-audit/batch0-additions.json` | 135 | 旧仓历史分批审计元数据（batch0-additions.json） | 已定案 | 跳过非业务历史资产（全量原生零债务重写，疑点时定向回查） |
 | B085 | `docs/repo-audit/batch1-additions.json` | 30 | 旧仓历史分批审计元数据（batch1-additions.json） | 已定案 | 跳过非业务历史资产（全量原生零债务重写，疑点时定向回查） |
