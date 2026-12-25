@@ -4,7 +4,7 @@
 > **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–5、49 批非业务资产与 `B061` 已定案，波次 6 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–6、49 批非业务资产与 `B061` 已定案，波次 7 精读完毕待拍板）。
 
 ---
 
@@ -254,3 +254,40 @@
 
 #### 4. Bilibili 与抖音等第三方刷视频平台功能（含 `B061` 全套，5 文件）裁决
 - **无限期搁置（既不排入 v1.0，也不排入 v1.1 路线图）**（`B061: src/modules/bili/*`）：彻底规避第三方视频平台反爬、WBI 签名变更与风控维护负担；v1.0 短视频理解与零样本翻唱仅处理用户直接发送或拖入的本地/IM 音视频文件。
+
+---
+
+### 波次 6 瘦身定案（语音/翻唱/视频理解/模块入口 `B056–B060`、`B062–B063`，共 7 批 / 48 文件）
+
+#### 1. 保留进 v1.0（融入统一 Swift 6 + 按需 Python `uv` 架构最优解重实现）
+1. **上下文审核毒化自愈与连续拒收告警**（`B063: image-recovery/*, input-rejection-notice/index.js`）：上游因违规图或敏感内容拒收时，仅在 **LLM 投影层** `offload` 问题图或以安全占位替换零输出被拒输入，完整保留原始聊天记录与附件、绝不自动重试；每会话连续拒收 ≥2 次异步向主人告警。
+2. **草稿未保存即时试听、TTS→ASR 一键自检与失败拟人洗句**（`B063: voice/index.js, song/index.js`）：改语音配置无需先保存即可合并草稿试听（**切端点严禁沿用旧 Key**）；ASR 一键自检用合成测试句转 16k WAV 实测返回 `{ said, heard, ms }`；异步多模态失败用角色口语播报并过硬正则拦截技术堆栈/Token/路径泄漏。
+3. **零 `ffmpeg` 原生音频容器头时长解析 + 静音/HTML 伪装拦截**（`B056: duration.js`；`B057: tts.js`）：纯字节解析 WAV/MP3(ID3v2+VBR)/OGG(Opus 48kHz)/M4A 时长；叠加 4096B 全零采样 WAV 与 200 OK 伪装 HTML 错误页拦截（裸 PCM16 自动封 WAV 头）。
+4. **新版零样本翻唱 5 项通用 DSP 与工程原语**（`B058–B060: pipeline.js, dereverb_blend.py, session-ops.js, session.js, song-utils.js, fetch-file.js, voice-library.js`）：
+   - 先裁 RMS 能量副歌高潮窗 → 双段 RoFormer + 零样本 SVC（`SoulX-Singer`/`YingMusic-SVC`）→ 片段淡入淡出；
+   - 去混响「频谱平坦度逐帧回退」保护（`dereverb_blend`），零 RVC 依赖防 Mel-Band RoFormer 偶发 +15~20 dB 噪点被放大；
+   - 分离后人声轨 `volumedetect < -50 dB` 纯音乐早筛门禁；
+   - 母带混音 `amix=inputs=2:duration=longest:normalize=0` + 相对 LUFS 响度对齐 + `alimiter=limit=0.95` + `320k`（清唱直出）；
+   - 非必选增强步优雅降级、Python 末行单行 JSON 协议、清唱干声槽联动缓存失效、多镜像断点续传与离线拖入 SHA-256 校验。
+5. **本地/IM 短视频理解统一走 Apple 原生 `AVFoundation` 快路径**（`B062: video-understand/*`）：
+   - 双轨合一：MP4/MOV 优先走 `AVAsset`（零进程测时长）+ `AVAssetImageGenerator`（硬件抽帧 + `appliesPreferredTrackTransform = true` 修正竖屏旋转），仅 MKV/WebM/内嵌字幕回退托管 `ffmpeg`；
+   - 护栏固化（`≤100MB` / `≤300s` / 默认 6 帧硬顶 12 帧 / **最长边 ≤768** / 文本早退 ≥8 字 / 软截断 6000 字 / 总超时 45s）+ 帧时间戳锚点 + 未配 ASR 跳过音轨提取；
+   - 三项修补：缓存键仅绑视频内容哈希（GRDB LRU 64 条，不绑死 Prompt）、ASR 极短/用户问画面或含视觉指代时补抽 2–4 帧联合送 VLM、静音检测防 Whisper 幻觉“感谢观看”误跳 VLM、完整 `.srt/.vtt/.ass` 清洗。
+6. **工具前置探能与通用 L2 审批不变式**（`B062: video/index.js`；`B063: imagegen/index.js, song/index.js`）：耗时任务前先查 `ChannelCaps` 能力防白算；无视觉/禁看成品不回传本地路径；仅命中意图才注入指南；**群聊防抖合批含 `>1` 位不同发言人时拒建 L2 确认单并要求单独发起**。
+7. **全部 C 类 4 组实机防坑细则**（纳入后续 `docs/specs/` 工程规范）：
+   - 语音：草稿切端点严清旧 Key、4096B 0 采样 WAV 与 HTML 伪装页拦截、豆包 v3 资源 ID 按后缀映射防 `55000000`、ASR/TTS `baseUrl` 自动剥离误贴后缀、固定音色禁混传自由 `instructions`、系统音色探测失败 5min 冷却重试；
+   - 翻唱与 Python `uv`：macOS `audio-separator[cpu]` 仍走 MPS、`librosa 1.0` 须显式补装 `audioread`、预缓存 `download_checks.json` 防断网直连 GitHub 卡死、torch 冲突共享 `UV_CACHE_DIR` 拆独立子 venv、**Swift 用 `setpgid` 强杀整组 `-pgid` 防 GB 级 Python 孤儿进程**、4KB 滑动窗口防 tqdm `\r` OOM、每步独立子目录防 stem 碰撞、全量劫持环境变量至 `KithPaths`、单 worker 串行 + 低内存档卸载 MLX 辅助模型 + 10min 失败节流 + 发前复核 `isCurrent()`；
+   - 短视频：竖屏 9:16 强制最长边 ≤768、**`ffmpeg` 必加 `-hide_banner -nostdin -protocol_whitelist file`** 与双向字节封顶（帧 4MB/WAV 24MB/stderr 64KB）、无 `Duration` 畸形容器降级 `min(12s, capSec)`、剩余截止时间与取消贯穿全链路、按 `fileHash` 单飞去重 + 全局并发 ≤2 + `BudgetGuard` 前置预检 + `defer` 清理与启动扫孤儿；
+   - 上下文与多模态安全：零输出才撤回被拒输入且规划与原子落盘间禁 `await`、禁把原图 Base64 塞入工具返回、checkpoint 重验 `ownerAuthorizationRevision`、云端生图 Prompt 须过 `containsProtectedText` 防隐私外泄。
+
+#### 2. 延后至 v1.1
+- 通用多 Key 指数冷却池（维持波次 1 瘦身决议，不进 v1.0，`B056–B057: key-pool.js, fish.js`）。
+- 翻唱和声/伴唱拆轨（`bs_roformer_karaoke`）与无伴奏变调的纯八度自动定调（`0 / ±12`）（`B058`）。
+- 超长视频（`>300s`）分段章节摘要与场景切换（Scene Change）自适应抽帧（`B062`）。
+- 角色多参考图形象库/画作编号图库、表情包库与批量视觉起名、自主创作动机挂钩（`B063`）。
+
+#### 3. 彻底废弃
+- 传统训练型 **RVC / Applio / GPL `Rubber Band`** 全家桶及专属后处理（`rvc.js`、`repo.js`、`stack.js`、`voice-library.js` `.pth/.index`、`voice_profile.py`、`tone_match.py`、`key_plan.py` 伴奏移调、`octave_splice.py`、`gender_check.py`、`convertSpeech`、`voiceConverters`、`AURABOT_*`，`B057–B060`, `B063`）。
+- 本地与云端 **生视频全套**（MiniMax Hailuo、自定义异步生视频、4 帧自检与宽松确认词门控，`B062: video/*`）。
+- 过时语音/灰产/搜歌爬虫：`edge-tts` 私有 venv、BreezeBlue 灰产登录领额度、网易云 `netease.js` 爬虫、`local_music.js` 全盘扫歌、`.no-vocals.json`、Codex 生图 OAuth、Pollinations 中文转译特判与旧 `BUILTINS`（含已搁置 `bili`）（`B056–B060`, `B063`）。
+- 旧仓工程债务：双轨重复抽帧代码、散落 `~/Kith/rvc` 与 `.Trash` 路径、同步非原子 JSON 缓存、Base64 帧驻留内存、`wav.js` 空壳、DSH `speechToText`/OneBot 专属自检、`ffmpeg -i` 靠退出码 1 测时长与空 `catch {}` 吞错（`B056–B060`, `B062–B063`）。
