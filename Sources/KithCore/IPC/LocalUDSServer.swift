@@ -64,7 +64,7 @@ public actor LocalUDSServer {
     private let clientIOQueue = DispatchQueue(
         label: "kith.uds.server.client-io",
         qos: .userInitiated,
-        attributes: .concurrent
+        attributes: .concurrent,
     )
 
     private var pidLock: AcquiredPIDLock?
@@ -78,7 +78,7 @@ public actor LocalUDSServer {
     public init(
         socketURL: URL,
         pidFileURL: URL,
-        maxFrameBytes: Int = UDSFrameCodec.defaultMaxFrameBytes
+        maxFrameBytes: Int = UDSFrameCodec.defaultMaxFrameBytes,
     ) {
         self.socketURL = socketURL.standardizedFileURL
         self.pidFileURL = pidFileURL.standardizedFileURL
@@ -88,7 +88,7 @@ public actor LocalUDSServer {
     /// Acquires `DaemonPIDLock`, binds `AF_UNIX` socket with POSIX `0600`, and begins accepting clients.
     public func start(
         handler: @escaping RequestHandler,
-        onAfterResponseSent: PostResponseHook? = nil
+        onAfterResponseSent: PostResponseHook? = nil,
     ) throws {
         guard !isRunning else { return }
 
@@ -137,13 +137,13 @@ public actor LocalUDSServer {
             throw error
         }
 
-        self.pidLock = acquiredLock
-        self.listenFD = fd
-        self.acceptWakeWriteFD = wakePipe.writeFD
-        self.isRunning = true
+        pidLock = acquiredLock
+        listenFD = fd
+        acceptWakeWriteFD = wakePipe.writeFD
+        isRunning = true
 
         let group = DispatchGroup()
-        self.acceptGroup = group
+        acceptGroup = group
         group.enter()
 
         acceptQueue.async { [weak self] in
@@ -178,7 +178,7 @@ public actor LocalUDSServer {
                             await self?.attachClient(
                                 fd: clientFD,
                                 handler: handler,
-                                onAfterResponseSent: onAfterResponseSent
+                                onAfterResponseSent: onAfterResponseSent,
                             )
                         }
                     }
@@ -190,10 +190,8 @@ public actor LocalUDSServer {
     /// Broadcasts a `DaemonServerEvent` to all currently connected local clients.
     public func broadcast(_ event: DaemonServerEvent) throws {
         let encoded = try UDSFrameCodec.encode(.event(event), maxFrameBytes: maxFrameBytes)
-        for session in clients.values {
-            if !session.writeFrame(encoded) {
-                session.requestClose()
-            }
+        for session in clients.values where !session.writeFrame(encoded) {
+            session.requestClose()
         }
     }
 
@@ -238,7 +236,7 @@ public actor LocalUDSServer {
     private func attachClient(
         fd clientFD: Int32,
         handler: @escaping RequestHandler,
-        onAfterResponseSent: PostResponseHook?
+        onAfterResponseSent: PostResponseHook?,
     ) {
         guard isRunning else {
             _ = Darwin.close(clientFD)
@@ -258,7 +256,7 @@ public actor LocalUDSServer {
             id: sessionID,
             fd: clientFD,
             wakeReadFD: wakePipe.readFD,
-            wakeWriteFD: wakePipe.writeFD
+            wakeWriteFD: wakePipe.writeFD,
         )
         let group = DispatchGroup()
         clients[sessionID] = session
@@ -276,7 +274,7 @@ public actor LocalUDSServer {
             }
 
             var decoderBuffer = UDSFrameDecoderBuffer(maxFrameBytes: maxBytes)
-            var readBuf = [UInt8](repeating: 0, count: 16_384)
+            var readBuf = [UInt8](repeating: 0, count: 16384)
             var pollFDs = [
                 pollfd(fd: clientFD, events: Int16(POLLIN), revents: 0),
                 pollfd(fd: wakePipe.readFD, events: Int16(POLLIN), revents: 0),
@@ -296,17 +294,17 @@ public actor LocalUDSServer {
                 if (pollFDs[0].revents & Int16(POLLIN | POLLHUP | POLLERR)) != 0 {
                     let count = Darwin.read(clientFD, &readBuf, readBuf.count)
                     if count > 0 {
-                        let chunk = Data(readBuf[0..<count])
+                        let chunk = Data(readBuf[0 ..< count])
                         do {
                             let frames = try decoderBuffer.append(chunk)
                             for frame in frames {
-                                guard case .request(let request) = frame else { continue }
+                                guard case let .request(request) = frame else { continue }
                                 Task {
                                     let response = await handler(request)
                                     do {
                                         let encoded = try UDSFrameCodec.encode(
                                             .response(response),
-                                            maxFrameBytes: maxBytes
+                                            maxFrameBytes: maxBytes,
                                         )
                                         let wrote = session.writeFrame(encoded)
                                         if wrote, let onAfterResponseSent {
@@ -349,7 +347,7 @@ public actor LocalUDSServer {
         KithDomainError(
             code: .daemonUnavailable,
             userFacingSummaryKey: "error.daemon.uds_server_failed",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

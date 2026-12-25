@@ -78,12 +78,12 @@ public struct EndpointBoundSecretManager: Sendable {
         secretKey: String,
         previous: EndpointDescriptor?,
         next: EndpointDescriptor,
-        patch: SecretPatchValue
+        patch: SecretPatchValue,
     ) async throws -> EndpointSecretPatchResult {
         let endpointChanged = previous.map { !$0.isEquivalent(to: next) } ?? false
 
         switch patch {
-        case .set(let newSecret):
+        case let .set(newSecret):
             try await store.set(newSecret, forKey: secretKey)
             return .updated
 

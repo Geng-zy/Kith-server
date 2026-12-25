@@ -10,14 +10,14 @@ public enum UDSFrameCodec: Sendable {
 
     public static func encode(
         _ frame: DaemonIPCFrame,
-        maxFrameBytes: Int = defaultMaxFrameBytes
+        maxFrameBytes: Int = defaultMaxFrameBytes,
     ) throws -> Data {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         let payload = try encoder.encode(frame)
         guard !payload.isEmpty, payload.count <= maxFrameBytes else {
             throw protocolError(
-                "Encoded UDS frame size \(payload.count) is outside allowed range 1...\(maxFrameBytes)."
+                "Encoded UDS frame size \(payload.count) is outside allowed range 1...\(maxFrameBytes).",
             )
         }
 
@@ -45,7 +45,7 @@ public enum UDSFrameCodec: Sendable {
         KithDomainError(
             code: .daemonIPCProtocolMismatch,
             userFacingSummaryKey: "error.ipc.protocol_mismatch",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }
@@ -85,7 +85,7 @@ public struct UDSFrameDecoderBuffer: Sendable {
             guard declaredLength <= maxFrameBytes else {
                 buffer.removeAll(keepingCapacity: false)
                 throw UDSFrameCodec.protocolError(
-                    "Rejected oversized UDS frame declaring \(declaredLength) bytes (max \(maxFrameBytes))."
+                    "Rejected oversized UDS frame declaring \(declaredLength) bytes (max \(maxFrameBytes)).",
                 )
             }
 
@@ -96,8 +96,8 @@ public struct UDSFrameDecoderBuffer: Sendable {
 
             let payloadStart = buffer.index(start, offsetBy: UDSFrameCodec.headerByteCount)
             let payloadEnd = buffer.index(start, offsetBy: totalNeeded)
-            let payload = Data(buffer[payloadStart..<payloadEnd])
-            buffer.removeSubrange(start..<payloadEnd)
+            let payload = Data(buffer[payloadStart ..< payloadEnd])
+            buffer.removeSubrange(start ..< payloadEnd)
 
             let frame = try UDSFrameCodec.decodePayload(payload)
             frames.append(frame)

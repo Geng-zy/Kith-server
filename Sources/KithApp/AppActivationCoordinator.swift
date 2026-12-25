@@ -34,15 +34,15 @@ public struct SMMainAppLoginItemBackend: LoginItemServiceBackend, Sendable {
     public func currentStatus() -> LoginItemRegistrationState {
         switch SMAppService.mainApp.status {
         case .notRegistered:
-            return .notRegistered
+            .notRegistered
         case .enabled:
-            return .enabled
+            .enabled
         case .requiresApproval:
-            return .requiresApproval
+            .requiresApproval
         case .notFound:
-            return .unavailable
+            .unavailable
         @unknown default:
-            return .unavailable
+            .unavailable
         }
     }
 
@@ -84,7 +84,7 @@ public actor AppActivationCoordinator {
 
     public init(
         loginBackend: any LoginItemServiceBackend = SMMainAppLoginItemBackend(),
-        policyBackend: any ActivationPolicyBackend = NSApplicationActivationPolicyBackend()
+        policyBackend: any ActivationPolicyBackend = NSApplicationActivationPolicyBackend(),
     ) {
         self.loginBackend = loginBackend
         self.policyBackend = policyBackend

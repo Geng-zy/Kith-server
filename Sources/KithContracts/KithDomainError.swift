@@ -30,7 +30,7 @@ public struct KithDomainError: Error, Sendable, Equatable, Codable {
         code: KithErrorCode,
         userFacingSummaryKey: String,
         diagnosticDetail: String,
-        isRetryable: Bool = false
+        isRetryable: Bool = false,
     ) {
         self.code = code
         self.userFacingSummaryKey = userFacingSummaryKey

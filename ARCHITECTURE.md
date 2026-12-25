@@ -1,0 +1,94 @@
+# Architecture
+
+This document describes the module boundaries, runtime topology, resource governance, and storage architecture of `Kith-server`.
+
+---
+
+## 1. Seven-Module SwiftPM DAG
+
+`Kith-server` enforces a strict directed acyclic graph (DAG) across 7 SwiftPM targets under Swift 6 strict concurrency (`swiftLanguageModes: [.v6]`):
+
+```mermaid
+flowchart TD
+    KithContracts["KithContracts (Library · Zero 3rd-party deps)"]
+    KithCore["KithCore (Library · Paths, Security, IPC, Governor)"]
+    KithMemory["KithMemory (Library · GRDB v7, FTS5, Evolution)"]
+    KithAI["KithAI (Library · mlx-swift, mlx-swift-lm, mlx-audio)"]
+    KithChannels["KithChannels (Library · Equal IM Gateways)"]
+    KithDaemon["KithDaemon (Executable · Headless Local-UDS Runtime)"]
+    KithApp["KithApp (Executable · Native SwiftUI Desktop Host)"]
+
+    KithCore --> KithContracts
+    KithMemory --> KithCore
+    KithAI --> KithCore
+    KithChannels --> KithCore
+    KithDaemon --> KithMemory
+    KithDaemon --> KithAI
+    KithDaemon --> KithChannels
+    KithApp --> KithContracts
+    KithApp --> KithCore
+```
+
+### Strict `KithApp` Isolation Boundary
+
+- `KithApp` **only** depends on `KithContracts` and `KithCore`.
+- `KithApp` **never** links `KithMemory`, `KithAI`, `KithChannels`, or `KithDaemon` (verified continuously by `scripts/ci_guard.sh`).
+- All desktop-to-daemon control, status queries, task progress streams, and signaling travel over the versioned local UDS protocol (`LocalUDSClient` ↔ `LocalUDSServer`).
+- Internal extensibility uses three minimal Swift protocols in `KithContracts` (`ChannelAdapter`, `LLMProvider`, `AvatarRenderer`) rather than a third-party dynamic plugin loader.
+
+---
+
+## 2. Pure Swift Resident Core vs On-Demand Python `uv` Boundary
+
+To keep idle RAM low and avoid brittle runtime coupling, workloads are split cleanly across two execution planes:
+
+| Execution Plane | Components | Lifecycle & Isolation |
+| :--- | :--- | :--- |
+| **Pure Swift Resident Core** | `KithDaemon`, `LocalUDSServer`, `GRDB.swift` SQLite + `NLTokenizer` FTS5, `mlx-swift` / `mlx-swift-lm` / `mlx-audio-swift`, IM transports, `AVFoundation` video fast path, `IOKit` power & `ProcessInfo` App Nap | Runs natively in `KithDaemon` with Swift 6 actor isolation; zero Python dependency for daily chat, memory, IM, or voice calls. |
+| **On-Demand Python `uv` & `ffmpeg` Workers** | `mflux` local image generation, `audio-separator` + `SoulX-Singer` / `YingMusic-SVC` singing cover, `MatAnyone 2` alpha matting, managed `ffmpeg` | Launched on demand via `ProcessGroupRunner` (`posix_spawn` + `POSIX_SPAWN_SETPGROUP`) with `SubprocessEnvironment` hijacking all 10 root/cache variables into `KithPaths`. Single-task crash or cancellation terminates the entire `-pgid` group without affecting `KithDaemon`. |
+
+---
+
+## 3. Zero-XPC Headless Daemon & Launch Topology
+
+`Kith-server` intentionally eliminates XPC and `SMAppService.daemon` so unnotarized open-source builds work reliably on macOS without developer-signed launchd privilege friction:
+
+```mermaid
+flowchart LR
+    Login["macOS Login Session"] -->|"SMAppService.mainApp"| App["KithApp (Menu-Bar Host)"]
+    App -->|"AppActivationCoordinator"| Dock["LSUIElement Accessory / Regular Window"]
+    App -->|"DaemonSupervisor (posix_spawn + setpgid)"| Daemon["KithCoreDaemon (Headless Process)"]
+    App <-->|"LocalUDSClient <-> LocalUDSServer (0600 AF_UNIX)"| Daemon
+    Daemon -->|"Reserved WebRTCAudioTrackSignal Slot"| FutureRTC["Future Audio WebRTC Transport"]
+```
+
+- **Login Item (`LoginItemController`)**: Uses `ServiceManagement.SMAppService.mainApp` exclusively.
+- **Process Supervision (`DaemonSupervisor`)**: Launches `KithDaemon` in its own process group, monitors stdout readiness marker, auto-recovers from unexpected `SIGKILL`/crashes with configurable exponential backoff, resets `restartAttempt` after running healthily past `rapidCrashWindowSeconds`, and trips `.diagnosticSafeMode` on rapid crash loops (`≥ 3` crashes in `10 s`).
+- **Single-Instance Locking (`DaemonPIDLock`)**: Uses non-blocking exclusive `flock` on `<KITH_ROOT>/runtime/kithd.pid` before cleaning stale `.sock` files, guaranteeing an active daemon socket is never unlinked by a second invocation.
+- **Zero Exposed Ports**: In v1.0, `KithCoreDaemon` binds exclusively to `<KITH_ROOT>/runtime/kithd.sock` (`0600`, `SO_NOSIGPIPE`, `< 104`-byte `sun_path` enforcement).
+
+---
+
+## 4. Adaptive Memory Governance & 24/7 Power Keepalive
+
+- **`HardwareMemoryGovernor` (Actor)**:
+  - Samples `ProcessInfo.physicalMemory` and Metal `recommendedMaxWorkingSetSize` to classify `.compact16GB`, `.balanced24To36GB`, or `.abundant48GBPlus`.
+  - Subscribes to `DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical])` and broadcasts eviction across registered handlers with per-handler fault isolation.
+  - Enforces `maxConcurrentHeavySubprocesses` using internal unique `UUID` slot tokens (preventing duplicate caller `taskID`s from bypassing 16 GB mutual exclusion) and instant cancellation unblocking.
+- **`PowerKeepaliveController` (Actor)**:
+  - Reference-counts keepalive reasons (`.activeVoiceCall`, `.heavyMultimodalTask`, `.unattendedDaemon`).
+  - Synchronously coordinates both macOS IOKit `IOPMAssertion` (`kIOPMAssertionTypePreventUserIdleSystemSleep`) and App Nap suppression (`ProcessInfoAppNapBackend` actor using `.idleSystemSleepDisabled`, `.suddenTerminationDisabled`, `.automaticTerminationDisabled`).
+  - Automatically releases both on battery `≤ 20%` (`.deferredLowBattery`) unless `.activeVoiceCall` is active; releases everything idempotently during daemon shutdown.
+
+---
+
+## 5. Multi-Character Isolated Storage Architecture (`KithMemory`)
+
+- **Physical Isolation**: Each character owns an independent SQLite database at `<KITH_ROOT>/data/characters/<character_id>/kith.sqlite` opened via GRDB v7 `DatabasePool` (`WAL`, `synchronous = NORMAL`, `foreign_keys = ON`, `busy_timeout = 5000`). Shared optional owner profile metadata resides separately at `<KITH_ROOT>/data/shared/owner_card.json` (`0600`).
+- **9 Normalized Core Tables + FTS5 + Sync Triggers (`v1_initial_schema`)**:
+  - `messages`, `memory_facts`, `memory_entities`, `memory_edges`, `memory_deletions`, `persona_dynamic_traits`, `persona_snapshots`, `evolution_state`, `scheduled_tasks`.
+  - Virtual table `memory_facts_fts` (`unicode61 remove_diacritics 2`) fed by `NLTokenizerSegmenter` (`OR`-disjunction default ranked by `bm25()`).
+  - SQLite triggers `trg_memory_facts_ad` (`AFTER DELETE`) and `trg_memory_facts_au` (`AFTER UPDATE OF segmented_text`) keep `memory_facts_fts` strictly synchronized on cascade deletes and edits so deleted private messages leave zero FTS5 orphans.
+- **Safety Guarantees**:
+  - Refuses to open databases whose `PRAGMA user_version` exceeds the runtime `DatabaseMigrations.currentSchemaVersion` without mutating the file.
+  - Detects `SQLITE_CORRUPT (11)` / `SQLITE_NOTADB (26)` via `PRAGMA quick_check`, atomically quarantines the `.sqlite`, `-wal`, and `-shm` triplet as `*.broken-<unix_ts>`, and rebuilds a clean store.

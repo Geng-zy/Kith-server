@@ -25,7 +25,7 @@ public final class AcquiredPIDLock: Sendable {
         self.pid = pid
         self.pidFileURL = pidFileURL
         self.socketFileURL = socketFileURL
-        self.state = OSAllocatedUnfairLock(initialState: LockState(fd: fd))
+        state = OSAllocatedUnfairLock(initialState: LockState(fd: fd))
     }
 
     deinit {
@@ -58,30 +58,30 @@ public enum DaemonPIDLock: Sendable {
     public static func acquire(
         pidFile: URL,
         socketFile: URL,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) throws -> AcquiredPIDLock {
         let normalizedPID = pidFile.standardizedFileURL
         let normalizedSock = socketFile.standardizedFileURL
 
         try fileManager.createDirectory(
             at: normalizedPID.deletingLastPathComponent(),
-            withIntermediateDirectories: true
+            withIntermediateDirectories: true,
         )
         try fileManager.createDirectory(
             at: normalizedSock.deletingLastPathComponent(),
-            withIntermediateDirectories: true
+            withIntermediateDirectories: true,
         )
 
         let fd = Darwin.open(
             normalizedPID.path,
             O_CREAT | O_RDWR | O_NOFOLLOW | O_CLOEXEC,
-            mode_t(0o600)
+            mode_t(0o600),
         )
         guard fd >= 0 else {
             throw KithDomainError(
                 code: .daemonUnavailable,
                 userFacingSummaryKey: "error.daemon.pid_lock_open_failed",
-                diagnosticDetail: "Failed to open PID lock file (errno=\(errno))."
+                diagnosticDetail: "Failed to open PID lock file (errno=\(errno)).",
             )
         }
 
@@ -94,13 +94,13 @@ public enum DaemonPIDLock: Sendable {
                 throw KithDomainError(
                     code: .daemonAlreadyRunning,
                     userFacingSummaryKey: "error.daemon.already_running",
-                    diagnosticDetail: "Another KithCoreDaemon instance already holds the PID flock."
+                    diagnosticDetail: "Another KithCoreDaemon instance already holds the PID flock.",
                 )
             }
             throw KithDomainError(
                 code: .daemonUnavailable,
                 userFacingSummaryKey: "error.daemon.pid_lock_failed",
-                diagnosticDetail: "flock on PID file failed (errno=\(err))."
+                diagnosticDetail: "flock on PID file failed (errno=\(err)).",
             )
         }
 
@@ -113,7 +113,7 @@ public enum DaemonPIDLock: Sendable {
             throw KithDomainError(
                 code: .daemonUnavailable,
                 userFacingSummaryKey: "error.daemon.pid_write_failed",
-                diagnosticDetail: "Failed to reset PID lock file (errno=\(err))."
+                diagnosticDetail: "Failed to reset PID lock file (errno=\(err)).",
             )
         }
 
@@ -124,7 +124,7 @@ public enum DaemonPIDLock: Sendable {
                 let n = Darwin.write(fd, base.advanced(by: offset), rawBuffer.count - offset)
                 if n > 0 {
                     offset += n
-                } else if n == -1 && errno == EINTR {
+                } else if n == -1, errno == EINTR {
                     continue
                 } else {
                     return false
@@ -139,7 +139,7 @@ public enum DaemonPIDLock: Sendable {
             throw KithDomainError(
                 code: .daemonUnavailable,
                 userFacingSummaryKey: "error.daemon.pid_write_failed",
-                diagnosticDetail: "Failed to write/fsync PID lock file (errno=\(err))."
+                diagnosticDetail: "Failed to write/fsync PID lock file (errno=\(err)).",
             )
         }
 
@@ -153,7 +153,7 @@ public enum DaemonPIDLock: Sendable {
             fd: fd,
             pid: currentPID,
             pidFileURL: normalizedPID,
-            socketFileURL: normalizedSock
+            socketFileURL: normalizedSock,
         )
     }
 }

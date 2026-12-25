@@ -25,14 +25,14 @@ public struct DaemonSupervisorPolicy: Sendable, Equatable {
         maxRapidCrashes: 3,
         rapidCrashWindowSeconds: 10,
         backoffIntervalsNanoseconds: [200_000_000, 500_000_000, 1_000_000_000],
-        stopGracePeriod: .milliseconds(500)
+        stopGracePeriod: .milliseconds(500),
     )
 
     public init(
         maxRapidCrashes: Int = 3,
         rapidCrashWindowSeconds: TimeInterval = 10,
         backoffIntervalsNanoseconds: [UInt64] = [200_000_000, 500_000_000, 1_000_000_000],
-        stopGracePeriod: Duration = .milliseconds(500)
+        stopGracePeriod: Duration = .milliseconds(500),
     ) {
         self.maxRapidCrashes = max(1, maxRapidCrashes)
         self.rapidCrashWindowSeconds = max(0.1, rapidCrashWindowSeconds)
@@ -59,10 +59,11 @@ public actor DaemonSupervisor {
     public nonisolated let states: AsyncStream<DaemonSupervisorState>
 
     private let stateContinuation: AsyncStream<DaemonSupervisorState>.Continuation
+    private let nowProvider: @Sendable () -> Date
     private let monitorQueue = DispatchQueue(
         label: "kith.supervisor.monitor",
         qos: .userInitiated,
-        attributes: .concurrent
+        attributes: .concurrent,
     )
 
     private var currentState: DaemonSupervisorState = .stopped
@@ -78,16 +79,18 @@ public actor DaemonSupervisor {
         arguments: [String] = [],
         environment: SubprocessEnvironment,
         policy: DaemonSupervisorPolicy = .default,
-        readinessMarker: String? = nil
+        readinessMarker: String? = nil,
+        nowProvider: @escaping @Sendable () -> Date = Date.init,
     ) {
         self.executableURL = executableURL.standardizedFileURL
         self.arguments = arguments
         self.environment = environment
         self.policy = policy
         self.readinessMarker = readinessMarker
+        self.nowProvider = nowProvider
         let (stream, continuation) = AsyncStream.makeStream(of: DaemonSupervisorState.self)
-        self.states = stream
-        self.stateContinuation = continuation
+        states = stream
+        stateContinuation = continuation
     }
 
     deinit {
@@ -144,7 +147,7 @@ public actor DaemonSupervisor {
         try POSIXSpawnSupport.validateLaunchInputs(
             executableURL: executableURL,
             arguments: arguments,
-            workingDirectory: nil
+            workingDirectory: nil,
         )
 
         transition(to: .starting)
@@ -153,7 +156,7 @@ public actor DaemonSupervisor {
             executablePath: executableURL.path,
             arguments: arguments,
             environmentEntries: environment.formattedEntries(),
-            workingDirectoryPath: nil
+            workingDirectoryPath: nil,
         )
 
         let childPID = spawned.pid
@@ -177,7 +180,7 @@ public actor DaemonSupervisor {
                 maxBytes: 64 * 1024,
                 onChunk: { chunk in
                     guard let marker else { return }
-                    let piece = String(decoding: chunk, as: UTF8.self)
+                    let piece = String(bytes: chunk, encoding: .utf8) ?? ""
                     let shouldSignal = readinessBox.withLock { state -> Bool in
                         guard !state.signaled else { return false }
                         state.buffer += piece
@@ -195,7 +198,7 @@ public actor DaemonSupervisor {
                             await supervisor.markChildReady(pid: childPID)
                         }
                     }
-                }
+                },
             )
             group.leave()
         }
@@ -205,7 +208,7 @@ public actor DaemonSupervisor {
             _ = POSIXSpawnSupport.drainPipe(
                 fd: spawned.stderrReadFD,
                 maxBytes: 64 * 1024,
-                onChunk: nil
+                onChunk: nil,
             )
             group.leave()
         }
@@ -235,9 +238,12 @@ public actor DaemonSupervisor {
             return
         }
 
-        let now = Date()
+        let now = nowProvider()
         let cutoff = now.addingTimeInterval(-policy.rapidCrashWindowSeconds)
         recentCrashTimestamps.removeAll { $0 < cutoff }
+        if recentCrashTimestamps.isEmpty {
+            restartAttempt = 0
+        }
         recentCrashTimestamps.append(now)
 
         if recentCrashTimestamps.count >= policy.maxRapidCrashes {
@@ -273,9 +279,12 @@ public actor DaemonSupervisor {
         do {
             try launchChild()
         } catch {
-            let now = Date()
+            let now = nowProvider()
             let cutoff = now.addingTimeInterval(-policy.rapidCrashWindowSeconds)
             recentCrashTimestamps.removeAll { $0 < cutoff }
+            if recentCrashTimestamps.isEmpty {
+                restartAttempt = 0
+            }
             recentCrashTimestamps.append(now)
             transition(to: .diagnosticSafeMode(recentCrashCount: recentCrashTimestamps.count))
         }

@@ -28,7 +28,7 @@ let package = Package(
         // Layer 0: Pure Sendable contracts and internal protocols (zero third-party deps)
         .target(
             name: "KithContracts",
-            dependencies: []
+            dependencies: [],
         ),
 
         // Layer 1: Runtime foundation (KithPaths, secrets, logging, security, memory governor)
@@ -36,7 +36,7 @@ let package = Package(
             name: "KithCore",
             dependencies: [
                 "KithContracts",
-            ]
+            ],
         ),
 
         // Layer 2a: Four-layer timeline memory, personality evolution, and reminders
@@ -45,7 +45,7 @@ let package = Package(
             dependencies: [
                 "KithCore",
                 .product(name: "GRDB", package: "GRDB.swift"),
-            ]
+            ],
         ),
 
         // Layer 2b: LLM gateway, BudgetGuard, on-device MLX LM & MLX Audio
@@ -59,7 +59,7 @@ let package = Package(
                 .product(name: "MLXAudioCore", package: "mlx-audio-swift"),
                 .product(name: "MLXAudioTTS", package: "mlx-audio-swift"),
                 .product(name: "MLXAudioSTT", package: "mlx-audio-swift"),
-            ]
+            ],
         ),
 
         // Layer 2c: Equal multi-channel IM gateway (OneBot v11/Milky & Telegram)
@@ -67,7 +67,7 @@ let package = Package(
             name: "KithChannels",
             dependencies: [
                 "KithCore",
-            ]
+            ],
         ),
 
         // Layer 3a: Headless local-UDS daemon
@@ -77,7 +77,7 @@ let package = Package(
                 "KithMemory",
                 "KithAI",
                 "KithChannels",
-            ]
+            ],
         ),
 
         // Layer 3b: Native macOS desktop app (strictly isolated from daemon business layers)
@@ -86,40 +86,40 @@ let package = Package(
             dependencies: [
                 "KithContracts",
                 "KithCore",
-            ]
+            ],
         ),
 
         // Stratified Test Targets
         .testTarget(
             name: "KithContractsTests",
-            dependencies: ["KithContracts"]
+            dependencies: ["KithContracts"],
         ),
         .testTarget(
             name: "KithCoreTests",
-            dependencies: ["KithCore"]
+            dependencies: ["KithCore"],
         ),
         .testTarget(
             name: "KithMemoryTests",
             dependencies: [
                 "KithMemory",
                 .product(name: "GRDB", package: "GRDB.swift"),
-            ]
+            ],
         ),
         .testTarget(
             name: "KithChannelsTests",
-            dependencies: ["KithChannels"]
+            dependencies: ["KithChannels"],
         ),
         .testTarget(
             name: "KithAITests",
             dependencies: [
                 "KithAI",
                 .product(name: "MLX", package: "mlx-swift"),
-            ]
+            ],
         ),
         .testTarget(
             name: "KithDaemonTests",
-            dependencies: ["KithDaemon"]
+            dependencies: ["KithDaemon"],
         ),
     ],
-    swiftLanguageModes: [.v6]
+    swiftLanguageModes: [.v6],
 )

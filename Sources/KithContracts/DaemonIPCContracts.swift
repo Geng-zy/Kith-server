@@ -43,7 +43,7 @@ public struct BackgroundTaskProgress: Sendable, Equatable, Codable, Identifiable
         titleKey: String,
         fractionCompleted: Double,
         phase: BackgroundTaskPhase,
-        detail: String? = nil
+        detail: String? = nil,
     ) {
         self.id = id
         self.kind = kind
@@ -60,18 +60,20 @@ public enum DaemonRequestPayload: Sendable, Equatable, Codable {
     case hardwareSnapshot
     case reclaimModels(reason: String)
     case sendMessage(channelID: ChannelEntityID, text: String, attachmentRelativePaths: [String])
+    case sendWebRTCSignal(WebRTCAudioTrackSignal)
     case cancelTask(taskID: String)
     case shutdown
 
     public var methodName: String {
         switch self {
-        case .ping: return "ping"
-        case .getStatus: return "status"
-        case .hardwareSnapshot: return "hardwareSnapshot"
-        case .reclaimModels: return "reclaimModels"
-        case .sendMessage: return "sendMessage"
-        case .cancelTask: return "cancelTask"
-        case .shutdown: return "shutdown"
+        case .ping: "ping"
+        case .getStatus: "status"
+        case .hardwareSnapshot: "hardwareSnapshot"
+        case .reclaimModels: "reclaimModels"
+        case .sendMessage: "sendMessage"
+        case .sendWebRTCSignal: "sendWebRTCSignal"
+        case .cancelTask: "cancelTask"
+        case .shutdown: "shutdown"
         }
     }
 }
@@ -84,7 +86,7 @@ public struct DaemonRequest: Sendable, Equatable, Codable, Identifiable {
     public init(
         id: String,
         protocolVersion: DaemonProtocolVersion = .current,
-        payload: DaemonRequestPayload
+        payload: DaemonRequestPayload,
     ) {
         self.id = id
         self.protocolVersion = protocolVersion
@@ -106,7 +108,7 @@ public struct DaemonStatusSnapshot: Sendable, Equatable, Codable {
         memoryTier: HardwareMemoryTier,
         volumeStatus: ExternalVolumeStatus,
         activeTaskCount: Int,
-        keepaliveState: String = "inactive"
+        keepaliveState: String = "inactive",
     ) {
         self.pid = pid
         self.uptimeSeconds = uptimeSeconds
@@ -135,7 +137,7 @@ public struct DaemonHardwareSnapshotPayload: Sendable, Equatable, Codable {
         manualOverride: HardwareMemoryTier?,
         isOverridingAboveHardware: Bool,
         budget: HardwareMemoryBudget,
-        pressureLevel: String
+        pressureLevel: String,
     ) {
         self.physicalMemoryBytes = physicalMemoryBytes
         self.recommendedMaxWorkingSetBytes = recommendedMaxWorkingSetBytes
@@ -182,7 +184,7 @@ public struct DaemonResponse: Sendable, Equatable, Codable {
     public init(
         requestID: String,
         protocolVersion: DaemonProtocolVersion = .current,
-        result: DaemonResponseResult
+        result: DaemonResponseResult,
     ) {
         self.requestID = requestID
         self.protocolVersion = protocolVersion
@@ -195,8 +197,12 @@ public enum DaemonServerEvent: Sendable, Equatable, Codable {
     case channelEvent(ChannelEvent)
     case taskProgress(BackgroundTaskProgress)
     case storageAndMemoryChanged(memoryTier: HardwareMemoryTier, volumeStatus: ExternalVolumeStatus)
+    case webRTCSignal(WebRTCAudioTrackSignal)
     case daemonShuttingDown(pid: Int32, reason: String)
 }
+
+/// Alias preserving semantic clarity when referencing daemon server push event payloads.
+public typealias DaemonEventPayload = DaemonServerEvent
 
 /// Top-level local UDS IPC frame (4-byte big-endian length prefix + UTF-8 JSON payload).
 public enum DaemonIPCFrame: Sendable, Equatable, Codable {

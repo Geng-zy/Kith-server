@@ -3,6 +3,7 @@
 import Foundation
 import KithContracts
 import KithCore
+import os
 import Testing
 
 /// Deterministic one-shot async gate for zero-sleep IPC shutdown tests.
@@ -53,8 +54,9 @@ struct LocalUDSIPCTests {
 
     // MARK: - 1. UDSFrameCodec Sticky/Partial Packets & Oversized Rejection
 
-    @Test("UDSFrameDecoderBuffer reassembles sticky and byte-by-byte fragmented frames and rejects >4MiB or 0-byte headers")
-    func frameCodecStickyPartialAndOversized() throws {
+    @Test
+    func `UDSFrameDecoderBuffer reassembles sticky and byte-by-byte fragmented frames and rejects >4MiB or 0-byte headers`(
+    ) throws {
         let fixedDate = Date(timeIntervalSince1970: 1_798_000_000)
         let originalFrames: [DaemonIPCFrame] = [
             .request(DaemonRequest(id: "r1", payload: .ping)),
@@ -64,14 +66,14 @@ struct LocalUDSIPCTests {
 
         var combined = Data()
         for frame in originalFrames {
-            combined.append(try UDSFrameCodec.encode(frame))
+            try combined.append(UDSFrameCodec.encode(frame))
         }
 
         // Feed byte-by-byte to simulate extreme fragmentation.
         var byteDecoder = UDSFrameDecoderBuffer()
         var decodedByByte: [DaemonIPCFrame] = []
         for byte in combined {
-            decodedByByte.append(contentsOf: try byteDecoder.append(Data([byte])))
+            try decodedByByte.append(contentsOf: byteDecoder.append(Data([byte])))
         }
         #expect(decodedByByte == originalFrames)
         #expect(byteDecoder.bufferedByteCount == 0)
@@ -84,8 +86,8 @@ struct LocalUDSIPCTests {
         var sizeIdx = 0
         while offset < combined.count {
             let step = min(chunkSizes[sizeIdx % chunkSizes.count], combined.count - offset)
-            let slice = combined.subdata(in: offset..<(offset + step))
-            decodedByChunks.append(contentsOf: try chunkDecoder.append(slice))
+            let slice = combined.subdata(in: offset ..< (offset + step))
+            try decodedByChunks.append(contentsOf: chunkDecoder.append(slice))
             offset += step
             sizeIdx += 1
         }
@@ -113,8 +115,9 @@ struct LocalUDSIPCTests {
 
     // MARK: - 2. DaemonPIDLock Exclusive Flock & Stale Socket Cleanup
 
-    @Test("DaemonPIDLock blocks concurrent acquisition with daemonAlreadyRunning and cleans stale unlocked sockets")
-    func daemonPIDLockExclusivityAndStaleCleanup() throws {
+    @Test
+    func `DaemonPIDLock blocks concurrent acquisition with daemonAlreadyRunning and cleans stale unlocked sockets`(
+    ) throws {
         let dir = try makeShortSocketDir()
         defer { cleanup(dir) }
 
@@ -152,8 +155,9 @@ struct LocalUDSIPCTests {
 
     // MARK: - 3. Real Full-Duplex LocalUDSServer <-> LocalUDSClient Integration
 
-    @Test("LocalUDSServer and LocalUDSClient enforce 0600 socket, handle 10 concurrent multiplexed requests, broadcast events, and fail pending requests cleanly on stop")
-    func realFullDuplexUDSMultiplexingBroadcastAndShutdown() async throws {
+    @Test
+    func `LocalUDSServer and LocalUDSClient enforce 0600 socket, handle 10 concurrent requests, broadcast events, and stop cleanly`(
+    ) async throws {
         let dir = try makeShortSocketDir()
         defer { cleanup(dir) }
 
@@ -170,7 +174,7 @@ struct LocalUDSIPCTests {
             case .ping:
                 return DaemonResponse(
                     requestID: request.id,
-                    result: .ok(.pong(timestamp: Date(timeIntervalSince1970: 1_798_000_000)))
+                    result: .ok(.pong(timestamp: Date(timeIntervalSince1970: 1_798_000_000))),
                 )
             case .getStatus:
                 return DaemonResponse(
@@ -181,10 +185,10 @@ struct LocalUDSIPCTests {
                                 uptimeSeconds: 120,
                                 memoryTier: .balanced24To36GB,
                                 volumeStatus: .internalStorage,
-                                activeTaskCount: 0
-                            )
-                        )
-                    )
+                                activeTaskCount: 0,
+                            ),
+                        ),
+                    ),
                 )
             case .cancelTask:
                 // Hold this request open so we can verify client fails cleanly without deadlock on server.stop().
@@ -206,7 +210,7 @@ struct LocalUDSIPCTests {
 
         // 1. Send 10 concurrent multiplexed requests over a single UDS connection and verify exact ID matching.
         let responses: [DaemonResponse] = try await withThrowingTaskGroup(of: DaemonResponse.self) { group in
-            for idx in 1...10 {
+            for idx in 1 ... 10 {
                 let reqID = "req-\(idx)"
                 let payload: DaemonRequestPayload = (idx % 2 == 0) ? .getStatus : .ping
                 group.addTask {
@@ -222,17 +226,17 @@ struct LocalUDSIPCTests {
 
         #expect(responses.count == 10)
         let responseIDs = Set(responses.map(\.requestID))
-        #expect(responseIDs == Set((1...10).map { "req-\($0)" }))
+        #expect(responseIDs == Set((1 ... 10).map { "req-\($0)" }))
 
         // 2. Broadcast 2 ordered DaemonServerEvent frames and verify client receives both in order.
         let event1 = DaemonServerEvent.heartbeat(
             timestamp: Date(timeIntervalSince1970: 1_798_000_100),
             uptimeSeconds: 10,
-            memoryTier: .compact16GB
+            memoryTier: .compact16GB,
         )
         let event2 = DaemonServerEvent.storageAndMemoryChanged(
             memoryTier: .abundant48GBPlus,
-            volumeStatus: .mounted(volumeID: "ssd-01")
+            volumeStatus: .mounted(volumeID: "ssd-01"),
         )
 
         let eventCollector = Task<[DaemonServerEvent], Never> {
@@ -269,8 +273,8 @@ struct LocalUDSIPCTests {
         #expect(fm.fileExists(atPath: sockFile.path) == false)
     }
 
-    @Test("LocalUDSServer and LocalUDSClient reject socket paths exceeding macOS 104-byte sun_path limit")
-    func rejectsOverlongSunPathGracefully() async {
+    @Test
+    func `LocalUDSServer and LocalUDSClient reject socket paths exceeding macOS 104-byte sun_path limit`() async {
         let longComponent = String(repeating: "a", count: 110)
         let overlongSocket = URL(fileURLWithPath: "/tmp/\(longComponent)/kithd.sock")
         let pidFile = URL(fileURLWithPath: "/tmp/kith-unused.pid")
@@ -286,5 +290,48 @@ struct LocalUDSIPCTests {
         #expect(throws: KithDomainError.self) {
             try client.connect()
         }
+    }
+
+    @Test
+    func `LocalUDSClient send() immediately throws CancellationError without writing when Task is pre-cancelled`(
+    ) async throws {
+        let dir = try makeShortSocketDir()
+        defer { cleanup(dir) }
+
+        let pidFile = dir.appendingPathComponent("kithd.pid")
+        let sockFile = dir.appendingPathComponent("kithd.sock")
+        let receivedIDs = OSAllocatedUnfairLock(initialState: [String]())
+
+        let server = LocalUDSServer(socketURL: sockFile, pidFileURL: pidFile)
+        try await server.start { request in
+            receivedIDs.withLock { $0.append(request.id) }
+            return DaemonResponse(requestID: request.id, result: .ok(.acknowledged))
+        }
+
+        let client = LocalUDSClient(socketURL: sockFile)
+        try client.connect()
+
+        let taskStarted = IPCAsyncGate()
+        let cancelledGate = IPCAsyncGate()
+        let cancelledTask = Task {
+            await taskStarted.open()
+            await cancelledGate.wait()
+            return try await client.send(DaemonRequest(id: "pre-cancelled-req", payload: .ping))
+        }
+        await taskStarted.wait()
+        cancelledTask.cancel()
+        await cancelledGate.open()
+
+        await #expect(throws: CancellationError.self) {
+            _ = try await cancelledTask.value
+        }
+
+        // Send a healthy follow-up request to flush the pipe and prove the cancelled request never reached server.
+        let followUp = try await client.send(DaemonRequest(id: "healthy-ping", payload: .ping))
+        #expect(followUp.requestID == "healthy-ping")
+        #expect(receivedIDs.withLock { $0 } == ["healthy-ping"])
+
+        await client.disconnect()
+        await server.stop()
     }
 }

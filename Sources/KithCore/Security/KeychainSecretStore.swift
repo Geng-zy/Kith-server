@@ -33,7 +33,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
         else {
             throw Self.keychainError(
                 operation: "get",
-                detail: "Keychain item payload is not valid UTF-8 data."
+                detail: "Keychain item payload is not valid UTF-8 data.",
             )
         }
         return decoded
@@ -51,7 +51,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
 
         let updateStatus = SecItemUpdate(
             lookupQuery as CFDictionary,
-            updateAttributes as CFDictionary
+            updateAttributes as CFDictionary,
         )
 
         if updateStatus == errSecItemNotFound {
@@ -84,7 +84,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
         guard let items = result as? [[String: Any]] else {
             throw Self.keychainError(
                 operation: "allKeys",
-                detail: "Keychain returned unexpected attribute collection format."
+                detail: "Keychain returned unexpected attribute collection format.",
             )
         }
 
@@ -127,13 +127,13 @@ public struct KeychainSecretStore: SecretStore, Sendable {
     public static func classifyLookupStatus(_ status: OSStatus) throws -> Bool {
         switch status {
         case errSecSuccess:
-            return true
+            true
         case errSecItemNotFound:
-            return false
+            false
         default:
             throw keychainError(
                 operation: "lookup",
-                detail: "Keychain lookup failed with OSStatus \(status)."
+                detail: "Keychain lookup failed with OSStatus \(status).",
             )
         }
     }
@@ -142,7 +142,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
         guard status == errSecSuccess else {
             throw keychainError(
                 operation: operation,
-                detail: "Keychain \(operation) failed with OSStatus \(status)."
+                detail: "Keychain \(operation) failed with OSStatus \(status).",
             )
         }
     }
@@ -154,7 +154,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
         default:
             throw keychainError(
                 operation: "delete",
-                detail: "Keychain delete failed with OSStatus \(status)."
+                detail: "Keychain delete failed with OSStatus \(status).",
             )
         }
     }
@@ -163,7 +163,7 @@ public struct KeychainSecretStore: SecretStore, Sendable {
         KithDomainError(
             code: .secretStoreFailure,
             userFacingSummaryKey: "error.secret.keychain_\(operation)",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

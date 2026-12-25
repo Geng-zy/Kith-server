@@ -6,8 +6,8 @@ import Testing
 
 @Suite("KithAI MLX Metal Verification")
 struct KithAITests {
-    @Test("Executes real MLX Metal GPU tensor kernel via compiled default.metallib")
-    func realMetalTensorEvaluation() {
+    @Test
+    func `Executes real MLX Metal GPU tensor kernel via compiled default.metallib`() {
         let result = KithAIModule.runMetalTensorProbe()
         #expect(KithAIModule.moduleName == "KithAI")
         #expect(result.gpuAvailable == true)

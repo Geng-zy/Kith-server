@@ -5,8 +5,8 @@ import Testing
 
 @Suite("KithDaemon Skeleton")
 struct KithDaemonTests {
-    @Test("Wires memory, AI, and channels layers in DAG order")
-    func daemonWiredModules() {
+    @Test
+    func `Wires memory, AI, and channels layers in DAG order`() {
         let modules = KithDaemonEntry.wiredModules()
         #expect(modules == ["KithMemory", "KithAI", "KithChannels"])
     }

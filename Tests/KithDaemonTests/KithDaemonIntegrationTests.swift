@@ -16,7 +16,7 @@ private struct StaticMemoryProbe: HardwareMemoryProbe, Sendable {
     func sample() -> HardwareMemoryProbeResult {
         HardwareMemoryProbeResult(
             physicalMemoryBytes: physicalGiB * 1024 * 1024 * 1024,
-            recommendedMaxWorkingSetBytes: (physicalGiB / 2) * 1024 * 1024 * 1024
+            recommendedMaxWorkingSetBytes: (physicalGiB / 2) * 1024 * 1024 * 1024,
         )
     }
 }
@@ -75,14 +75,15 @@ struct KithDaemonIntegrationTests {
         throw KithDomainError(
             code: .daemonUnavailable,
             userFacingSummaryKey: "error.test.daemon_binary_missing",
-            diagnosticDetail: "Compiled KithDaemon executable not found at \(directCandidate.path)."
+            diagnosticDetail: "Compiled KithDaemon executable not found at \(directCandidate.path).",
         )
     }
 
     // MARK: - 1. End-to-End UDS Control-Plane RPC Loop
 
-    @Test("KithDaemonRuntime serves ping, status, hardwareSnapshot, reclaimModels, and graceful shutdown over local UDS")
-    func endToEndUDSControlPlaneRPC() async throws {
+    @Test
+    func `KithDaemonRuntime serves ping, status, hardwareSnapshot, reclaimModels, and graceful shutdown over local UDS`(
+    ) async throws {
         let dir = try makeShortDaemonDir()
         defer { cleanup(dir) }
 
@@ -95,13 +96,13 @@ struct KithDaemonIntegrationTests {
         let config = KithDaemonConfiguration(
             paths: paths,
             socketURL: sockURL,
-            pidFileURL: pidURL
+            pidFileURL: pidURL,
         )
         let runtime = KithDaemonRuntime(
             configuration: config,
             memoryProbe: StaticMemoryProbe(physicalGiB: 32),
             sleepBackend: sleepBackend,
-            emitToOSLog: false
+            emitToOSLog: false,
         )
 
         let reclaimedFlag = OSAllocatedUnfairLock(initialState: false)
@@ -117,7 +118,7 @@ struct KithDaemonIntegrationTests {
 
         // 1. ping
         let pingResp = try await client.send(DaemonRequest(id: "req-ping", payload: .ping))
-        guard case .ok(.pong(_, let pongPID)) = pingResp.result else {
+        guard case let .ok(.pong(_, pongPID)) = pingResp.result else {
             Issue.record("Unexpected ping response: \(pingResp)")
             return
         }
@@ -126,7 +127,7 @@ struct KithDaemonIntegrationTests {
 
         // 2. status
         let statusResp = try await client.send(DaemonRequest(id: "req-status", payload: .getStatus))
-        guard case .ok(.status(let statusSnap)) = statusResp.result else {
+        guard case let .ok(.status(statusSnap)) = statusResp.result else {
             Issue.record("Unexpected status response: \(statusResp)")
             return
         }
@@ -137,7 +138,7 @@ struct KithDaemonIntegrationTests {
 
         // 3. hardwareSnapshot
         let hwResp = try await client.send(DaemonRequest(id: "req-hw", payload: .hardwareSnapshot))
-        guard case .ok(.hardwareSnapshot(let hwSnap)) = hwResp.result else {
+        guard case let .ok(.hardwareSnapshot(hwSnap)) = hwResp.result else {
             Issue.record("Unexpected hardwareSnapshot response: \(hwResp)")
             return
         }
@@ -147,9 +148,9 @@ struct KithDaemonIntegrationTests {
 
         // 4. reclaimModels
         let reclaimResp = try await client.send(
-            DaemonRequest(id: "req-reclaim", payload: .reclaimModels(reason: "rpc_test"))
+            DaemonRequest(id: "req-reclaim", payload: .reclaimModels(reason: "rpc_test")),
         )
-        guard case .ok(.reclaimResult(let reclaimPayload)) = reclaimResp.result else {
+        guard case let .ok(.reclaimResult(reclaimPayload)) = reclaimResp.result else {
             Issue.record("Unexpected reclaimModels response: \(reclaimResp)")
             return
         }
@@ -171,8 +172,9 @@ struct KithDaemonIntegrationTests {
 
     // MARK: - 2. Real KithDaemon Binary Launch + kill -9 Auto-Recovery
 
-    @Test("DaemonSupervisor launches real KithDaemon binary, auto-recovers from SIGKILL (kill -9), and cleans up on stop")
-    func realDaemonBinaryKill9AutoRecovery() async throws {
+    @Test
+    func `DaemonSupervisor launches real KithDaemon binary, auto-recovers from SIGKILL (kill -9), and cleans up on stop`(
+    ) async throws {
         let dir = try makeShortDaemonDir()
         defer { cleanup(dir) }
 
@@ -191,9 +193,9 @@ struct KithDaemonIntegrationTests {
             policy: DaemonSupervisorPolicy(
                 maxRapidCrashes: 3,
                 rapidCrashWindowSeconds: 10,
-                backoffIntervalsNanoseconds: [0]
+                backoffIntervalsNanoseconds: [0],
             ),
-            readinessMarker: KithDaemonEntry.readinessMarker
+            readinessMarker: KithDaemonEntry.readinessMarker,
         )
 
         var stateIterator = supervisor.states.makeAsyncIterator()
@@ -202,7 +204,7 @@ struct KithDaemonIntegrationTests {
         // Deterministically wait for initial `.running(pid: pid1)` after readiness marker.
         var pid1: Int32 = 0
         while let state = await stateIterator.next() {
-            if case .running(let pid) = state {
+            if case let .running(pid) = state {
                 pid1 = pid
                 break
             }
@@ -213,7 +215,7 @@ struct KithDaemonIntegrationTests {
         let client1 = LocalUDSClient(socketURL: sockURL)
         try client1.connect()
         let ping1 = try await client1.send(DaemonRequest(id: "live-ping-1", payload: .ping))
-        guard case .ok(.pong(_, let reportedPID1)) = ping1.result else {
+        guard case let .ok(.pong(_, reportedPID1)) = ping1.result else {
             Issue.record("Unexpected ping1 response from real KithDaemon: \(ping1)")
             await supervisor.stop()
             return
@@ -229,12 +231,11 @@ struct KithDaemonIntegrationTests {
         var pid2: Int32 = 0
         while let state = await stateIterator.next() {
             switch state {
-            case .restarting(let attempt):
+            case let .restarting(attempt):
                 #expect(attempt == 1)
                 sawRestarting = true
-            case .running(let pid) where pid != pid1:
+            case let .running(pid) where pid != pid1:
                 pid2 = pid
-                break
             default:
                 continue
             }
@@ -248,7 +249,7 @@ struct KithDaemonIntegrationTests {
         let client2 = LocalUDSClient(socketURL: sockURL)
         try client2.connect()
         let ping2 = try await client2.send(DaemonRequest(id: "live-ping-2", payload: .ping))
-        guard case .ok(.pong(_, let reportedPID2)) = ping2.result else {
+        guard case let .ok(.pong(_, reportedPID2)) = ping2.result else {
             Issue.record("Unexpected ping2 response from recovered KithDaemon: \(ping2)")
             await supervisor.stop()
             return
@@ -269,8 +270,9 @@ struct KithDaemonIntegrationTests {
 
     // MARK: - 3. Rapid Crash Circuit Breaker -> diagnosticSafeMode
 
-    @Test("DaemonSupervisor enters diagnosticSafeMode after 3 rapid crashes within 10 seconds and halts restarts")
-    func rapidCrashLoopCircuitBreaker() async throws {
+    @Test
+    func `DaemonSupervisor enters diagnosticSafeMode after 3 rapid crashes within 10 seconds and halts restarts`(
+    ) async throws {
         let dir = try makeShortDaemonDir()
         defer { cleanup(dir) }
 
@@ -285,9 +287,9 @@ struct KithDaemonIntegrationTests {
             policy: DaemonSupervisorPolicy(
                 maxRapidCrashes: 3,
                 rapidCrashWindowSeconds: 10,
-                backoffIntervalsNanoseconds: [0]
+                backoffIntervalsNanoseconds: [0],
             ),
-            readinessMarker: nil
+            readinessMarker: nil,
         )
 
         var stateIterator = supervisor.states.makeAsyncIterator()
@@ -296,7 +298,7 @@ struct KithDaemonIntegrationTests {
         var enteredSafeMode = false
         var observedCrashCount = 0
         while let state = await stateIterator.next() {
-            if case .diagnosticSafeMode(let recentCrashCount) = state {
+            if case let .diagnosticSafeMode(recentCrashCount) = state {
                 enteredSafeMode = true
                 observedCrashCount = recentCrashCount
                 break
@@ -307,6 +309,74 @@ struct KithDaemonIntegrationTests {
         #expect(observedCrashCount == 3)
         #expect(await supervisor.state() == .diagnosticSafeMode(recentCrashCount: 3))
 
+        await supervisor.stop()
+    }
+
+    @Test
+    func `DaemonSupervisor resets restartAttempt to 0 after running cleanly beyond rapidCrashWindowSeconds`(
+    ) async throws {
+        let dir = try makeShortDaemonDir()
+        defer { cleanup(dir) }
+
+        let daemonBinary = try locateCompiledDaemonBinary()
+        let rootDir = dir.appendingPathComponent("r", isDirectory: true)
+        let sockURL = dir.appendingPathComponent("kithd.sock")
+        let pidURL = dir.appendingPathComponent("kithd.pid")
+        let paths = KithPaths(rootURL: rootDir)
+        try paths.ensureCoreDirectories()
+
+        let baseDate = Date(timeIntervalSince1970: 1_798_000_000)
+        let mockClock = OSAllocatedUnfairLock(initialState: baseDate)
+        let env = try SubprocessEnvironment(paths: paths)
+        let supervisor = DaemonSupervisor(
+            executableURL: daemonBinary,
+            arguments: ["--root", rootDir.path, "--socket", sockURL.path, "--pid", pidURL.path],
+            environment: env,
+            policy: DaemonSupervisorPolicy(
+                maxRapidCrashes: 3,
+                rapidCrashWindowSeconds: 10,
+                backoffIntervalsNanoseconds: [0],
+            ),
+            readinessMarker: KithDaemonEntry.readinessMarker,
+            nowProvider: { mockClock.withLock { $0 } },
+        )
+
+        var iterator = supervisor.states.makeAsyncIterator()
+        try await supervisor.start()
+
+        func nextRunningPID() async -> Int32 {
+            while let st = await iterator.next() {
+                if case let .running(pid) = st { return pid }
+            }
+            return 0
+        }
+
+        func nextRestartAttempt() async -> Int? {
+            while let st = await iterator.next() {
+                if case let .restarting(attempt) = st { return attempt }
+                if case .diagnosticSafeMode = st { return nil }
+            }
+            return nil
+        }
+
+        let pid1 = await nextRunningPID()
+        #expect(pid1 > 0)
+        #expect(Darwin.kill(pid1, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 1)
+
+        let pid2 = await nextRunningPID()
+        mockClock.withLock { $0 = baseDate.addingTimeInterval(2) }
+        #expect(Darwin.kill(pid2, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 2)
+
+        let pid3 = await nextRunningPID()
+        // Advance simulated clock past rapidCrashWindowSeconds (10s) -> restartAttempt MUST reset to 0 (next = 1).
+        mockClock.withLock { $0 = baseDate.addingTimeInterval(30) }
+        #expect(Darwin.kill(pid3, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 1)
+
+        let pid4 = await nextRunningPID()
+        #expect(pid4 > 0)
         await supervisor.stop()
     }
 }

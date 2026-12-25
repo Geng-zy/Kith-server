@@ -131,6 +131,117 @@ else
   pass "No blind wait hacks found in Tests."
 fi
 
+echo "=== 5b. Empty Catch, SQL Interpolation & Shell Injection Scan (Sources/) ==="
+if python3 - <<'PY'
+import glob, re, sys
+
+def strip_comments_preserving_strings(src: str) -> str:
+    """Removes Swift // and /* */ comments while preserving string literals intact."""
+    out = []
+    i = 0
+    n = len(src)
+    while i < n:
+        ch = src[i]
+        # Raw/regular triple-quoted string
+        if src[i:i+3] == '"""':
+            out.append('"""')
+            i += 3
+            while i < n and src[i:i+3] != '"""':
+                if src[i] == '\\' and i + 1 < n:
+                    out.append(src[i:i+2])
+                    i += 2
+                else:
+                    out.append(src[i])
+                    i += 1
+            if i < n:
+                out.append('"""')
+                i += 3
+            continue
+        # Single-line string literal
+        if ch == '"':
+            out.append(ch)
+            i += 1
+            while i < n and src[i] != '"':
+                if src[i] == '\\' and i + 1 < n:
+                    out.append(src[i:i+2])
+                    i += 2
+                else:
+                    out.append(src[i])
+                    i += 1
+            if i < n:
+                out.append('"')
+                i += 1
+            continue
+        # Line comment
+        if src[i:i+2] == '//':
+            while i < n and src[i] != '\n':
+                i += 1
+            continue
+        # Block comment (supports nesting)
+        if src[i:i+2] == '/*':
+            depth = 1
+            i += 2
+            while i < n and depth > 0:
+                if src[i:i+2] == '/*':
+                    depth += 1
+                    i += 2
+                elif src[i:i+2] == '*/':
+                    depth -= 1
+                    i += 2
+                else:
+                    if src[i] == '\n':
+                        out.append('\n')
+                    i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return ''.join(out)
+
+empty_catch_re = re.compile(r'\bcatch\b[^{]*\{\s*\}')
+string_lit_re = re.compile(r'"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"')
+sql_dml_re = re.compile(
+    r'\bSELECT\b[\s\S]*\bFROM\b|\bINSERT\s+(?:OR\s+\w+\s+)?INTO\b|\bUPDATE\b[\s\S]*\bSET\b|\bDELETE\s+FROM\b',
+    re.IGNORECASE,
+)
+shell_bin_re = re.compile(r'"(?:/bin/sh|/bin/zsh|/bin/bash|/usr/bin/bash|sh|zsh|bash)"')
+shell_inline_re = re.compile(r'(?:/bin/sh|/bin/zsh|/bin/bash|\bbash\b)[^"\n]*\s-c\b')
+
+errors = []
+for path in sorted(glob.glob("Sources/**/*.swift", recursive=True)):
+    raw = open(path, encoding="utf-8").read()
+    # 1. Empty catch {} (raw source, so commented non-empty catch blocks are allowed)
+    for m in empty_catch_re.finditer(raw):
+        line_no = raw.count('\n', 0, m.start()) + 1
+        errors.append(f"[EMPTY_CATCH] {path}:{line_no}: empty catch block swallows errors without rationale.")
+
+    code = strip_comments_preserving_strings(raw)
+
+    # 2. SQL DML string interpolation
+    for m in string_lit_re.finditer(code):
+        lit = m.group(0)
+        if '\\(' in lit and sql_dml_re.search(lit):
+            line_no = code.count('\n', 0, m.start()) + 1
+            errors.append(f"[SQL_INTERP] {path}:{line_no}: interpolated SQL DML string detected; use parameterized bindings.")
+
+    # 3. Shell -c command invocation
+    for m in shell_inline_re.finditer(code):
+        line_no = code.count('\n', 0, m.start()) + 1
+        errors.append(f"[SHELL_INJECTION] {path}:{line_no}: inline shell -c command string detected.")
+    if shell_bin_re.search(code) and '"-c"' in code:
+        errors.append(f"[SHELL_INJECTION] {path}: invokes shell executable with -c flag; pass executableURL + argument array directly.")
+
+if errors:
+    for e in errors:
+        print(e, file=sys.stderr)
+    sys.exit(1)
+print("Verified 0 empty catches, 0 SQL DML interpolations, and 0 shell -c invocations in Sources/.")
+PY
+then
+  pass "Empty catch, SQL interpolation, and shell injection scan clean."
+else
+  fail "Detected empty catch, SQL DML interpolation, or shell -c injection pattern in Sources/."
+fi
+
 echo "=== 6. DAG Boundary Check (KithApp Isolation) ==="
 if python3 - <<'PY'
 import re, sys

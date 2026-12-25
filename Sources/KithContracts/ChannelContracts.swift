@@ -5,7 +5,7 @@ import Foundation
 /// Conversation scope across all IM platforms and desktop chat.
 public enum ConversationKind: String, Sendable, Hashable, Codable {
     case direct = "dm"
-    case group = "group"
+    case group
 }
 
 /// Platform-agnostic entity identifier formatted as "<platform>:<kind>:<rawID>".
@@ -31,11 +31,11 @@ public struct ChannelEntityID: Sendable, Hashable, Codable, CustomStringConverti
     }
 
     public static func parse(_ value: String) throws -> ChannelEntityID {
-        guard !Self.containsControlScalar(value) else {
+        guard !containsControlScalar(value) else {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID must not contain ASCII or Unicode control characters."
+                diagnosticDetail: "ChannelEntityID must not contain ASCII or Unicode control characters.",
             )
         }
 
@@ -44,7 +44,7 @@ public struct ChannelEntityID: Sendable, Hashable, Codable, CustomStringConverti
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID must contain exactly 3 colon-separated segments."
+                diagnosticDetail: "ChannelEntityID must contain exactly 3 colon-separated segments.",
             )
         }
 
@@ -56,7 +56,7 @@ public struct ChannelEntityID: Sendable, Hashable, Codable, CustomStringConverti
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "Unsupported ConversationKind segment: \(kindToken)"
+                diagnosticDetail: "Unsupported ConversationKind segment: \(kindToken)",
             )
         }
 
@@ -78,34 +78,35 @@ public struct ChannelEntityID: Sendable, Hashable, Codable, CustomStringConverti
         _ segment: String,
         fieldName: String,
         forbidColon: Bool,
-        forbidWhitespace: Bool
+        forbidWhitespace: Bool,
     ) throws {
         guard !segment.isEmpty else {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID \(fieldName) segment must not be empty."
+                diagnosticDetail: "ChannelEntityID \(fieldName) segment must not be empty.",
             )
         }
         guard !containsControlScalar(segment) else {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID \(fieldName) contains forbidden control characters."
+                diagnosticDetail: "ChannelEntityID \(fieldName) contains forbidden control characters.",
             )
         }
         if forbidColon, segment.contains(":") {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID \(fieldName) must not contain ':'."
+                diagnosticDetail: "ChannelEntityID \(fieldName) must not contain ':'.",
             )
         }
-        if forbidWhitespace, segment.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) }) {
+        if forbidWhitespace,
+           segment.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) }) {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.channel_entity_id.invalid",
-                diagnosticDetail: "ChannelEntityID \(fieldName) must not contain whitespace."
+                diagnosticDetail: "ChannelEntityID \(fieldName) must not contain whitespace.",
             )
         }
     }
@@ -145,7 +146,7 @@ public struct ChannelCaps: Sendable, Equatable, Codable {
         supportsMergedForward: Bool,
         supportsPoke: Bool,
         supportsMention: Bool,
-        maxTextUTF16Length: Int
+        maxTextUTF16Length: Int,
     ) {
         self.supportsQuote = supportsQuote
         self.supportsRecall = supportsRecall
@@ -183,7 +184,7 @@ public struct ChannelAttachment: Sendable, Equatable, Codable {
         mimeType: String,
         fileName: String,
         byteSize: Int64? = nil,
-        durationSeconds: Double? = nil
+        durationSeconds: Double? = nil,
     ) {
         self.kind = kind
         self.relativePath = relativePath
@@ -202,7 +203,7 @@ public struct ChannelQuoteReference: Sendable, Equatable, Codable {
     public init(
         referencedMessageID: String,
         senderDisplayName: String? = nil,
-        excerpt: String? = nil
+        excerpt: String? = nil,
     ) {
         self.referencedMessageID = referencedMessageID
         self.senderDisplayName = senderDisplayName
@@ -232,7 +233,7 @@ public struct ChannelMessage: Sendable, Equatable, Codable, Identifiable {
         attachments: [ChannelAttachment] = [],
         quote: ChannelQuoteReference? = nil,
         mentionedIDs: [String] = [],
-        timestamp: Date = Date()
+        timestamp: Date = Date(),
     ) {
         self.id = id
         self.channelID = channelID
@@ -272,10 +273,10 @@ public enum DeliveryOutcome: Sendable, Equatable, Codable {
 
     public var canAutoRetry: Bool {
         switch self {
-        case .failed(let retryable, _):
-            return retryable
+        case let .failed(retryable, _):
+            retryable
         case .sent, .uncertain, .cancelled:
-            return false
+            false
         }
     }
 }

@@ -25,11 +25,11 @@ public enum ModelsStorageState: Sendable, Equatable {
     public var ipcVolumeStatus: ExternalVolumeStatus {
         switch self {
         case .localReady:
-            return .internalStorage
-        case .externalReady(_, let sentinelUUID):
-            return .mounted(volumeID: sentinelUUID.uuidString)
-        case .externalVolumeOffline(_, let expectedUUID, _):
-            return .offlineReadOnly(expectedVolumeID: expectedUUID.uuidString)
+            .internalStorage
+        case let .externalReady(_, sentinelUUID):
+            .mounted(volumeID: sentinelUUID.uuidString)
+        case let .externalVolumeOffline(_, expectedUUID, _):
+            .offlineReadOnly(expectedVolumeID: expectedUUID.uuidString)
         }
     }
 }
@@ -42,7 +42,7 @@ public enum ExternalVolumeGuard: Sendable {
     /// Never silently creates a missing mount root directory.
     public static func initializeExternalVolume(
         at rootURL: URL,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) throws -> VolumeSentinel {
         let normalizedRoot = rootURL.standardizedFileURL
         var isDirectory: ObjCBool = false
@@ -52,7 +52,7 @@ public enum ExternalVolumeGuard: Sendable {
             throw KithDomainError(
                 code: .storageExternalVolumeOffline,
                 userFacingSummaryKey: "error.storage.external_volume_offline",
-                diagnosticDetail: "External volume directory does not exist and will not be silently created."
+                diagnosticDetail: "External volume directory does not exist and will not be silently created.",
             )
         }
 
@@ -60,7 +60,7 @@ public enum ExternalVolumeGuard: Sendable {
             throw KithDomainError(
                 code: .storageExternalVolumeOffline,
                 userFacingSummaryKey: "error.storage.external_volume_readonly",
-                diagnosticDetail: "External volume directory is not writable."
+                diagnosticDetail: "External volume directory is not writable.",
             )
         }
 
@@ -81,7 +81,7 @@ public enum ExternalVolumeGuard: Sendable {
     public static func evaluateStorageState(
         modelsRoot: URL,
         expectedExternalSentinelUUID: UUID?,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) -> ModelsStorageState {
         let normalizedRoot = modelsRoot.standardizedFileURL
         guard let expectedUUID = expectedExternalSentinelUUID else {
@@ -95,7 +95,7 @@ public enum ExternalVolumeGuard: Sendable {
             return .externalVolumeOffline(
                 expectedRoot: normalizedRoot,
                 expectedUUID: expectedUUID,
-                reasonCode: "volume_root_missing"
+                reasonCode: "volume_root_missing",
             )
         }
 
@@ -105,7 +105,7 @@ public enum ExternalVolumeGuard: Sendable {
             return .externalVolumeOffline(
                 expectedRoot: normalizedRoot,
                 expectedUUID: expectedUUID,
-                reasonCode: "sentinel_missing"
+                reasonCode: "sentinel_missing",
             )
         }
 
@@ -114,7 +114,7 @@ public enum ExternalVolumeGuard: Sendable {
             return .externalVolumeOffline(
                 expectedRoot: normalizedRoot,
                 expectedUUID: expectedUUID,
-                reasonCode: "sentinel_not_regular_file"
+                reasonCode: "sentinel_not_regular_file",
             )
         }
 
@@ -128,7 +128,7 @@ public enum ExternalVolumeGuard: Sendable {
             return .externalVolumeOffline(
                 expectedRoot: normalizedRoot,
                 expectedUUID: expectedUUID,
-                reasonCode: "sentinel_corrupted"
+                reasonCode: "sentinel_corrupted",
             )
         }
 
@@ -136,7 +136,7 @@ public enum ExternalVolumeGuard: Sendable {
             return .externalVolumeOffline(
                 expectedRoot: normalizedRoot,
                 expectedUUID: expectedUUID,
-                reasonCode: "sentinel_uuid_mismatch"
+                reasonCode: "sentinel_uuid_mismatch",
             )
         }
 

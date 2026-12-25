@@ -11,21 +11,119 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  guard-and-test:
-    name: Static Guard & Xcode MLX Test Gate
-    runs-on: macos-15
+  static-guard-and-lint:
+    name: Static Guard, Config Validation & Swift Lint/Format (Linux)
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Show Xcode & Swift versions and verify Metal Toolchain
+      - name: Run static governance, security & sanitization guard
+        run: bash scripts/ci_guard.sh
+
+      - name: Validate shell scripts and macOS property lists
         run: |
+          set -euo pipefail
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+          python3 - <<'PY'
+          import glob, plistlib
+          plist_files = ["Config/Info.plist"] + sorted(glob.glob("Config/Entitlements/*.entitlements"))
+          for path in plist_files:
+              with open(path, "rb") as f:
+                  data = plistlib.load(f)
+              assert isinstance(data, dict), f"Plist root must be dict: {path}"
+              print(f"[PASS] Validated plist: {path} ({len(data)} keys)")
+          PY
+
+      - name: Install pinned stable SwiftLint & SwiftFormat (Linux)
+        run: |
+          set -euo pipefail
+          SWIFTLINT_VERSION="0.65.1"
+          SWIFTFORMAT_VERSION="0.64.8"
+
+          curl -fsSL "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/swiftlint_linux_amd64.zip" -o /tmp/swiftlint.zip
+          unzip -oq /tmp/swiftlint.zip -d /tmp/swiftlint-bin
+          sudo install -m 0755 /tmp/swiftlint-bin/swiftlint-static /usr/local/bin/swiftlint
+
+          curl -fsSL "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat_linux.zip" -o /tmp/swiftformat.zip
+          unzip -oq /tmp/swiftformat.zip -d /tmp/swiftformat-bin
+          sf_bin=$(find /tmp/swiftformat-bin -maxdepth 2 -type f -name 'swiftformat*' | head -n 1)
+          if [[ -z "$sf_bin" ]]; then
+            echo "[FAIL] Could not locate extracted swiftformat binary." >&2
+            ls -la /tmp/swiftformat-bin >&2
+            exit 1
+          fi
+          sudo install -m 0755 "$sf_bin" /usr/local/bin/swiftformat
+
+          swiftlint version
+          swiftformat --version
+
+      - name: Run SwiftLint strict check
+        run: swiftlint lint --strict
+
+      - name: Run SwiftFormat lint check
+        run: swiftformat --lint .
+
+  xcode-mlx-test:
+    name: Xcode Apple Silicon MLX & Metal Test Gate
+    runs-on: xcode-27
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Auto-select latest stable Xcode (Swift >= 6.3) & verify Metal Toolchain
+        run: |
+          set -euo pipefail
+          best_app=""
+          best_key="00000.00000.00000.00000"
+          best_desc=""
+
+          for app in /Applications/Xcode*.app; do
+            [[ -d "$app" ]] || continue
+            base=$(basename "$app")
+            lower_name=$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')
+            if [[ "$lower_name" == *beta* || "$lower_name" == *rc* || "$lower_name" == *release_candidate* ]]; then
+              continue
+            fi
+            swift_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+            xcodebuild_bin="$app/Contents/Developer/usr/bin/xcodebuild"
+            [[ -x "$swift_bin" && -x "$xcodebuild_bin" ]] || continue
+
+            swift_ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            [[ -n "$swift_ver" ]] || continue
+            s_major=${swift_ver%%.*}
+            s_minor=${swift_ver#*.}
+            if (( s_major < 6 || (s_major == 6 && s_minor < 3) )); then
+              continue
+            fi
+
+            xcode_ver=$(DEVELOPER_DIR="$app/Contents/Developer" "$xcodebuild_bin" -version 2>/dev/null | sed -nE 's/^Xcode ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            x_major=${xcode_ver%%.*}
+            x_minor=${xcode_ver#*.}
+            x_major=${x_major:-0}
+            x_minor=${x_minor:-0}
+
+            sort_key=$(printf '%05d.%05d.%05d.%05d' "$s_major" "$s_minor" "$x_major" "$x_minor")
+            if [[ "$sort_key" > "$best_key" ]]; then
+              best_key="$sort_key"
+              best_app="$app"
+              best_desc="Xcode ${xcode_ver:-unknown} / Swift ${swift_ver}"
+            fi
+          done
+
+          if [[ -z "$best_app" ]]; then
+            echo "[FAIL] No stable Xcode supporting Swift >= 6.3 found under /Applications." >&2
+            ls -la /Applications | grep -i xcode || true
+            exit 1
+          fi
+
+          echo "Selected stable Xcode: $best_app ($best_desc)"
+          sudo xcode-select -s "$best_app/Contents/Developer"
           xcodebuild -version
           swift --version
           xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
-
-      - name: Run static governance & sanitization guard
-        run: bash scripts/ci_guard.sh
 
       - name: Run mandatory xcodebuild MLX test gate
         run: bash scripts/xcode_test_gate.sh
