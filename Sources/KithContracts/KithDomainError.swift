@@ -14,6 +14,7 @@ public enum KithErrorCode: String, Sendable, Hashable, Codable {
     case channelDisconnected = "channel.disconnected"
     case channelWrongAccount = "channel.wrong_account"
     case daemonIPCProtocolMismatch = "daemon.ipc_protocol_mismatch"
+    case daemonAlreadyRunning = "daemon.already_running"
     case daemonUnavailable = "daemon.unavailable"
     case subprocessFailed = "runtime.subprocess_failed"
 }
