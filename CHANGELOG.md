@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to `Kith-server` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- **Phase 0 — Repository Governance & Stable Dependency Lock**:
+  - Established public repository governance (`AGENTS.md`, `LICENSE` under `LicenseRef-MITNC-1.0`, `THIRD_PARTY_NOTICES.md`), completed 127/127 legacy audit batches, froze the slimmed v1.0 architecture blueprint (`kith_build_blueprint.md`), and locked exact stable dependencies (`mlx-swift 0.33.1`, `mlx-swift-lm 3.33.0`, `mlx-audio-swift 0.2.2`, `GRDB.swift 7.12.1`).
+- **Phase 1 — 7-Module Core Foundation (`KithContracts`, `KithCore`, `KithDaemon`, `KithApp`)**:
+  - 7-module acyclic SwiftPM layout (`swift-tools-version: 6.3`, Swift 6 strict concurrency) with strict `KithApp` isolation and mandatory `scripts/ci_guard.sh` + `scripts/xcode_test_gate.sh` (verifying `mlx-swift_Cmlx.bundle` & compiled `default.metallib`).
+  - `KithContracts`: pure `Sendable` DTOs (`ChannelEntityID`, `ChannelCaps`, `DeliveryOutcome`, `SecretPatchValue` / `@SecretPatchField`, `HardwareMemoryTier`, `HardwareMemoryBudget`, `ToolSecurityTier`, `DaemonIPCFrame`, `KithDomainError`), 3 internal protocols (`ChannelAdapter`, `LLMProvider`, `AvatarRenderer`), and forward-compatible WebRTC audio-track signaling contracts (`WebRTCAudioTrackSignal`, `WebRTCSessionDescription`, `WebRTCICECandidate`).
+  - `KithCore/Paths`: single-root `KithPaths`, APFS-aware `PathGuard` (symlink/traversal & safe-deletion protection), and `ExternalVolumeGuard` (`.kith-volume-sentinel.json` offline read-only fallback).
+  - `KithCore/Process`: `SubprocessEnvironment` (10 protected env vars including `HUGGINGFACE_HUB_CACHE`, `SubprocessProxyConfig` with `ALL_PROXY`, and `SubprocessMirrorConfig` ordered fallback presets), `ProcessGroupRunner` (`posix_spawn` + `POSIX_SPAWN_SETPGROUP` + `-pgid` grandchild reaping), and `ManagedFFmpeg` (SHA-256 atomic installer & `-protocol_whitelist file,pipe` argument builder).
+  - `KithCore/Security & Logging`: dual-track `SecretStore` (`KeychainSecretStore` + `0600` AES-256-GCM / PBKDF2 `EncryptedFileSecretStore`), `EndpointBoundSecretManager` endpoint-change key wipe, 4-priority `LogRedactor`, rotating `0600` `KithLogger`, and full IPv4/IPv6 `SSRFGuard` (with proxy Fake-IP `198.18.0.0/15` allowlist & cross-origin redirect header stripping).
+  - `KithCore/System & IPC`: 3-tier `HardwareMemoryGovernor`, `PowerKeepaliveController` (IOKit `IOPMAssertion` + `ProcessInfoAppNapBackend` App Nap suppression + low-battery deferral with voice exemption), `LoginItemController` (`SMAppService.mainApp`), `UDSFrameCodec` / `DaemonPIDLock` (`flock`) / `LocalUDSServer` / `LocalUDSClient`, `DaemonSupervisor` crash auto-recovery & circuit breaker, `KithDaemonRuntime`, and `AppActivationCoordinator`.
+  - macOS distribution templates & engineering docs: `Config/Info.plist`, `Config/Entitlements/*.entitlements`, `scripts/setup_dev_signing.sh`, and 7 living engineering documents (`README.md`, `ARCHITECTURE.md`, `docs/API.md`, `docs/CONFIG.md`, `CHANGELOG.md`, `docs/UPGRADING.md`, `docs/DEV_SIGNING.md`).
+- **Phase 2 (Step 11a) — Isolated Per-Character GRDB v7 Memory Store**:
+  - `DatabaseMigrations` (`v1_initial_schema` with 9 normalized tables, `memory_facts_fts` FTS5 virtual table, and `trg_memory_facts_ad`/`trg_memory_facts_au` sync triggers), `CharacterDatabaseStore` (per-character physical isolation, WAL, `user_version` downgrade refusal, `.broken-*` triplet corruption recovery), `OwnerCardStore` (`0600` atomic JSON), and `NLTokenizerSegmenter` (CJK/multilingual word segmentation & safe `OR`/`AND` FTS5 query builder).
+
+### Changed
+- Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
+- Upgraded `NLTokenizerSegmenter.buildSafeFTSQuery` and `searchFacts` to default to `OR` disjunction (`matchAll: Bool = false`) ranked by `bm25()` for natural conversational query recall.
+
+### Fixed
+- Offloaded blocking `Darwin.getaddrinfo` in `SystemDNSResolver.resolveIPAddresses` to `DispatchQueue.global(qos: .utility)` so slow DNS cannot starve the Swift 6 cooperative thread pool.
+- Checked `Task.isCancelled` in `LocalUDSClient.send(_:)` before acquiring the lock or writing to the socket so pre-cancelled tasks immediately throw `CancellationError`.
+- Added explicit per-line `do/catch` recovery in `KithLogger.recentEntries(limit:)` so a single power-loss truncated JSONL trailing line does not break log retrieval.
+- Switched `HardwareMemoryGovernor` active heavy compute slot tracking from caller `taskID` strings to internal unique `UUID` slot tokens so duplicate `taskID`s cannot bypass 16 GB mutual exclusion.
+- Reset `DaemonSupervisor.restartAttempt` to `0` when all prior crash timestamps have aged out of `rapidCrashWindowSeconds`, preventing stale maximum backoff after long healthy uptime.
+- Added `trg_memory_facts_ad` and `trg_memory_facts_au` SQLite triggers so cascading message deletions and `segmented_text` updates leave zero stale/orphaned rows in `memory_facts_fts`.
+
+### Security
+- Hardened `scripts/ci_guard.sh` to enforce generic public-repo sanitization, zero empty `catch {}` error swallowing, zero SQL DML string interpolation, and zero `/bin/sh`/`/bin/zsh`/`bash -c` shell injection patterns in `Sources/`.
+- Added strict URL scheme (`http`/`https`/`socks5`/`socks5h`) and control-character/newline validation across all `SubprocessProxyConfig` and `SubprocessMirrorConfig` entries.

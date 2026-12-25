@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2 / Step 11a+ 补课步 B 完成（切 xcode-27 + WebRTC 契约 + 代理/镜像 + App Nap + SMAppService + Info.plist/自签名脚本），待验证云端 CI 绿灯后执行补课步 C`
+- **当前阶段**：`Phase 2 / Step 11a+ 补课步 C 完成（CI 双作业拆分 + 7 份工程活文档建齐），待云端 CI 验收绿灯后合入 main 并推进 Step 11b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
@@ -58,7 +58,7 @@
 8. **国际化地基先行**：全部用户可见文案统一经由 `String Catalogs (.xcstrings)` 管理，禁止硬编码散落字符串。
 9. **持久化可迁移与幂等**：数据库结构变更必须编写可验证的顺序 Migration，支持 `WAL`/`SAVEPOINT` 与损坏自愈留证，保障断电恢复与升级一致性。
 10. **真实测试金字塔**：核心逻辑配高信噪比单元测试，关键链路配真实集成测试，含 MLX 目标严格过 `xcodebuild` 门禁。
-11. **代码与文档同 Commit 同步**：修改对外接口、配置项、数据 Schema、协议格式或目录约定时，必须在同一 Commit 同步更新相关文档与进度锚点。
+11. **代码与文档同 Commit 同步（7 份活文档清单）**：仓库维护 7 份工程活文档——`README.md`、`ARCHITECTURE.md`、`docs/API.md`、`docs/CONFIG.md`、`CHANGELOG.md`、`docs/UPGRADING.md`、`docs/DEV_SIGNING.md`；今后凡涉及模块边界、对外接口、契约、数据 Schema、配置项、签名权限或目录约定变更，必须在同一 Commit 同步更新对应文档、`CHANGELOG.md` 与本文件进度锚点。
 12. **开源许可证合规与资产清洁度**：严禁 GPL / AGPL 静态链接；新增或变更任何第三方依赖与外部模型须同步更新 `THIRD_PARTY_NOTICES.md`；禁止将模型权重、大体积音视频、本地构建产物、临时文件与密钥提交至 Git。
 
 ---

@@ -11,8 +11,63 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  guard-and-test:
-    name: Static Guard, Lint & Xcode MLX Test Gate
+  static-guard-and-lint:
+    name: Static Guard, Config Validation & Swift Lint/Format (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run static governance, security & sanitization guard
+        run: bash scripts/ci_guard.sh
+
+      - name: Validate shell scripts and macOS property lists
+        run: |
+          set -euo pipefail
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+          python3 - <<'PY'
+          import glob, plistlib
+          plist_files = ["Config/Info.plist"] + sorted(glob.glob("Config/Entitlements/*.entitlements"))
+          for path in plist_files:
+              with open(path, "rb") as f:
+                  data = plistlib.load(f)
+              assert isinstance(data, dict), f"Plist root must be dict: {path}"
+              print(f"[PASS] Validated plist: {path} ({len(data)} keys)")
+          PY
+
+      - name: Install pinned stable SwiftLint & SwiftFormat (Linux)
+        run: |
+          set -euo pipefail
+          SWIFTLINT_VERSION="0.65.1"
+          SWIFTFORMAT_VERSION="0.64.8"
+
+          curl -fsSL "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/swiftlint_linux_amd64.zip" -o /tmp/swiftlint.zip
+          unzip -oq /tmp/swiftlint.zip -d /tmp/swiftlint-bin
+          sudo install -m 0755 /tmp/swiftlint-bin/swiftlint-static /usr/local/bin/swiftlint
+
+          curl -fsSL "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat_linux.zip" -o /tmp/swiftformat.zip
+          unzip -oq /tmp/swiftformat.zip -d /tmp/swiftformat-bin
+          sf_bin=$(find /tmp/swiftformat-bin -maxdepth 2 -type f -name 'swiftformat*' | head -n 1)
+          if [[ -z "$sf_bin" ]]; then
+            echo "[FAIL] Could not locate extracted swiftformat binary." >&2
+            ls -la /tmp/swiftformat-bin >&2
+            exit 1
+          fi
+          sudo install -m 0755 "$sf_bin" /usr/local/bin/swiftformat
+
+          swiftlint version
+          swiftformat --version
+
+      - name: Run SwiftLint strict check
+        run: swiftlint lint --strict
+
+      - name: Run SwiftFormat lint check
+        run: swiftformat --lint .
+
+  xcode-mlx-test:
+    name: Xcode Apple Silicon MLX & Metal Test Gate
     runs-on: xcode-27
     steps:
       - name: Checkout repository
@@ -33,7 +88,7 @@ jobs:
               continue
             fi
             swift_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
-            xcodebuild_bin="$app/Contents/Developer/usr/bin/xcodebuild"
+            xcodebuild_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/xcodebuild"
             [[ -x "$swift_bin" && -x "$xcodebuild_bin" ]] || continue
 
             swift_ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
@@ -69,22 +124,6 @@ jobs:
           xcodebuild -version
           swift --version
           xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
-
-      - name: Install SwiftLint and SwiftFormat if missing
-        run: |
-          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
-          command -v swiftformat >/dev/null 2>&1 || brew install swiftformat
-          swiftlint version
-          swiftformat --version
-
-      - name: Run static governance, security & sanitization guard
-        run: bash scripts/ci_guard.sh
-
-      - name: Run SwiftLint strict check
-        run: swiftlint lint --strict
-
-      - name: Run SwiftFormat lint check
-        run: swiftformat --lint .
 
       - name: Run mandatory xcodebuild MLX test gate
         run: bash scripts/xcode_test_gate.sh

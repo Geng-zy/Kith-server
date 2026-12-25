@@ -1,0 +1,134 @@
+# Local IPC & Core Contracts API Reference
+
+This document specifies the local-only Unix Domain Socket (UDS) wire protocol, IPC messages, reserved WebRTC audio signaling payloads, internal Swift extension protocols, and domain error codes implemented in `KithContracts` and `KithCore`.
+
+---
+
+## 1. Local UDS Binary Wire Framing (`UDSFrameCodec`)
+
+All communication between `KithApp` (`LocalUDSClient`) and `KithDaemon` (`LocalUDSServer`) runs over an `AF_UNIX` (`SOCK_STREAM`) socket at `<KITH_ROOT>/runtime/kithd.sock` with `0600` file permissions and `SO_NOSIGPIPE`.
+
+### Frame Layout
+
+```text
++-----------------------------------+------------------------------------------+
+| Length Prefix (4 bytes, Big-Endian UInt32) | UTF-8 JSON Payload (DaemonIPCFrame) |
++-----------------------------------+------------------------------------------+
+```
+
+- **Minimum payload size**: `1` byte (`0`-byte length headers are rejected immediately with `.invalidContractFormat`).
+- **Maximum payload size**: `4 MiB` (`4,194,304` bytes default `UDSFrameCodec.defaultMaxFrameBytes`; oversized headers are rejected before buffer allocation to prevent OOM).
+- **Stream reassembly**: `UDSFrameDecoderBuffer` handles arbitrary sticky frames and byte-by-byte partial reads.
+- **Path limit**: Socket paths are checked strictly against macOS `sockaddr_un.sun_path` (`< 104` UTF-8 bytes including NUL terminator).
+- **Multiplexing**: Requests carry a unique `DaemonRequest.id`; responses correlate via `DaemonResponse.requestID`. Server push events arrive asynchronously on the same full-duplex connection via `LocalUDSClient.events: AsyncStream<DaemonServerEvent>`.
+
+---
+
+## 2. Top-Level IPC Frame & Control-Plane RPCs
+
+### `DaemonIPCFrame`
+
+```swift
+public enum DaemonIPCFrame: Sendable, Equatable, Codable {
+    case request(DaemonRequest)
+    case response(DaemonResponse)
+    case event(DaemonServerEvent)
+}
+```
+
+- Current wire protocol version: `DaemonProtocolVersion.current` (`major: 1, minor: 0`).
+
+### `DaemonRequestPayload`
+
+| Case | `methodName` | Current Daemon Status | Response Payload |
+| :--- | :--- | :--- | :--- |
+| `.ping` | `"ping"` | Implemented in `KithDaemonRuntime` | `.ok(.pong(timestamp:pid:))` |
+| `.getStatus` | `"status"` | Implemented in `KithDaemonRuntime` | `.ok(.status(DaemonStatusSnapshot))` |
+| `.hardwareSnapshot` | `"hardwareSnapshot"` | Implemented in `KithDaemonRuntime` | `.ok(.hardwareSnapshot(DaemonHardwareSnapshotPayload))` |
+| `.reclaimModels(reason:)` | `"reclaimModels"` | Implemented in `KithDaemonRuntime` | `.ok(.reclaimResult(DaemonReclaimModelsPayload))` |
+| `.shutdown` | `"shutdown"` | Implemented in `KithDaemonRuntime` | `.ok(.acknowledged)` followed by graceful shutdown |
+| `.sendMessage(channelID:text:attachmentRelativePaths:)` | `"sendMessage"` | Reserved (Phase 3/4) | Currently `.error(.daemonIPCProtocolMismatch)` |
+| `.sendWebRTCSignal(WebRTCAudioTrackSignal)` | `"sendWebRTCSignal"` | Reserved (Phase 3/4) | Currently `.error(.daemonIPCProtocolMismatch)` |
+| `.cancelTask(taskID:)` | `"cancelTask"` | Reserved (Phase 3/4) | Currently `.error(.daemonIPCProtocolMismatch)` |
+
+### `DaemonServerEvent` (`public typealias DaemonEventPayload = DaemonServerEvent`)
+
+| Event Case | Payload Summary |
+| :--- | :--- |
+| `.heartbeat(timestamp:uptimeSeconds:memoryTier:)` | Periodic daemon liveness and active memory tier |
+| `.channelEvent(ChannelEvent)` | Normalized inbound IM message, recall, poke, typing, or connection state event |
+| `.taskProgress(BackgroundTaskProgress)` | Progress updates (`0.0...1.0`, phase, localized `titleKey`) for async jobs |
+| `.storageAndMemoryChanged(memoryTier:volumeStatus:)` | Memory tier override/change or external SSD mount/offline transition |
+| `.webRTCSignal(WebRTCAudioTrackSignal)` | Server-emitted WebRTC audio-track SDP/ICE/hangup signal |
+| `.daemonShuttingDown(pid:reason:)` | Broadcast immediately prior to deterministic daemon teardown |
+
+---
+
+## 3. Reserved WebRTC Audio-Track Signaling Contract
+
+Defined in `Sources/KithContracts/WebRTCSignalingContracts.swift`:
+
+- `WebRTCSignalingSchemaVersion`: `v1 = 1` (unknown schema versions fail decoding with `DecodingError.dataCorruptedError`).
+- `WebRTCSDPType`: `offer`, `answer`, `pranswer`, `rollback`.
+- `WebRTCSessionDescription`: `type: WebRTCSDPType`, `sdp: String`, `preferredAudioCodecs: [String]` (defaults to `["opus"]` when omitted).
+- `WebRTCICECandidate`: `candidate: String`, `sdpMid: String?`, `sdpMLineIndex: Int32?`.
+- `WebRTCSignalPayload`: `.offer(WebRTCSessionDescription)`, `.answer(WebRTCSessionDescription)`, `.iceCandidate(WebRTCICECandidate)`, `.hangup(reason: String?)`.
+- `WebRTCAudioTrackSignal`: `sessionID: String` (non-empty validated on decode), `schemaVersion: WebRTCSignalingSchemaVersion`, `payload: WebRTCSignalPayload`.
+- **Forward compatibility**: Extra unknown optional JSON fields in either the outer envelope or nested descriptions are ignored cleanly by `Codable`, while incompatible `schemaVersion` values are explicitly rejected.
+
+---
+
+## 4. Core Domain Contracts & Internal Protocols
+
+### Canonical Channel Identifier (`ChannelEntityID`)
+
+- Canonical string representation: `<platform>:<kind>:<rawID>` where `<kind>` is `dm` (`.direct`) or `group` (`.group`).
+- Validation rejects empty segments, extra `:`, whitespace in `platform`, and any ASCII/Unicode control scalar (`< 0x20`, `0x7F`, `0x80...0x9F`).
+
+### Capability Matrix (`ChannelCaps`) & Outbound Receipt (`DeliveryOutcome`)
+
+- `ChannelCaps` declares 12 platform-neutral capabilities: `supportsQuote`, `supportsRecall`, `supportsEdit`, `supportsTypingIndicator`, `supportsVoiceMessage`, `supportsImage`, `supportsVideo`, `supportsFile`, `supportsMergedForward`, `supportsPoke`, `supportsMention`, `maxTextUTF16Length`.
+- `DeliveryOutcome` has four states:
+  - `.sent(remoteMessageID:)` (`canAutoRetry == false`)
+  - `.failed(retryable:reasonCode:)` (`canAutoRetry == retryable`)
+  - `.uncertain(reasonCode:)` (`canAutoRetry == false` — strict at-most-once guard against ghost duplicate sends)
+  - `.cancelled` (`canAutoRetry == false`)
+
+### Three Minimal Internal Extension Protocols
+
+| Protocol | Module | Role |
+| :--- | :--- | :--- |
+| `ChannelAdapter` | `KithContracts` | Equal multi-channel IM adapter boundary (`start`, `stop`, `send`, `recall`, `sendTyping`, `caps`) |
+| `LLMProvider` | `KithContracts` | Unified streaming inference boundary for cloud and local MLX models (`streamCompletion`) |
+| `AvatarRenderer` | `KithContracts` | Five-slot (`idle`/`speaking`/`listening`/`thinking`/`sleeping`) transparent desktop avatar renderer |
+
+### Tool Security Tiers (`ToolSecurityTier`)
+
+- `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).
+- `.l1LocalWriteOrParse` — Local bounded writes/parsing (exposed to LLM, no confirmation).
+- `.l2MeteredCompute` — Metered external/heavy actions (exposed to LLM, `requiresExplicitConfirmation == true`).
+- `.l3ForbiddenSystem` — High-sensitivity OS actions (`isExposedToLLM == false`, completely hidden from all LLM tool schemas).
+
+---
+
+## 5. Domain Error Codes (`KithErrorCode`)
+
+Every `KithDomainError` carries a stable `code`, a localized `.xcstrings` `userFacingSummaryKey`, a sanitized `diagnosticDetail`, and `isRetryable`:
+
+| Enum Case | Wire String Value | Typical Trigger |
+| :--- | :--- | :--- |
+| `.invalidContractFormat` | `"contract.invalid_format"` | Malformed `ChannelEntityID`, IPC frame, proxy/mirror URL, or env key |
+| `.securityPathTraversal` | `"security.path_traversal"` | Path escapes `KithPaths` root, symlink escape, deletion guard, or protected env override |
+| `.securitySSRFBlocked` | `"security.ssrf_blocked"` | Blocked URL scheme, local hostname, private/loopback/metadata IP, or DNS failure |
+| `.securityToolForbidden` | `"security.tool_forbidden"` | Attempt to invoke an L3 forbidden tool |
+| `.secretStoreFailure` | `"secret.store_failure"` | Keychain `OSStatus` error, corrupted/tampered `secrets.enc`, or wrong passphrase |
+| `.storageExternalVolumeOffline` | `"storage.external_volume_offline"` | External SSD disconnected or sentinel UUID mismatch |
+| `.storagePersistenceFailure` | `"storage.persistence_failure"` | SQLite downgrade refusal, I/O error, or log flush/rotation failure |
+| `.budgetExceeded` | `"ai.budget_exceeded"` | Daily/background token or cost budget cap reached |
+| `.providerUnavailable` | `"ai.provider_unavailable"` | Remote or local inference provider unreachable |
+| `.channelDisconnected` | `"channel.disconnected"` | IM transport connection dropped |
+| `.channelWrongAccount` | `"channel.wrong_account"` | Logged-in IM account mismatches bound character account (halts reconnect) |
+| `.daemonIPCProtocolMismatch` | `"daemon.ipc_protocol_mismatch"` | Unsupported RPC or wire protocol mismatch |
+| `.daemonAlreadyRunning` | `"daemon.already_running"` | Exclusive `flock` held on `kithd.pid` by an active daemon |
+| `.daemonUnavailable` | `"daemon.unavailable"` | Local UDS socket unreachable or disconnected mid-request |
+| `.subprocessFailed` | `"runtime.subprocess_failed"` | External binary (`ffmpeg`/Python), IOKit assertion, or `SMAppService` error |
