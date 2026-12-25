@@ -18,27 +18,25 @@ pass() {
 }
 
 echo "=== 1. Public Repo Sanitization Scan ==="
-P_USER="geng""zhiyu"
-P_HOME="/Us""ers/"
-P_HW1="Mac""Book"
-P_HW2="Mac ""mini"
-P_COLLAB="Remote ""Control|双""机|监""理|执行""面|控制""面"
-SANITIZE_RE="${P_USER}|${P_HOME}|${P_HW1}|${P_HW2}|${P_COLLAB}"
+# Generic patterns only: block hardcoded local home directories and private collaboration wording.
+# Exclude this script itself so its pattern definitions never self-trigger.
+SANITIZE_RE='/(Users|home)/[A-Za-z0-9._-]+/|Remote Control|双机|监理|执行面|控制面'
 
 if grep -rnIE "$SANITIZE_RE" \
   --exclude-dir=.git \
   --exclude-dir=.build \
   --exclude-dir=DerivedData \
   --exclude-dir=.swiftpm \
+  --exclude=ci_guard.sh \
   .; then
-  fail "Sanitization scan matched forbidden personal path, hardware, or private collaboration text."
+  fail "Sanitization scan matched hardcoded home directory path or private collaboration text."
 else
   pass "Sanitization scan clean."
 fi
 
 echo "=== 2. Zero Excluded-Vendor / MCP Scan (Sources, Tests, Package Manifests) ==="
-P_EXCLUDED="Anthro""pic|Clau""de|Rat""tle|Model Context Protocol"
-if grep -rnIE "$P_EXCLUDED" Sources Tests Package.swift Package.resolved 2>/dev/null; then
+EXCLUDED_VENDOR_RE='Anthro''pic|Clau''de|Rat''tle|Model Context Protocol'
+if grep -rnIE "$EXCLUDED_VENDOR_RE" Sources Tests Package.swift Package.resolved 2>/dev/null; then
   fail "Detected excluded vendor/protocol keywords in Swift sources or package manifests."
 else
   pass "Zero excluded vendor/protocol references in Sources, Tests, and Package manifests."
