@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 0（Step 0 – Step 4）已全部完成并合入 main；待安装配置 Xcode 后启动 Phase 1 / Step 5`
+- **当前阶段**：`Phase 1 / Step 5 完成（7 模块 SPM DAG、2026 精确锁版与 xcodebuild MLX 门禁实机通过），待推进 Step 6`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

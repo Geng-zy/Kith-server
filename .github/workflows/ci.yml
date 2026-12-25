@@ -1,0 +1,31 @@
+name: Kith-server CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard-and-test:
+    name: Static Guard & Xcode MLX Test Gate
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & Swift versions and verify Metal Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+
+      - name: Run static governance & sanitization guard
+        run: bash scripts/ci_guard.sh
+
+      - name: Run mandatory xcodebuild MLX test gate
+        run: bash scripts/xcode_test_gate.sh
