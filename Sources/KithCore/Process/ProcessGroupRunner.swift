@@ -14,13 +14,13 @@ public struct SubprocessLimits: Sendable, Equatable {
     public static let `default` = SubprocessLimits(
         maxStdoutBytes: 4 * 1024 * 1024,
         maxStderrBytes: 256 * 1024,
-        terminationGracePeriod: .milliseconds(250)
+        terminationGracePeriod: .milliseconds(250),
     )
 
     public init(
         maxStdoutBytes: Int = 4 * 1024 * 1024,
         maxStderrBytes: Int = 256 * 1024,
-        terminationGracePeriod: Duration = .milliseconds(250)
+        terminationGracePeriod: Duration = .milliseconds(250),
     ) {
         self.maxStdoutBytes = max(0, maxStdoutBytes)
         self.maxStderrBytes = max(0, maxStderrBytes)
@@ -40,11 +40,11 @@ public struct SubprocessResult: Sendable, Equatable {
     public let wasCancelled: Bool
 
     public var stdoutUTF8: String {
-        String(decoding: stdout, as: UTF8.self)
+        String(bytes: stdout, encoding: .utf8) ?? ""
     }
 
     public var stderrUTF8: String {
-        String(decoding: stderr, as: UTF8.self)
+        String(bytes: stderr, encoding: .utf8) ?? ""
     }
 }
 
@@ -70,19 +70,19 @@ public final class ProcessGroupRunner: Sendable {
         timeout: Duration? = nil,
         limits: SubprocessLimits = .default,
         onStdoutChunk: (@Sendable (Data) -> Void)? = nil,
-        onStderrChunk: (@Sendable (Data) -> Void)? = nil
+        onStderrChunk: (@Sendable (Data) -> Void)? = nil,
     ) async throws -> SubprocessResult {
         try POSIXSpawnSupport.validateLaunchInputs(
             executableURL: executableURL,
             arguments: arguments,
-            workingDirectory: workingDirectory
+            workingDirectory: workingDirectory,
         )
 
         let spawned = try POSIXSpawnSupport.spawnInProcessGroup(
             executablePath: executableURL.path,
             arguments: arguments,
             environmentEntries: environment.formattedEntries(),
-            workingDirectoryPath: workingDirectory?.path
+            workingDirectoryPath: workingDirectory?.path,
         )
 
         let pgid = spawned.pid
@@ -104,7 +104,7 @@ public final class ProcessGroupRunner: Sendable {
             terminationQueue.async {
                 POSIXSpawnSupport.terminateGroupSynchronously(
                     pgid: pgid,
-                    gracePeriod: limits.terminationGracePeriod
+                    gracePeriod: limits.terminationGracePeriod,
                 )
             }
         }
@@ -138,7 +138,7 @@ public final class ProcessGroupRunner: Sendable {
                     let captured = POSIXSpawnSupport.drainPipe(
                         fd: spawned.stdoutReadFD,
                         maxBytes: limits.maxStdoutBytes,
-                        onChunk: onStdoutChunk
+                        onChunk: onStdoutChunk,
                     )
                     stdoutBox.withLock { $0 = captured }
                     group.leave()
@@ -149,7 +149,7 @@ public final class ProcessGroupRunner: Sendable {
                     let captured = POSIXSpawnSupport.drainPipe(
                         fd: spawned.stderrReadFD,
                         maxBytes: limits.maxStderrBytes,
-                        onChunk: onStderrChunk
+                        onChunk: onStderrChunk,
                     )
                     stderrBox.withLock { $0 = captured }
                     group.leave()
@@ -168,7 +168,7 @@ public final class ProcessGroupRunner: Sendable {
                     if flags.wasCancelled || flags.wasTimedOut {
                         POSIXSpawnSupport.ensureGroupEliminated(
                             pgid: pgid,
-                            gracePeriod: limits.terminationGracePeriod
+                            gracePeriod: limits.terminationGracePeriod,
                         )
                     }
                     self.activeGroups.withLock { _ = $0.remove(pgid) }
@@ -187,8 +187,8 @@ public final class ProcessGroupRunner: Sendable {
                             stdoutTruncated: out.truncated,
                             stderrTruncated: err.truncated,
                             wasTimedOut: flags.wasTimedOut,
-                            wasCancelled: flags.wasCancelled
-                        )
+                            wasCancelled: flags.wasCancelled,
+                        ),
                     )
                 }
             }
@@ -211,7 +211,7 @@ public final class ProcessGroupRunner: Sendable {
             if !groups.contains(where: { POSIXSpawnSupport.isProcessGroupAlive($0) }) {
                 break
             }
-            Darwin.usleep(10_000)
+            Darwin.usleep(10000)
         }
 
         for pgid in groups where POSIXSpawnSupport.isProcessGroupAlive(pgid) {
@@ -223,7 +223,7 @@ public final class ProcessGroupRunner: Sendable {
             if !groups.contains(where: { POSIXSpawnSupport.isProcessGroupAlive($0) }) {
                 break
             }
-            Darwin.usleep(10_000)
+            Darwin.usleep(10000)
         }
     }
 }

@@ -30,8 +30,9 @@ struct ProcessAndFFmpegTests {
 
     // MARK: - 1. Real Environment Hijacking
 
-    @Test("SubprocessEnvironment hijacks all 9 isolated variables in real /usr/bin/env and strips host secrets")
-    func realEnvironmentHijacking() async throws {
+    @Test
+    func `SubprocessEnvironment hijacks all 9 isolated variables in real /usr/bin/env and strips host secrets`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -50,19 +51,19 @@ struct ProcessAndFFmpegTests {
         #expect(throws: KithDomainError.self) {
             _ = try SubprocessEnvironment(
                 paths: paths,
-                proxy: SubprocessProxyConfig(allProxy: "file:///etc/passwd")
+                proxy: SubprocessProxyConfig(allProxy: "file:///etc/passwd"),
             )
         }
         #expect(throws: KithDomainError.self) {
             _ = try SubprocessEnvironment(
                 paths: paths,
-                mirrors: .custom(hfEndpoints: ["ftp://invalid.mirror.example"])
+                mirrors: .custom(hfEndpoints: ["ftp://invalid.mirror.example"]),
             )
         }
         #expect(throws: KithDomainError.self) {
             _ = try SubprocessEnvironment(
                 paths: paths,
-                mirrors: .custom(pypiIndexURLs: ["https://mirror.example/simple\nEVIL=1"])
+                mirrors: .custom(pypiIndexURLs: ["https://mirror.example/simple\nEVIL=1"]),
             )
         }
 
@@ -71,17 +72,17 @@ struct ProcessAndFFmpegTests {
             proxy: SubprocessProxyConfig(
                 httpsProxy: "http://127.0.0.1:7890",
                 allProxy: "socks5h://127.0.0.1:7891",
-                noProxy: "localhost"
+                noProxy: "localhost",
             ),
             mirrors: .chinaDefault,
-            extraVariables: ["HF_HUB_OFFLINE": "1"]
+            extraVariables: ["HF_HUB_OFFLINE": "1"],
         )
         let runner = ProcessGroupRunner()
         let result = try await runner.run(
             executableURL: URL(fileURLWithPath: "/usr/bin/env"),
             arguments: [],
             environment: env,
-            timeout: .seconds(10)
+            timeout: .seconds(10),
         )
 
         #expect(result.exitCode == 0)
@@ -101,7 +102,8 @@ struct ProcessAndFFmpegTests {
         #expect(parsed["XDG_CONFIG_HOME"] == paths.sandboxConfigDir.path)
         #expect(parsed["XDG_CACHE_HOME"] == paths.xdgCacheDir.path)
         #expect(parsed["HF_HOME"] == paths.hfCacheDir.path)
-        #expect(parsed["HUGGINGFACE_HUB_CACHE"] == paths.hfCacheDir.appendingPathComponent("hub", isDirectory: true).path)
+        #expect(parsed["HUGGINGFACE_HUB_CACHE"] == paths.hfCacheDir.appendingPathComponent("hub", isDirectory: true)
+            .path)
         #expect(parsed["UV_CACHE_DIR"] == paths.uvCacheDir.path)
         #expect(parsed["UV_PYTHON_INSTALL_DIR"] == paths.uvPythonInstallDir.path)
         #expect(parsed["UV_PYTHON_PREFERENCE"] == "only-managed")
@@ -127,8 +129,9 @@ struct ProcessAndFFmpegTests {
 
     // MARK: - 2. Real -pgid Grandchild Kill (Anti-Orphan)
 
-    @Test("Cancelling ProcessGroupRunner deterministically kills both parent and background grandchild via -pgid")
-    func realProcessGroupKillsGrandchildOnCancel() async throws {
+    @Test
+    func `Cancelling ProcessGroupRunner deterministically kills both parent and background grandchild via -pgid`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -143,7 +146,7 @@ struct ProcessAndFFmpegTests {
         try Data(scriptContent.utf8).write(to: scriptURL)
         try FileManager.default.setAttributes(
             [.posixPermissions: NSNumber(value: 0o755)],
-            ofItemAtPath: scriptURL.path
+            ofItemAtPath: scriptURL.path,
         )
 
         let env = try SubprocessEnvironment(paths: paths)
@@ -163,7 +166,7 @@ struct ProcessAndFFmpegTests {
                 environment: env,
                 timeout: .seconds(30),
                 onStdoutChunk: { chunk in
-                    let piece = String(decoding: chunk, as: UTF8.self)
+                    let piece = String(bytes: chunk, encoding: .utf8) ?? ""
                     let ready: (CheckedContinuation<pid_t, Never>, pid_t)? = signalBox.withLock { state in
                         state.buffer += piece
                         guard state.grandchildPID == nil,
@@ -189,7 +192,7 @@ struct ProcessAndFFmpegTests {
                     if let (cont, pid) = ready {
                         cont.resume(returning: pid)
                     }
-                }
+                },
             )
         }
 
@@ -223,14 +226,14 @@ struct ProcessAndFFmpegTests {
 
     // MARK: - 3. Output Truncation Anti-Deadlock
 
-    @Test("ProcessGroupRunner drains oversized stdout without deadlocking and enforces byte cap")
-    func outputTruncationAntiDeadlock() async throws {
+    @Test
+    func `ProcessGroupRunner drains oversized stdout without deadlocking and enforces byte cap`() async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
         let env = try SubprocessEnvironment(paths: paths)
         let runner = ProcessGroupRunner()
-        let limits = SubprocessLimits(maxStdoutBytes: 4_096, maxStderrBytes: 1_024)
+        let limits = SubprocessLimits(maxStdoutBytes: 4096, maxStderrBytes: 1024)
 
         // Produces 256 KiB on stdout (well above pipe buffer and 4 KiB capture limit).
         let result = try await runner.run(
@@ -238,19 +241,20 @@ struct ProcessAndFFmpegTests {
             arguments: ["if=/dev/zero", "bs=4096", "count=64"],
             environment: env,
             timeout: .seconds(10),
-            limits: limits
+            limits: limits,
         )
 
         #expect(result.exitCode == 0)
         #expect(result.stdoutTruncated == true)
-        #expect(result.stdout.count == 4_096)
+        #expect(result.stdout.count == 4096)
         #expect(result.stderrTruncated == false)
     }
 
     // MARK: - 4. ManagedFFmpeg Closed-Loop Install & Safe Arguments
 
-    @Test("ManagedFFmpeg enforces SHA-256 verification, -version self-test, atomic install, and argument safety")
-    func managedFFmpegInstallAndSafeArguments() async throws {
+    @Test
+    func `ManagedFFmpeg enforces SHA-256 verification, -version self-test, atomic install, and argument safety`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -277,7 +281,7 @@ struct ProcessAndFFmpegTests {
                 from: mockScriptURL,
                 expectedSHA256: wrongDigest,
                 paths: paths,
-                runner: runner
+                runner: runner,
             )
         }
         #expect(fm.fileExists(atPath: paths.managedFFmpegFile.path) == false)
@@ -291,7 +295,7 @@ struct ProcessAndFFmpegTests {
                 from: badSelfTestURL,
                 expectedSHA256: badDigest,
                 paths: paths,
-                runner: runner
+                runner: runner,
             )
         }
         #expect(fm.fileExists(atPath: paths.managedFFmpegFile.path) == false)
@@ -301,7 +305,7 @@ struct ProcessAndFFmpegTests {
             from: mockScriptURL,
             expectedSHA256: validDigest.uppercased(),
             paths: paths,
-            runner: runner
+            runner: runner,
         )
         #expect(installedURL == paths.managedFFmpegFile)
         #expect(fm.isExecutableFile(atPath: installedURL.path) == true)
@@ -315,7 +319,7 @@ struct ProcessAndFFmpegTests {
             inputFiles: [inputFile],
             extraArguments: ["-frames:v", "1"],
             outputFile: outputFile,
-            allowedRoots: [paths.cacheDir]
+            allowedRoots: [paths.cacheDir],
         )
         #expect(Array(args.prefix(4)) == ["-hide_banner", "-nostdin", "-protocol_whitelist", "file,pipe"])
         #expect(args.contains("-i"))
@@ -330,7 +334,7 @@ struct ProcessAndFFmpegTests {
                 inputFiles: [outsideInput],
                 extraArguments: [],
                 outputFile: outputFile,
-                allowedRoots: [paths.cacheDir]
+                allowedRoots: [paths.cacheDir],
             )
         }
 
@@ -340,7 +344,7 @@ struct ProcessAndFFmpegTests {
                 inputFiles: [inputFile],
                 extraArguments: ["-protocol_whitelist", "file,http,https"],
                 outputFile: outputFile,
-                allowedRoots: [paths.cacheDir]
+                allowedRoots: [paths.cacheDir],
             )
         }
         #expect(throws: KithDomainError.self) {
@@ -348,7 +352,7 @@ struct ProcessAndFFmpegTests {
                 inputFiles: [inputFile],
                 extraArguments: ["-protocol_whitelist=file,http"],
                 outputFile: outputFile,
-                allowedRoots: [paths.cacheDir]
+                allowedRoots: [paths.cacheDir],
             )
         }
 
@@ -359,7 +363,7 @@ struct ProcessAndFFmpegTests {
                 inputFiles: [inputFile],
                 extraArguments: [],
                 outputFile: dashOutput,
-                allowedRoots: [paths.cacheDir]
+                allowedRoots: [paths.cacheDir],
             )
         }
     }

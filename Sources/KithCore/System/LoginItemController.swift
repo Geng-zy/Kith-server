@@ -27,15 +27,15 @@ public struct MainAppLoginItemBackend: LoginItemServiceBackend, Sendable {
     public func currentStatus() -> LoginItemRegistrationState {
         switch SMAppService.mainApp.status {
         case .enabled:
-            return .enabled
+            .enabled
         case .notRegistered:
-            return .notRegistered
+            .notRegistered
         case .requiresApproval:
-            return .requiresApproval
+            .requiresApproval
         case .notFound:
-            return .notFound
+            .notFound
         @unknown default:
-            return .notFound
+            .notFound
         }
     }
 
@@ -46,7 +46,7 @@ public struct MainAppLoginItemBackend: LoginItemServiceBackend, Sendable {
             throw KithDomainError(
                 code: .subprocessFailed,
                 userFacingSummaryKey: "error.login_item.register_failed",
-                diagnosticDetail: "SMAppService.mainApp.register() failed: \(error.localizedDescription)"
+                diagnosticDetail: "SMAppService.mainApp.register() failed: \(error.localizedDescription)",
             )
         }
     }
@@ -58,7 +58,7 @@ public struct MainAppLoginItemBackend: LoginItemServiceBackend, Sendable {
             throw KithDomainError(
                 code: .subprocessFailed,
                 userFacingSummaryKey: "error.login_item.unregister_failed",
-                diagnosticDetail: "SMAppService.mainApp.unregister() failed: \(error.localizedDescription)"
+                diagnosticDetail: "SMAppService.mainApp.unregister() failed: \(error.localizedDescription)",
             )
         }
     }

@@ -24,7 +24,7 @@ public struct WebRTCSessionDescription: Sendable, Equatable, Codable {
     public init(
         type: WebRTCSDPType,
         sdp: String,
-        preferredAudioCodecs: [String] = ["opus"]
+        preferredAudioCodecs: [String] = ["opus"],
     ) {
         self.type = type
         self.sdp = sdp
@@ -39,9 +39,9 @@ public struct WebRTCSessionDescription: Sendable, Equatable, Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.decode(WebRTCSDPType.self, forKey: .type)
-        self.sdp = try container.decode(String.self, forKey: .sdp)
-        self.preferredAudioCodecs = try container.decodeIfPresent([String].self, forKey: .preferredAudioCodecs)
+        type = try container.decode(WebRTCSDPType.self, forKey: .type)
+        sdp = try container.decode(String.self, forKey: .sdp)
+        preferredAudioCodecs = try container.decodeIfPresent([String].self, forKey: .preferredAudioCodecs)
             ?? ["opus"]
     }
 }
@@ -55,7 +55,7 @@ public struct WebRTCICECandidate: Sendable, Equatable, Codable {
     public init(
         candidate: String,
         sdpMid: String? = nil,
-        sdpMLineIndex: Int32? = nil
+        sdpMLineIndex: Int32? = nil,
     ) {
         self.candidate = candidate
         self.sdpMid = sdpMid
@@ -82,7 +82,7 @@ public struct WebRTCAudioTrackSignal: Sendable, Equatable, Codable {
     public init(
         sessionID: String,
         schemaVersion: WebRTCSignalingSchemaVersion = .v1,
-        payload: WebRTCSignalPayload
+        payload: WebRTCSignalPayload,
     ) {
         self.sessionID = sessionID
         self.schemaVersion = schemaVersion
@@ -102,7 +102,7 @@ public struct WebRTCAudioTrackSignal: Sendable, Equatable, Codable {
             throw DecodingError.dataCorruptedError(
                 forKey: .schemaVersion,
                 in: container,
-                debugDescription: "Unsupported WebRTCSignalingSchemaVersion: \(rawVersion)."
+                debugDescription: "Unsupported WebRTCSignalingSchemaVersion: \(rawVersion).",
             )
         }
 
@@ -111,12 +111,12 @@ public struct WebRTCAudioTrackSignal: Sendable, Equatable, Codable {
             throw DecodingError.dataCorruptedError(
                 forKey: .sessionID,
                 in: container,
-                debugDescription: "WebRTCAudioTrackSignal.sessionID must not be empty."
+                debugDescription: "WebRTCAudioTrackSignal.sessionID must not be empty.",
             )
         }
 
-        self.sessionID = rawSessionID
-        self.schemaVersion = parsedVersion
-        self.payload = try container.decode(WebRTCSignalPayload.self, forKey: .payload)
+        sessionID = rawSessionID
+        schemaVersion = parsedVersion
+        payload = try container.decode(WebRTCSignalPayload.self, forKey: .payload)
     }
 }

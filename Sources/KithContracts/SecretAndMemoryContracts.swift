@@ -11,7 +11,7 @@ public enum SecretPatchValue: Sendable, Equatable, Codable {
         if container.decodeNil() {
             self = .clear
         } else {
-            self = .set(try container.decode(String.self))
+            self = try .set(container.decode(String.self))
         }
     }
 
@@ -23,13 +23,14 @@ public enum SecretPatchValue: Sendable, Equatable, Codable {
             try container.encodeNil()
         case .clear:
             try container.encodeNil()
-        case .set(let value):
+        case let .set(value):
             try container.encode(value)
         }
     }
 }
 
-/// Property wrapper enabling synthesized Codable structs to distinguish absent key (.unchanged), null (.clear), and string (.set).
+/// Property wrapper enabling synthesized Codable structs to distinguish absent key (.unchanged), null (.clear), and
+/// string (.set).
 @propertyWrapper
 public struct SecretPatchField: Sendable, Equatable, Codable {
     public var wrappedValue: SecretPatchValue
@@ -39,7 +40,7 @@ public struct SecretPatchField: Sendable, Equatable, Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        self.wrappedValue = try SecretPatchValue(from: decoder)
+        wrappedValue = try SecretPatchValue(from: decoder)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -49,7 +50,7 @@ public struct SecretPatchField: Sendable, Equatable, Codable {
 
 public extension KeyedDecodingContainer {
     func decode(_ type: SecretPatchField.Type, forKey key: Key) throws -> SecretPatchField {
-        SecretPatchField(wrappedValue: try decodeSecretPatch(forKey: key))
+        try SecretPatchField(wrappedValue: decodeSecretPatch(forKey: key))
     }
 
     func decodeSecretPatch(forKey key: Key) throws -> SecretPatchValue {
@@ -59,7 +60,7 @@ public extension KeyedDecodingContainer {
         if try decodeNil(forKey: key) {
             return .clear
         }
-        return .set(try decode(String.self, forKey: key))
+        return try .set(decode(String.self, forKey: key))
     }
 }
 
@@ -74,7 +75,7 @@ public extension KeyedEncodingContainer {
             break
         case .clear:
             try encodeNil(forKey: key)
-        case .set(let secret):
+        case let .set(secret):
             try encode(secret, forKey: key)
         }
     }
@@ -88,9 +89,9 @@ public enum HardwareMemoryTier: String, Sendable, Equatable, Codable, Comparable
 
     private var sortRank: Int {
         switch self {
-        case .compact16GB: return 0
-        case .balanced24To36GB: return 1
-        case .abundant48GBPlus: return 2
+        case .compact16GB: 0
+        case .balanced24To36GB: 1
+        case .abundant48GBPlus: 2
         }
     }
 
@@ -125,7 +126,7 @@ public struct HardwareMemoryBudget: Sendable, Equatable, Codable {
         mfluxCacheLimitGB: Int,
         allowConcurrentVoiceAndHelperLM: Bool,
         maxConcurrentHeavySubprocesses: Int,
-        idleUnloadSeconds: Int
+        idleUnloadSeconds: Int,
     ) {
         self.tier = tier
         self.mlxGPUCacheLimitBytes = mlxGPUCacheLimitBytes
@@ -145,7 +146,7 @@ public struct HardwareMemoryBudget: Sendable, Equatable, Codable {
                 mfluxCacheLimitGB: 4,
                 allowConcurrentVoiceAndHelperLM: false,
                 maxConcurrentHeavySubprocesses: 1,
-                idleUnloadSeconds: 180
+                idleUnloadSeconds: 180,
             )
         case .balanced24To36GB:
             return HardwareMemoryBudget(
@@ -154,7 +155,7 @@ public struct HardwareMemoryBudget: Sendable, Equatable, Codable {
                 mfluxCacheLimitGB: 8,
                 allowConcurrentVoiceAndHelperLM: true,
                 maxConcurrentHeavySubprocesses: 1,
-                idleUnloadSeconds: 600
+                idleUnloadSeconds: 600,
             )
         case .abundant48GBPlus:
             return HardwareMemoryBudget(
@@ -163,7 +164,7 @@ public struct HardwareMemoryBudget: Sendable, Equatable, Codable {
                 mfluxCacheLimitGB: 16,
                 allowConcurrentVoiceAndHelperLM: true,
                 maxConcurrentHeavySubprocesses: 2,
-                idleUnloadSeconds: 1800
+                idleUnloadSeconds: 1800,
             )
         }
     }
@@ -172,8 +173,8 @@ public struct HardwareMemoryBudget: Sendable, Equatable, Codable {
 public enum ModelFamily: String, Sendable, Hashable, Codable {
     case mlxLM = "mlx-lm"
     case mlxAudio = "mlx-audio"
-    case mflux = "mflux"
-    case svc = "svc"
+    case mflux
+    case svc
     case matAnyone2 = "matanyone2"
 }
 
@@ -193,7 +194,7 @@ public struct ModelAssetEntry: Sendable, Equatable, Codable, Identifiable {
         expectedBytes: Int64,
         sha256: String? = nil,
         requiresLicenseConsent: Bool = false,
-        licenseSummary: String? = nil
+        licenseSummary: String? = nil,
     ) {
         self.id = id
         self.family = family

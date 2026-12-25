@@ -46,7 +46,7 @@ public enum KithDaemonEntry {
         _ sig: Int32,
         queue: DispatchQueue,
         runtime: KithDaemonRuntime,
-        reason: String
+        reason: String,
     ) -> any DispatchSourceSignal {
         Darwin.signal(sig, SIG_IGN)
         let source = DispatchSource.makeSignalSource(signal: sig, queue: queue)
@@ -78,7 +78,7 @@ public enum KithDaemonEntry {
         return KithDaemonConfiguration(
             paths: paths,
             socketURL: socketPath.map { URL(fileURLWithPath: $0, isDirectory: false) },
-            pidFileURL: pidPath.map { URL(fileURLWithPath: $0, isDirectory: false) }
+            pidFileURL: pidPath.map { URL(fileURLWithPath: $0, isDirectory: false) },
         )
     }
 }

@@ -31,7 +31,7 @@ public struct LLMCapabilities: Sendable, Equatable, Codable {
         supportsReasoningEffort: Bool = false,
         supportsStructuredOutput: Bool = false,
         maxContextTokens: Int,
-        maxOutputTokens: Int
+        maxOutputTokens: Int,
     ) {
         self.supportsVision = supportsVision
         self.supportsStreaming = supportsStreaming
@@ -64,7 +64,7 @@ public struct LLMMessage: Sendable, Equatable, Codable {
         role: LLMMessageRole,
         parts: [LLMContentPart],
         name: String? = nil,
-        toolCallID: String? = nil
+        toolCallID: String? = nil,
     ) {
         self.role = role
         self.parts = parts
@@ -96,7 +96,7 @@ public struct LLMRequest: Sendable, Equatable, Codable {
         temperature: Double? = nil,
         maxOutputTokens: Int? = nil,
         reasoningEffort: LLMReasoningEffort? = nil,
-        allowedToolNames: [String] = []
+        allowedToolNames: [String] = [],
     ) {
         self.requestID = requestID
         self.modelID = modelID
@@ -116,7 +116,7 @@ public struct LLMTokenUsage: Sendable, Equatable, Codable {
     public init(
         promptTokens: Int,
         cachedPromptTokens: Int = 0,
-        completionTokens: Int
+        completionTokens: Int,
     ) {
         self.promptTokens = promptTokens
         self.cachedPromptTokens = cachedPromptTokens

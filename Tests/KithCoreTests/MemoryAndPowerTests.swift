@@ -14,7 +14,7 @@ private struct MockHardwareMemoryProbe: HardwareMemoryProbe, Sendable {
         let gib: UInt64 = 1024 * 1024 * 1024
         return HardwareMemoryProbeResult(
             physicalMemoryBytes: physicalGiB * gib,
-            recommendedMaxWorkingSetBytes: metalWorkingSetGiB.map { $0 * gib }
+            recommendedMaxWorkingSetBytes: metalWorkingSetGiB.map { $0 * gib },
         )
     }
 }
@@ -31,7 +31,7 @@ private final class MockSleepAssertionBackend: SleepAssertionBackend, Sendable {
     private let lock: OSAllocatedUnfairLock<State>
 
     init(powerSource: PowerSourceSnapshot) {
-        self.lock = OSAllocatedUnfairLock(initialState: State(powerSource: powerSource))
+        lock = OSAllocatedUnfairLock(initialState: State(powerSource: powerSource))
     }
 
     func setPowerSource(_ snapshot: PowerSourceSnapshot) {
@@ -95,8 +95,8 @@ private actor AsyncGate {
 struct MemoryAndPowerTests {
     // MARK: - HardwareMemoryGovernor
 
-    @Test("HardwareMemoryGovernor classifies 16GB/32GB/64GB tiers with monotonic budgets and override warnings")
-    func threeTierDetectionAndManualOverride() async {
+    @Test
+    func `HardwareMemoryGovernor classifies 16GB/32GB/64GB tiers with monotonic budgets and override warnings`() async {
         let gov16 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 16, metalWorkingSetGiB: 10))
         let gov32 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 32, metalWorkingSetGiB: 21))
         let gov64 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 64, metalWorkingSetGiB: 48))
@@ -131,8 +131,8 @@ struct MemoryAndPowerTests {
         #expect(restored.isOverridingAboveHardware == false)
     }
 
-    @Test("HardwareMemoryGovernor invokes all reclaim handlers under pressure even when one handler throws")
-    func memoryPressureReclaimFaultIsolation() async {
+    @Test
+    func `HardwareMemoryGovernor invokes all reclaim handlers under pressure even when one handler throws`() async {
         let governor = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 16, metalWorkingSetGiB: 10))
         let calledReasons = OSAllocatedUnfairLock(initialState: [String: [String]]())
 
@@ -143,7 +143,7 @@ struct MemoryAndPowerTests {
             throw KithDomainError(
                 code: .subprocessFailed,
                 userFacingSummaryKey: "error.test.reclaim",
-                diagnosticDetail: "Simulated handler failure."
+                diagnosticDetail: "Simulated handler failure.",
             )
         }
         await governor.registerReclaimHandler(id: "c-mlx-lm") { reason in
@@ -165,8 +165,9 @@ struct MemoryAndPowerTests {
         #expect(recorded["c-mlx-lm"] == ["memory_pressure_critical", "user_manual_clear"])
     }
 
-    @Test("HardwareMemoryGovernor enforces 16GB mutual exclusion, 48GB 2-way concurrency, and instant waiter cancellation")
-    func heavyComputeSlotSchedulingAndCancellation() async throws {
+    @Test
+    func `HardwareMemoryGovernor enforces 16GB mutual exclusion, 48GB 2-way concurrency, and instant waiter cancellation`(
+    ) async throws {
         // 1. 16GB tier: strictly <= 1 concurrent heavy task.
         let gov16 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 16, metalWorkingSetGiB: 10))
         let concurrencyTracker = OSAllocatedUnfairLock(initialState: (active: 0, maxObserved: 0))
@@ -192,7 +193,7 @@ struct MemoryAndPowerTests {
         let task2 = Task {
             try await gov16.withHeavyComputeSlot(
                 taskID: "job-2",
-                onQueued: { Task { await job2Queued.open() } }
+                onQueued: { Task { await job2Queued.open() } },
             ) {
                 concurrencyTracker.withLock { state in
                     state.active += 1
@@ -242,7 +243,7 @@ struct MemoryAndPowerTests {
         let tC = Task {
             try await gov64.withHeavyComputeSlot(
                 taskID: "C",
-                onQueued: { Task { await gCQueued.open() } }
+                onQueued: { Task { await gCQueued.open() } },
             ) {
                 "should-not-run"
             }
@@ -266,11 +267,12 @@ struct MemoryAndPowerTests {
 
     // MARK: - PowerKeepaliveController
 
-    @Test("PowerKeepaliveController manages desktop/AC assertions, low-battery deferral, voice exemption, and releaseAll")
-    func powerKeepaliveStateTransitions() async throws {
+    @Test
+    func `PowerKeepaliveController manages desktop/AC assertions, low-battery deferral, voice exemption, and releaseAll`(
+    ) async throws {
         // Desktop Mac (AC power, no battery).
         let backend = MockSleepAssertionBackend(
-            powerSource: PowerSourceSnapshot(isOnACPower: true, batteryPercentage: nil)
+            powerSource: PowerSourceSnapshot(isOnACPower: true, batteryPercentage: nil),
         )
         let observedStates = OSAllocatedUnfairLock(initialState: [KeepaliveState]())
         let controller = PowerKeepaliveController(
@@ -278,7 +280,7 @@ struct MemoryAndPowerTests {
             lowBatteryThreshold: 20,
             onStateChange: { snap in
                 observedStates.withLock { $0.append(snap.state) }
-            }
+            },
         )
 
         // Nested begin() reuses a single OS assertion without leaking duplicates.
@@ -330,8 +332,8 @@ struct MemoryAndPowerTests {
         #expect(observedStates.withLock { $0.contains(.deferredLowBattery) } == true)
     }
 
-    @Test("IOKitSleepAssertionBackend smoke test creates and immediately releases a real macOS IOPMAssertion")
-    func realIOKitAssertionSmokeTest() throws {
+    @Test
+    func `IOKitSleepAssertionBackend smoke test creates and immediately releases a real macOS IOPMAssertion`() throws {
         let backend = IOKitSleepAssertionBackend()
         let power = backend.currentPowerSource()
         if let pct = power.batteryPercentage {
@@ -342,8 +344,9 @@ struct MemoryAndPowerTests {
         try backend.releaseAssertion(id: assertionID)
     }
 
-    @Test("HardwareMemoryGovernor enforces 16GB mutual exclusion when concurrent tasks share identical taskID")
-    func duplicateTaskIDStillStrictlyMutuallyExclusiveOn16GB() async throws {
+    @Test
+    func `HardwareMemoryGovernor enforces 16GB mutual exclusion when concurrent tasks share identical taskID`(
+    ) async throws {
         let gov16 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 16, metalWorkingSetGiB: 10))
         let tracker = OSAllocatedUnfairLock(initialState: (active: 0, maxObserved: 0))
         let firstEntered = AsyncGate()
@@ -366,7 +369,7 @@ struct MemoryAndPowerTests {
         let t2 = Task {
             try await gov16.withHeavyComputeSlot(
                 taskID: "same-task-id",
-                onQueued: { Task { await secondQueued.open() } }
+                onQueued: { Task { await secondQueued.open() } },
             ) {
                 tracker.withLock {
                     $0.active += 1

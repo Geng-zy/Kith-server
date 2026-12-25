@@ -21,7 +21,7 @@ public struct KithDaemonConfiguration: Sendable, Equatable {
         socketURL: URL? = nil,
         pidFileURL: URL? = nil,
         expectedExternalSentinelUUID: UUID? = nil,
-        enableUnattendedKeepalive: Bool = true
+        enableUnattendedKeepalive: Bool = true,
     ) {
         self.paths = paths
         self.socketURL = (socketURL ?? paths.daemonSocketFile).standardizedFileURL
@@ -50,22 +50,22 @@ public actor KithDaemonRuntime {
         configuration: KithDaemonConfiguration,
         memoryProbe: any HardwareMemoryProbe = SystemHardwareMemoryProbe(),
         sleepBackend: any SleepAssertionBackend = IOKitSleepAssertionBackend(),
-        emitToOSLog: Bool = true
+        emitToOSLog: Bool = true,
     ) {
         self.configuration = configuration
         let logger = KithLogger(
             logsDirectory: configuration.paths.logsDir,
             fileName: "kith-daemon.jsonl",
             subsystem: "com.kith.daemon",
-            emitToOSLog: emitToOSLog
+            emitToOSLog: emitToOSLog,
         )
         self.logger = logger
-        self.memoryGovernor = HardwareMemoryGovernor(probe: memoryProbe, logger: logger)
-        self.powerController = PowerKeepaliveController(backend: sleepBackend)
-        self.processRunner = ProcessGroupRunner()
-        self.server = LocalUDSServer(
+        memoryGovernor = HardwareMemoryGovernor(probe: memoryProbe, logger: logger)
+        powerController = PowerKeepaliveController(backend: sleepBackend)
+        processRunner = ProcessGroupRunner()
+        server = LocalUDSServer(
             socketURL: configuration.socketURL,
-            pidFileURL: configuration.pidFileURL
+            pidFileURL: configuration.pidFileURL,
         )
     }
 
@@ -82,7 +82,7 @@ public actor KithDaemonRuntime {
             } catch {
                 await logBestEffort(
                     level: .warning,
-                    message: "Unattended keepalive assertion unavailable on startup: \(error)"
+                    message: "Unattended keepalive assertion unavailable on startup: \(error)",
                 )
             }
         }
@@ -96,23 +96,23 @@ public actor KithDaemonRuntime {
                             KithDomainError(
                                 code: .daemonUnavailable,
                                 userFacingSummaryKey: "error.daemon.unavailable",
-                                diagnosticDetail: "KithDaemonRuntime has deallocated."
-                            )
-                        )
+                                diagnosticDetail: "KithDaemonRuntime has deallocated.",
+                            ),
+                        ),
                     )
                 }
-                return await self.handleRequest(request)
+                return await handleRequest(request)
             },
             onAfterResponseSent: { [weak self] request in
                 if case .shutdown = request.payload {
                     await self?.stop(reason: "rpc_shutdown")
                 }
-            }
+            },
         )
 
-        self.startedAt = Date()
-        self.isRunning = true
-        self.isStopped = false
+        startedAt = Date()
+        isRunning = true
+        isStopped = false
 
         await logBestEffort(
             level: .info,
@@ -123,7 +123,7 @@ public actor KithDaemonRuntime {
                     KithAIModule.moduleName,
                     KithChannelsModule.moduleName,
                 ].joined(separator: ","),
-            ]
+            ],
         )
     }
 
@@ -150,12 +150,12 @@ public actor KithDaemonRuntime {
         if wasRunning {
             do {
                 try await server.broadcast(
-                    .daemonShuttingDown(pid: Darwin.getpid(), reason: reason)
+                    .daemonShuttingDown(pid: Darwin.getpid(), reason: reason),
                 )
             } catch {
                 await logBestEffort(
                     level: .warning,
-                    message: "Failed to broadcast shutdown event: \(error)"
+                    message: "Failed to broadcast shutdown event: \(error)",
                 )
             }
         }
@@ -169,13 +169,13 @@ public actor KithDaemonRuntime {
         } catch {
             await logBestEffort(
                 level: .warning,
-                message: "Failed to release power keepalive assertions during shutdown: \(error)"
+                message: "Failed to release power keepalive assertions during shutdown: \(error)",
             )
         }
 
         await logBestEffort(
             level: .info,
-            message: "KithCoreDaemon stopped cleanly (reason=\(reason))."
+            message: "KithCoreDaemon stopped cleanly (reason=\(reason)).",
         )
         do {
             try await logger.flush()
@@ -199,7 +199,7 @@ public actor KithDaemonRuntime {
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,
-                result: .ok(.pong(timestamp: Date(), pid: Darwin.getpid()))
+                result: .ok(.pong(timestamp: Date(), pid: Darwin.getpid())),
             )
 
         case .getStatus:
@@ -209,7 +209,7 @@ public actor KithDaemonRuntime {
             let keepalive = await powerController.status()
             let storage = ExternalVolumeGuard.evaluateStorageState(
                 modelsRoot: configuration.paths.modelsRoot,
-                expectedExternalSentinelUUID: configuration.expectedExternalSentinelUUID
+                expectedExternalSentinelUUID: configuration.expectedExternalSentinelUUID,
             )
             let status = DaemonStatusSnapshot(
                 pid: Darwin.getpid(),
@@ -217,12 +217,12 @@ public actor KithDaemonRuntime {
                 memoryTier: memSnap.effectiveTier,
                 volumeStatus: storage.ipcVolumeStatus,
                 activeTaskCount: activeTasks,
-                keepaliveState: keepalive.state.rawValue
+                keepaliveState: keepalive.state.rawValue,
             )
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,
-                result: .ok(.status(status))
+                result: .ok(.status(status)),
             )
 
         case .hardwareSnapshot:
@@ -235,32 +235,32 @@ public actor KithDaemonRuntime {
                 manualOverride: snap.manualOverride,
                 isOverridingAboveHardware: snap.isOverridingAboveHardware,
                 budget: snap.budget,
-                pressureLevel: snap.pressureLevel.rawValue
+                pressureLevel: snap.pressureLevel.rawValue,
             )
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,
-                result: .ok(.hardwareSnapshot(payload))
+                result: .ok(.hardwareSnapshot(payload)),
             )
 
-        case .reclaimModels(let reason):
+        case let .reclaimModels(reason):
             let report = await memoryGovernor.reclaimAllModels(reason: reason)
             let payload = DaemonReclaimModelsPayload(
                 reason: report.reason,
                 succeededHandlerIDs: report.succeededHandlerIDs,
-                failedHandlerIDs: report.failedHandlerIDs
+                failedHandlerIDs: report.failedHandlerIDs,
             )
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,
-                result: .ok(.reclaimResult(payload))
+                result: .ok(.reclaimResult(payload)),
             )
 
         case .shutdown:
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,
-                result: .ok(.acknowledged)
+                result: .ok(.acknowledged),
             )
 
         case .sendMessage, .sendWebRTCSignal, .cancelTask:
@@ -271,9 +271,9 @@ public actor KithDaemonRuntime {
                     KithDomainError(
                         code: .daemonIPCProtocolMismatch,
                         userFacingSummaryKey: "error.daemon.not_implemented",
-                        diagnosticDetail: "RPC '\(request.payload.methodName)' is wired in Phase 3/4."
-                    )
-                )
+                        diagnosticDetail: "RPC '\(request.payload.methodName)' is wired in Phase 3/4.",
+                    ),
+                ),
             )
         }
     }
@@ -281,14 +281,14 @@ public actor KithDaemonRuntime {
     private func logBestEffort(
         level: KithLogLevel,
         message: String,
-        metadata: [String: String] = [:]
+        metadata: [String: String] = [:],
     ) async {
         do {
             try await logger.log(
                 level: level,
                 category: "daemon",
                 message: message,
-                metadata: metadata
+                metadata: metadata,
             )
         } catch {
             // Logging failure must never crash daemon lifecycle transitions.

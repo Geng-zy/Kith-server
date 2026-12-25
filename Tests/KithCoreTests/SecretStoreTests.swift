@@ -28,8 +28,9 @@ struct SecretStoreTests {
 
     // MARK: - EncryptedFileSecretStore (SymmetricKey Mode)
 
-    @Test("EncryptedFileSecretStore supports full CRUD, reload, 0600 permissions, no plaintext on disk, and fresh nonces")
-    func encryptedFileSecretStoreLifecycleAndPermissions() async throws {
+    @Test
+    func `EncryptedFileSecretStore supports full CRUD, reload, 0600 permissions, no plaintext on disk, and fresh nonces`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -49,7 +50,7 @@ struct SecretStoreTests {
 
         // Verify zero plaintext secret leakage on disk.
         let rawDiskBytes = try Data(contentsOf: secretsURL)
-        let rawDiskString = String(decoding: rawDiskBytes, as: UTF8.self)
+        let rawDiskString = String(bytes: rawDiskBytes, encoding: .utf8) ?? ""
         #expect(!rawDiskString.contains(secretValue))
         #expect(!rawDiskString.contains("ultra-sensitive-token"))
 
@@ -59,7 +60,7 @@ struct SecretStoreTests {
         try await store.set("tg-bot-token-xyz", forKey: "channel.telegram.token")
         let secondEnvelope = try JSONDecoder().decode(
             EncryptedSecretsEnvelope.self,
-            from: try Data(contentsOf: secretsURL)
+            from: Data(contentsOf: secretsURL),
         )
         #expect(firstEnvelope.nonceBase64 != secondEnvelope.nonceBase64)
 
@@ -76,8 +77,9 @@ struct SecretStoreTests {
         #expect(try await afterDeleteStore.get(forKey: "channel.telegram.token") == "tg-bot-token-xyz")
     }
 
-    @Test("EncryptedFileSecretStore rejects 1-byte ciphertext or tag tampering without overwriting the file")
-    func encryptedFileSecretStoreTamperDetection() async throws {
+    @Test
+    func `EncryptedFileSecretStore rejects 1-byte ciphertext or tag tampering without overwriting the file`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -97,14 +99,14 @@ struct SecretStoreTests {
         }
 
         // 1. Tamper ciphertext by 1 byte.
-        let tamperedCipherEnvelope = EncryptedSecretsEnvelope(
+        let tamperedCipherEnvelope = try EncryptedSecretsEnvelope(
             version: originalEnvelope.version,
             kdf: originalEnvelope.kdf,
             iterations: originalEnvelope.iterations,
             saltBase64: originalEnvelope.saltBase64,
             nonceBase64: originalEnvelope.nonceBase64,
-            ciphertextBase64: try flipFirstByte(originalEnvelope.ciphertextBase64),
-            tagBase64: originalEnvelope.tagBase64
+            ciphertextBase64: flipFirstByte(originalEnvelope.ciphertextBase64),
+            tagBase64: originalEnvelope.tagBase64,
         )
         let tamperedCipherData = try JSONEncoder().encode(tamperedCipherEnvelope)
         try tamperedCipherData.write(to: secretsURL, options: [.atomic])
@@ -117,14 +119,14 @@ struct SecretStoreTests {
         #expect(try Data(contentsOf: secretsURL) == tamperedCipherData)
 
         // 2. Tamper GCM authentication tag by 1 byte.
-        let tamperedTagEnvelope = EncryptedSecretsEnvelope(
+        let tamperedTagEnvelope = try EncryptedSecretsEnvelope(
             version: originalEnvelope.version,
             kdf: originalEnvelope.kdf,
             iterations: originalEnvelope.iterations,
             saltBase64: originalEnvelope.saltBase64,
             nonceBase64: originalEnvelope.nonceBase64,
             ciphertextBase64: originalEnvelope.ciphertextBase64,
-            tagBase64: try flipFirstByte(originalEnvelope.tagBase64)
+            tagBase64: flipFirstByte(originalEnvelope.tagBase64),
         )
         let tamperedTagData = try JSONEncoder().encode(tamperedTagEnvelope)
         try tamperedTagData.write(to: secretsURL, options: [.atomic])
@@ -136,27 +138,28 @@ struct SecretStoreTests {
         #expect(try Data(contentsOf: secretsURL) == tamperedTagData)
     }
 
-    @Test("EncryptedFileSecretStore PBKDF2-HMAC-SHA256 passphrase mode decrypts with right passphrase and rejects wrong one")
-    func encryptedFileSecretStorePassphraseMode() async throws {
+    @Test
+    func `EncryptedFileSecretStore PBKDF2-HMAC-SHA256 passphrase mode decrypts with right passphrase and rejects wrong one`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
         let secretsURL = sandbox.appendingPathComponent("migration-secrets.enc")
         let writer = EncryptedFileSecretStore(
             fileURL: secretsURL,
-            keySource: .passphrase("correct-horse-battery-staple", iterations: 210_000)
+            keySource: .passphrase("correct-horse-battery-staple", iterations: 210_000),
         )
         try await writer.set("migrated-secret-42", forKey: "backup.key")
 
         let goodReader = EncryptedFileSecretStore(
             fileURL: secretsURL,
-            keySource: .passphrase("correct-horse-battery-staple", iterations: 210_000)
+            keySource: .passphrase("correct-horse-battery-staple", iterations: 210_000),
         )
         #expect(try await goodReader.get(forKey: "backup.key") == "migrated-secret-42")
 
         let wrongReader = EncryptedFileSecretStore(
             fileURL: secretsURL,
-            keySource: .passphrase("wrong-passphrase", iterations: 210_000)
+            keySource: .passphrase("wrong-passphrase", iterations: 210_000),
         )
         await #expect(throws: KithDomainError.self) {
             _ = try await wrongReader.get(forKey: "backup.key")
@@ -165,14 +168,15 @@ struct SecretStoreTests {
 
     // MARK: - EndpointBoundSecretManager
 
-    @Test("EndpointBoundSecretManager clears old secret on provider/baseURL change and preserves on equivalent normalization")
-    func endpointBoundSecretManagerPermutations() async throws {
+    @Test
+    func `EndpointBoundSecretManager clears old secret on provider/baseURL change and preserves on equivalent normalization`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
         let store = EncryptedFileSecretStore(
             fileURL: sandbox.appendingPathComponent("endpoint-secrets.enc"),
-            keySource: .symmetricKey(SymmetricKey(size: .bits256))
+            keySource: .symmetricKey(SymmetricKey(size: .bits256)),
         )
         let manager = EndpointBoundSecretManager(store: store)
         let key = "llm.chat.apiKey"
@@ -186,7 +190,7 @@ struct SecretStoreTests {
             secretKey: key,
             previous: originalEndpoint,
             next: equivalentEndpoint,
-            patch: .unchanged
+            patch: .unchanged,
         )
         #expect(preserveResult == .unchanged)
         #expect(try await store.get(forKey: key) == "old-deepseek-key")
@@ -197,7 +201,7 @@ struct SecretStoreTests {
             secretKey: key,
             previous: equivalentEndpoint,
             next: newBaseURL,
-            patch: .unchanged
+            patch: .unchanged,
         )
         #expect(urlChangeResult == .clearedDueToEndpointChange)
         #expect(try await store.get(forKey: key) == nil)
@@ -209,7 +213,7 @@ struct SecretStoreTests {
             secretKey: key,
             previous: newBaseURL,
             next: newProvider,
-            patch: .unchanged
+            patch: .unchanged,
         )
         #expect(providerChangeResult == .clearedDueToEndpointChange)
         #expect(try await store.get(forKey: key) == nil)
@@ -220,7 +224,7 @@ struct SecretStoreTests {
             secretKey: key,
             previous: newProvider,
             next: thirdEndpoint,
-            patch: .set("new-gemini-key")
+            patch: .set("new-gemini-key"),
         )
         #expect(setResult == .updated)
         #expect(try await store.get(forKey: key) == "new-gemini-key")
@@ -230,7 +234,7 @@ struct SecretStoreTests {
             secretKey: key,
             previous: thirdEndpoint,
             next: thirdEndpoint,
-            patch: .clear
+            patch: .clear,
         )
         #expect(clearResult == .clearedExplicitly)
         #expect(try await store.get(forKey: key) == nil)
@@ -238,8 +242,8 @@ struct SecretStoreTests {
 
     // MARK: - KeychainSecretStore Pure Query & OSStatus Mapping (No Host Keychain Mutation)
 
-    @Test("KeychainSecretStore builds strict device-only queries and maps OSStatus deterministically")
-    func keychainQueryBuilderAndStatusMapping() throws {
+    @Test
+    func `KeychainSecretStore builds strict device-only queries and maps OSStatus deterministically`() throws {
         let store = KeychainSecretStore(service: "com.kith.secrets.unit-test", accessGroup: "TEAM.kith")
         let addQuery = store.makeAddQuery(forKey: "llm.primary", valueData: Data("val".utf8))
 
@@ -249,7 +253,7 @@ struct SecretStoreTests {
         #expect(addQuery[kSecAttrAccessGroup as String] as? String == "TEAM.kith")
         #expect(
             addQuery[kSecAttrAccessible as String] as? String
-                == (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+                == (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String),
         )
 
         #expect(try KeychainSecretStore.classifyLookupStatus(errSecSuccess) == true)

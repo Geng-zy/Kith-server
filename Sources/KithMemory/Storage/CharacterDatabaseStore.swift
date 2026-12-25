@@ -22,7 +22,7 @@ public final class CharacterDatabaseStore: Sendable {
         databaseURL: URL?,
         recoveredFromCorruption: Bool,
         quarantinedEvidencePaths: [URL],
-        dbWriter: any DatabaseWriter
+        dbWriter: any DatabaseWriter,
     ) {
         self.characterID = characterID
         self.databaseURL = databaseURL
@@ -42,7 +42,7 @@ public final class CharacterDatabaseStore: Sendable {
             databaseURL: nil,
             recoveredFromCorruption: false,
             quarantinedEvidencePaths: [],
-            dbWriter: queue
+            dbWriter: queue,
         )
     }
 
@@ -51,26 +51,26 @@ public final class CharacterDatabaseStore: Sendable {
         characterID: String,
         paths: KithPaths,
         logger: KithLogger? = nil,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) async throws -> CharacterDatabaseStore {
         try fileManager.createDirectory(at: paths.charactersDir, withIntermediateDirectories: true)
         let characterDir = try paths.characterDirectory(for: characterID)
         let validatedDir = try PathGuard.validateContainedURL(
             characterDir,
             within: paths.charactersDir,
-            allowNonexistentLeaf: true
+            allowNonexistentLeaf: true,
         )
         try fileManager.createDirectory(at: validatedDir, withIntermediateDirectories: true)
         try fileManager.setAttributes(
             [.posixPermissions: NSNumber(value: 0o700)],
-            ofItemAtPath: validatedDir.path
+            ofItemAtPath: validatedDir.path,
         )
 
         let rawDBURL = validatedDir.appendingPathComponent(databaseFileName, isDirectory: false)
         let validatedDBURL = try PathGuard.validateContainedURL(
             rawDBURL,
             within: validatedDir,
-            allowNonexistentLeaf: true
+            allowNonexistentLeaf: true,
         )
 
         do {
@@ -80,7 +80,7 @@ public final class CharacterDatabaseStore: Sendable {
                 databaseURL: validatedDBURL,
                 recoveredFromCorruption: false,
                 quarantinedEvidencePaths: [],
-                dbWriter: pool
+                dbWriter: pool,
             )
         } catch let domainError as KithDomainError {
             // Schema downgrade refusal and security errors must never be misclassified as corruption.
@@ -88,7 +88,7 @@ public final class CharacterDatabaseStore: Sendable {
         } catch let dbError as DatabaseError where isCorruptionError(dbError) {
             let quarantined = try quarantineCorruptedTriplet(
                 databaseURL: validatedDBURL,
-                fileManager: fileManager
+                fileManager: fileManager,
             )
             if let logger {
                 do {
@@ -100,7 +100,7 @@ public final class CharacterDatabaseStore: Sendable {
                             "characterID": characterID,
                             "sqliteCode": "\(dbError.resultCode.rawValue)",
                             "quarantinedCount": "\(quarantined.count)",
-                        ]
+                        ],
                     )
                 } catch {
                     // Logging failure must never block database self-healing.
@@ -113,13 +113,13 @@ public final class CharacterDatabaseStore: Sendable {
                 databaseURL: validatedDBURL,
                 recoveredFromCorruption: true,
                 quarantinedEvidencePaths: quarantined,
-                dbWriter: freshPool
+                dbWriter: freshPool,
             )
         } catch {
             throw KithDomainError(
                 code: .storagePersistenceFailure,
                 userFacingSummaryKey: "error.memory.database_open_failed",
-                diagnosticDetail: "Failed to open character database '\(characterID)': \(error)."
+                diagnosticDetail: "Failed to open character database '\(characterID)': \(error).",
             )
         }
     }
@@ -163,7 +163,7 @@ public final class CharacterDatabaseStore: Sendable {
             guard checkResult == "ok" else {
                 throw DatabaseError(
                     resultCode: .SQLITE_CORRUPT,
-                    message: "PRAGMA quick_check failed: \(checkResult ?? "nil")"
+                    message: "PRAGMA quick_check failed: \(checkResult ?? "nil")",
                 )
             }
             return try Int32.fetchOne(db, sql: "PRAGMA user_version") ?? 0
@@ -175,7 +175,7 @@ public final class CharacterDatabaseStore: Sendable {
                 code: .storagePersistenceFailure,
                 userFacingSummaryKey: "error.memory.schema_downgrade_refused",
                 diagnosticDetail: "Refused to open newer schema user_version=\(existingVersion) "
-                    + "with runtime schema=\(DatabaseMigrations.currentSchemaVersion)."
+                    + "with runtime schema=\(DatabaseMigrations.currentSchemaVersion).",
             )
         }
 
@@ -190,7 +190,7 @@ public final class CharacterDatabaseStore: Sendable {
 
     private static func quarantineCorruptedTriplet(
         databaseURL: URL,
-        fileManager: FileManager
+        fileManager: FileManager,
     ) throws -> [URL] {
         let timestamp = Int(Date().timeIntervalSince1970)
         let suffix = ".broken-\(timestamp)-\(UUID().uuidString.prefix(6))"

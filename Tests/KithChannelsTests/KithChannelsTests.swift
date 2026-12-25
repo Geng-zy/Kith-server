@@ -5,8 +5,8 @@ import Testing
 
 @Suite("KithChannels Skeleton")
 struct KithChannelsTests {
-    @Test("Links KithCore cleanly")
-    func channelsDependencyLink() {
+    @Test
+    func `Links KithCore cleanly`() {
         #expect(KithChannelsModule.moduleName == "KithChannels")
         #expect(KithChannelsModule.coreDependency == "KithCore")
     }

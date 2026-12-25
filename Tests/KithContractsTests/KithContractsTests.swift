@@ -11,15 +11,15 @@ private struct SecretConfigPatchPayload: Sendable, Equatable, Codable {
 
 @Suite("KithContracts Invariants")
 struct KithContractsTests {
-    @Test("Exports stable module identity and protocol version")
-    func moduleIdentity() {
+    @Test
+    func `Exports stable module identity and protocol version`() {
         #expect(KithContractsModule.moduleName == "KithContracts")
         #expect(KithContractsModule.protocolVersion == "1.0.0")
         #expect(AvatarSlot.allCases.count == 5)
     }
 
-    @Test("ChannelEntityID parses valid canonical strings and round-trips through JSON")
-    func channelEntityIDValidRoundTrip() throws {
+    @Test
+    func `ChannelEntityID parses valid canonical strings and round-trips through JSON`() throws {
         let parsed = try ChannelEntityID.parse("telegram:dm:100200300")
         #expect(parsed.platform == "telegram")
         #expect(parsed.kind == .direct)
@@ -33,8 +33,8 @@ struct KithContractsTests {
         #expect(String(data: encoded, encoding: .utf8) == "\"onebot:group:987654\"")
     }
 
-    @Test("ChannelEntityID rejects empty segments, extra colons, invalid kinds, and control characters")
-    func channelEntityIDRejectsMalformedInputs() {
+    @Test
+    func `ChannelEntityID rejects empty segments, extra colons, invalid kinds, and control characters`() {
         let malformed = [
             "",
             ":dm:123",
@@ -62,8 +62,8 @@ struct KithContractsTests {
         }
     }
 
-    @Test("SecretPatchValue decodes absent as unchanged, null as clear, and string as set")
-    func secretPatchThreeStateJSON() throws {
+    @Test
+    func `SecretPatchValue decodes absent as unchanged, null as clear, and string as set`() throws {
         let json = Data(#"{"apiKey": null, "webhookSecret": "new-secret-value"}"#.utf8)
         let decoded = try JSONDecoder().decode(SecretConfigPatchPayload.self, from: json)
         #expect(decoded.apiKey == .clear)
@@ -81,8 +81,8 @@ struct KithContractsTests {
         #expect(jsonObject?["webhookSecret"] is NSNull)
     }
 
-    @Test("DeliveryOutcome round-trips all four states and forbids auto-retry on uncertain")
-    func deliveryOutcomeFourStatesAndRetryInvariant() throws {
+    @Test
+    func `DeliveryOutcome round-trips all four states and forbids auto-retry on uncertain`() throws {
         let samples: [DeliveryOutcome] = [
             .sent(remoteMessageID: "msg-001"),
             .failed(retryable: true, reasonCode: "rate_limited"),
@@ -106,8 +106,8 @@ struct KithContractsTests {
         #expect(DeliveryOutcome.cancelled.canAutoRetry == false)
     }
 
-    @Test("ToolSecurityTier strictly hides L3 system actions from all LLMs")
-    func toolSecurityTierBoundaries() {
+    @Test
+    func `ToolSecurityTier strictly hides L3 system actions from all LLMs`() {
         #expect(ToolSecurityTier.l0ReadOnly.isExposedToLLM == true)
         #expect(ToolSecurityTier.l1LocalWriteOrParse.isExposedToLLM == true)
         #expect(ToolSecurityTier.l2MeteredCompute.isExposedToLLM == true)
@@ -116,8 +116,8 @@ struct KithContractsTests {
         #expect(ToolSecurityTier.l3ForbiddenSystem.requiresExplicitConfirmation == false)
     }
 
-    @Test("HardwareMemoryTier classifies unified memory and produces strictly monotonic budgets")
-    func hardwareMemoryTierMonotonicBudgets() {
+    @Test
+    func `HardwareMemoryTier classifies unified memory and produces strictly monotonic budgets`() {
         let gib: UInt64 = 1024 * 1024 * 1024
         #expect(HardwareMemoryTier.classify(physicalMemoryBytes: 16 * gib) == .compact16GB)
         #expect(HardwareMemoryTier.classify(physicalMemoryBytes: 24 * gib) == .balanced24To36GB)
@@ -142,14 +142,14 @@ struct KithContractsTests {
         #expect(abundant.maxConcurrentHeavySubprocesses > compact.maxConcurrentHeavySubprocesses)
     }
 
-    @Test("DaemonIPCFrame and KithDomainError round-trip through JSON with protocol metadata intact")
-    func daemonIPCFrameAndErrorRoundTrip() throws {
+    @Test
+    func `DaemonIPCFrame and KithDomainError round-trip through JSON with protocol metadata intact`() throws {
         let channelID = try ChannelEntityID(platform: "telegram", kind: .direct, rawID: "778899")
         let domainError = KithDomainError(
             code: .storageExternalVolumeOffline,
             userFacingSummaryKey: "error.storage.external_volume_offline",
             diagnosticDetail: "Sentinel mismatch on mounted volume.",
-            isRetryable: false
+            isRetryable: false,
         )
 
         let fixedDate = Date(timeIntervalSince1970: 1_798_000_000)
@@ -160,15 +160,15 @@ struct KithContractsTests {
                     payload: .sendMessage(
                         channelID: channelID,
                         text: "hello",
-                        attachmentRelativePaths: ["cache/img.png"]
-                    )
-                )
+                        attachmentRelativePaths: ["cache/img.png"],
+                    ),
+                ),
             ),
             .response(
                 DaemonResponse(
                     requestID: "req-1",
-                    result: .error(domainError)
-                )
+                    result: .error(domainError),
+                ),
             ),
             .event(
                 .taskProgress(
@@ -178,22 +178,22 @@ struct KithContractsTests {
                         titleKey: "task.image_gen.running",
                         fractionCompleted: 0.65,
                         phase: .running,
-                        detail: "step 13/20"
-                    )
-                )
+                        detail: "step 13/20",
+                    ),
+                ),
             ),
             .event(
                 .storageAndMemoryChanged(
                     memoryTier: .balanced24To36GB,
-                    volumeStatus: .offlineReadOnly(expectedVolumeID: "vol-uuid-1234")
-                )
+                    volumeStatus: .offlineReadOnly(expectedVolumeID: "vol-uuid-1234"),
+                ),
             ),
             .event(
                 .heartbeat(
                     timestamp: fixedDate,
                     uptimeSeconds: 3600,
-                    memoryTier: .abundant48GBPlus
-                )
+                    memoryTier: .abundant48GBPlus,
+                ),
             ),
         ]
 
@@ -211,26 +211,27 @@ struct KithContractsTests {
         #expect(domainError.isRetryable == false)
     }
 
-    @Test("WebRTCAudioTrackSignal round-trips SDP/ICE/hangup, ignores unknown future JSON fields, and embeds in DaemonIPCFrame")
-    func webRTCSignalingRoundTripAndForwardCompatibility() throws {
+    @Test
+    func `WebRTCAudioTrackSignal round-trips SDP/ICE/hangup, ignores unknown future JSON fields, and embeds in DaemonIPCFrame`(
+    ) throws {
         let offer = WebRTCAudioTrackSignal(
             sessionID: "call-001",
             payload: .offer(
                 WebRTCSessionDescription(
                     type: .offer,
                     sdp: "v=0\r\no=- 123 2 IN IP4 127.0.0.1\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n",
-                    preferredAudioCodecs: ["opus", "pcm"]
-                )
-            )
+                    preferredAudioCodecs: ["opus", "pcm"],
+                ),
+            ),
         )
         let answer = WebRTCAudioTrackSignal(
             sessionID: "call-001",
             payload: .answer(
                 WebRTCSessionDescription(
                     type: .answer,
-                    sdp: "v=0\r\no=- 456 2 IN IP4 127.0.0.1\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"
-                )
-            )
+                    sdp: "v=0\r\no=- 456 2 IN IP4 127.0.0.1\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n",
+                ),
+            ),
         )
         let ice = WebRTCAudioTrackSignal(
             sessionID: "call-001",
@@ -238,13 +239,13 @@ struct KithContractsTests {
                 WebRTCICECandidate(
                     candidate: "candidate:1 1 UDP 2122252543 192.0.2.1 54321 typ host",
                     sdpMid: "audio0",
-                    sdpMLineIndex: 0
-                )
-            )
+                    sdpMLineIndex: 0,
+                ),
+            ),
         )
         let hangup = WebRTCAudioTrackSignal(
             sessionID: "call-001",
-            payload: .hangup(reason: "user_ended")
+            payload: .hangup(reason: "user_ended"),
         )
 
         let encoder = JSONEncoder()
@@ -275,12 +276,12 @@ struct KithContractsTests {
                 }
               }
             }
-            """.utf8
+            """.utf8,
         )
         let decodedFuture = try decoder.decode(WebRTCAudioTrackSignal.self, from: futureOfferJSON)
         #expect(decodedFuture.sessionID == "call-future-9")
         #expect(decodedFuture.schemaVersion == .v1)
-        if case .offer(let desc) = decodedFuture.payload {
+        if case let .offer(desc) = decodedFuture.payload {
             #expect(desc.type == .offer)
             #expect(desc.preferredAudioCodecs == ["opus"])
         } else {
@@ -295,7 +296,7 @@ struct KithContractsTests {
               "schemaVersion": 99,
               "payload": { "hangup": { "reason": null } }
             }
-            """.utf8
+            """.utf8,
         )
         #expect(throws: DecodingError.self) {
             _ = try decoder.decode(WebRTCAudioTrackSignal.self, from: unsupportedVersionJSON)
@@ -303,13 +304,13 @@ struct KithContractsTests {
 
         // Round-trip through DaemonRequest & DaemonEventPayload / DaemonServerEvent frames.
         let reqFrame = DaemonIPCFrame.request(
-            DaemonRequest(id: "rtc-req-1", payload: .sendWebRTCSignal(offer))
+            DaemonRequest(id: "rtc-req-1", payload: .sendWebRTCSignal(offer)),
         )
         let eventPayload: DaemonEventPayload = .webRTCSignal(ice)
         let evtFrame = DaemonIPCFrame.event(eventPayload)
 
-        let decodedReq = try decoder.decode(DaemonIPCFrame.self, from: try encoder.encode(reqFrame))
-        let decodedEvt = try decoder.decode(DaemonIPCFrame.self, from: try encoder.encode(evtFrame))
+        let decodedReq = try decoder.decode(DaemonIPCFrame.self, from: encoder.encode(reqFrame))
+        let decodedEvt = try decoder.decode(DaemonIPCFrame.self, from: encoder.encode(evtFrame))
         #expect(decodedReq == reqFrame)
         #expect(decodedEvt == evtFrame)
         #expect(DaemonRequestPayload.sendWebRTCSignal(offer).methodName == "sendWebRTCSignal")

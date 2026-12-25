@@ -14,27 +14,27 @@ public struct KithPaths: Sendable, Equatable {
         let normalizedRoot = rootURL.standardizedFileURL
         self.rootURL = normalizedRoot
         if let modelsRootURL {
-            self.modelsRoot = modelsRootURL.standardizedFileURL
-            self.usesExternalModelsRoot = true
+            modelsRoot = modelsRootURL.standardizedFileURL
+            usesExternalModelsRoot = true
         } else {
-            self.modelsRoot = normalizedRoot.appendingPathComponent("models", isDirectory: true)
-            self.usesExternalModelsRoot = false
+            modelsRoot = normalizedRoot.appendingPathComponent("models", isDirectory: true)
+            usesExternalModelsRoot = false
         }
     }
 
     /// Resolves the default user application support root (`<HOME>/Library/Application Support/Kith`).
     public static func systemDefault(
         fileManager: FileManager = .default,
-        customModelsRoot: URL? = nil
+        customModelsRoot: URL? = nil,
     ) throws -> KithPaths {
         guard let appSupport = fileManager.urls(
             for: .applicationSupportDirectory,
-            in: .userDomainMask
+            in: .userDomainMask,
         ).first else {
             throw KithDomainError(
                 code: .storagePersistenceFailure,
                 userFacingSummaryKey: "error.paths.app_support_unavailable",
-                diagnosticDetail: "Unable to resolve user Application Support directory."
+                diagnosticDetail: "Unable to resolve user Application Support directory.",
             )
         }
         let root = appSupport.appendingPathComponent("Kith", isDirectory: true)
@@ -212,7 +212,7 @@ public struct KithPaths: Sendable, Equatable {
         for dir in restrictedDirectories {
             try fileManager.setAttributes(
                 [.posixPermissions: NSNumber(value: 0o700)],
-                ofItemAtPath: dir.path
+                ofItemAtPath: dir.path,
             )
         }
     }
@@ -222,25 +222,26 @@ public struct KithPaths: Sendable, Equatable {
             throw KithDomainError(
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.paths.invalid_identifier",
-                diagnosticDetail: "\(fieldName) must not be empty."
+                diagnosticDetail: "\(fieldName) must not be empty.",
             )
         }
         guard raw != ".", raw != "..", !raw.contains(".."), !raw.contains("/"), !raw.contains("\\") else {
             throw KithDomainError(
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.paths.invalid_identifier",
-                diagnosticDetail: "\(fieldName) contains forbidden path traversal token."
+                diagnosticDetail: "\(fieldName) contains forbidden path traversal token.",
             )
         }
         let hasForbiddenScalar = raw.unicodeScalars.contains { scalar in
             let v = scalar.value
-            return v < 0x20 || v == 0x7F || (v >= 0x80 && v <= 0x9F) || CharacterSet.whitespacesAndNewlines.contains(scalar)
+            return v < 0x20 || v == 0x7F || (v >= 0x80 && v <= 0x9F) || CharacterSet.whitespacesAndNewlines
+                .contains(scalar)
         }
         guard !hasForbiddenScalar else {
             throw KithDomainError(
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.paths.invalid_identifier",
-                diagnosticDetail: "\(fieldName) contains forbidden control or whitespace characters."
+                diagnosticDetail: "\(fieldName) contains forbidden control or whitespace characters.",
             )
         }
     }

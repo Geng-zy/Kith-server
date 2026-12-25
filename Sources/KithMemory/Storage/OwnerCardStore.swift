@@ -18,7 +18,7 @@ public struct OwnerCard: Sendable, Equatable, Codable {
         birthday: String? = nil,
         occupation: String? = nil,
         sleepScheduleNote: String? = nil,
-        updatedAt: Date = Date()
+        updatedAt: Date = Date(),
     ) {
         self.nickname = nickname
         self.birthday = birthday
@@ -34,14 +34,14 @@ public struct OwnerCardStore: Sendable {
     private let allowedParentDir: URL
 
     public init(paths: KithPaths) {
-        self.fileURL = paths.ownerCardFile.standardizedFileURL
-        self.allowedParentDir = paths.sharedDataDir.standardizedFileURL
+        fileURL = paths.ownerCardFile.standardizedFileURL
+        allowedParentDir = paths.sharedDataDir.standardizedFileURL
     }
 
     public func load(fileManager: FileManager = .default) throws -> OwnerCard? {
         guard fileManager.fileExists(atPath: fileURL.path) else { return nil }
         let validated = try PathGuard.validateContainedURL(
-            fileURL, within: allowedParentDir, allowNonexistentLeaf: false
+            fileURL, within: allowedParentDir, allowNonexistentLeaf: false,
         )
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
@@ -51,7 +51,7 @@ public struct OwnerCardStore: Sendable {
     public func save(_ card: OwnerCard, fileManager: FileManager = .default) throws {
         try fileManager.createDirectory(at: allowedParentDir, withIntermediateDirectories: true)
         let validated = try PathGuard.validateContainedURL(
-            fileURL, within: allowedParentDir, allowNonexistentLeaf: true
+            fileURL, within: allowedParentDir, allowNonexistentLeaf: true,
         )
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
@@ -77,7 +77,7 @@ public struct OwnerCardStore: Sendable {
             var offset = 0
             while offset < rawBuffer.count {
                 let n = Darwin.write(fd, base.advanced(by: offset), rawBuffer.count - offset)
-                if n > 0 { offset += n } else if n == -1 && errno == EINTR { continue } else {
+                if n > 0 { offset += n } else if n == -1, errno == EINTR { continue } else {
                     throw saveError("Failed writing owner_card file (errno=\(errno)).")
                 }
             }
@@ -96,7 +96,7 @@ public struct OwnerCardStore: Sendable {
         KithDomainError(
             code: .storagePersistenceFailure,
             userFacingSummaryKey: "error.memory.owner_card_save_failed",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

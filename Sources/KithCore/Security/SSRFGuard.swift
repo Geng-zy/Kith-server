@@ -35,7 +35,7 @@ public struct SystemDNSResolver: HostResolver, Sendable {
             ai_addrlen: 0,
             ai_canonname: nil,
             ai_addr: nil,
-            ai_next: nil
+            ai_next: nil,
         )
         var resultList: UnsafeMutablePointer<addrinfo>?
         let rc = Darwin.getaddrinfo(host, nil, &hints, &resultList)
@@ -43,7 +43,7 @@ public struct SystemDNSResolver: HostResolver, Sendable {
             throw KithDomainError(
                 code: .securitySSRFBlocked,
                 userFacingSummaryKey: "error.security.ssrf_dns_failed",
-                diagnosticDetail: "DNS resolution failed for host '\(host)' (gai=\(rc))."
+                diagnosticDetail: "DNS resolution failed for host '\(host)' (gai=\(rc)).",
             )
         }
         defer { Darwin.freeaddrinfo(first) }
@@ -60,8 +60,9 @@ public struct SystemDNSResolver: HostResolver, Sendable {
                     var buffer = [CChar](repeating: 0, count: Int(INET_ADDRSTRLEN))
                     if Darwin.inet_ntop(AF_INET, &addr4, &buffer, socklen_t(INET_ADDRSTRLEN)) != nil {
                         let bytes = buffer.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }
-                        let ip = String(decoding: bytes, as: UTF8.self)
-                        if !addresses.contains(ip) { addresses.append(ip) }
+                        if let ip = String(bytes: bytes, encoding: .utf8), !addresses.contains(ip) {
+                            addresses.append(ip)
+                        }
                     }
                 } else if family == AF_INET6 {
                     var addr6 = sockaddrPtr.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) {
@@ -70,8 +71,9 @@ public struct SystemDNSResolver: HostResolver, Sendable {
                     var buffer = [CChar](repeating: 0, count: Int(INET6_ADDRSTRLEN))
                     if Darwin.inet_ntop(AF_INET6, &addr6, &buffer, socklen_t(INET6_ADDRSTRLEN)) != nil {
                         let bytes = buffer.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }
-                        let ip = String(decoding: bytes, as: UTF8.self)
-                        if !addresses.contains(ip) { addresses.append(ip) }
+                        if let ip = String(bytes: bytes, encoding: .utf8), !addresses.contains(ip) {
+                            addresses.append(ip)
+                        }
                     }
                 }
             }
@@ -135,8 +137,7 @@ public enum SSRFGuard: Sendable {
             || normalizedHost.hasSuffix(".localhost")
             || normalizedHost.hasSuffix(".local")
             || normalizedHost.hasSuffix(".internal")
-            || normalizedHost.hasSuffix(".localhost.localdomain")
-        {
+            || normalizedHost.hasSuffix(".localhost.localdomain") {
             throw ssrfError("Local or internal reserved hostname '\(normalizedHost)' is blocked.")
         }
 
@@ -148,7 +149,7 @@ public enum SSRFGuard: Sendable {
     /// link-local, CGNAT, cloud metadata, multicast, reserved, ULA, and embedded IPv6 variants.
     public static func isAllowedIPAddress(_ addressString: String) -> Bool {
         var cleaned = addressString.trimmingCharacters(in: .whitespacesAndNewlines)
-        if cleaned.hasPrefix("[") && cleaned.hasSuffix("]") {
+        if cleaned.hasPrefix("["), cleaned.hasSuffix("]") {
             cleaned = String(cleaned.dropFirst().dropLast())
         }
         guard !cleaned.isEmpty, !cleaned.contains("%") else {
@@ -173,7 +174,7 @@ public enum SSRFGuard: Sendable {
     /// Validates URL syntax and ensures EVERY resolved IP address passes `isAllowedIPAddress`.
     public static func validateResolvedEndpoint(
         for url: URL,
-        resolver: any HostResolver = SystemDNSResolver()
+        resolver: any HostResolver = SystemDNSResolver(),
     ) async throws -> [String] {
         let host = try validateURLSyntax(url)
 
@@ -201,7 +202,7 @@ public enum SSRFGuard: Sendable {
     public static func sanitizeHeadersForRedirect(
         from originalURL: URL,
         to targetURL: URL,
-        headers: [String: String]
+        headers: [String: String],
     ) -> [String: String] {
         if isSameOrigin(originalURL, targetURL) {
             return headers
@@ -234,7 +235,7 @@ public enum SSRFGuard: Sendable {
     }
 
     private static func isAllowedIPv6(_ b: [UInt8]) -> Bool {
-        let allZeroPrefix12 = b[0..<12].allSatisfy { $0 == 0 }
+        let allZeroPrefix12 = b[0 ..< 12].allSatisfy { $0 == 0 }
         // :: (unspecified), ::1 (loopback), and deprecated IPv4-compatible ::/96
         if allZeroPrefix12 {
             return false
@@ -242,37 +243,37 @@ public enum SSRFGuard: Sendable {
 
         // ULA fc00::/7, Link-Local fe80::/10, deprecated Site-Local fec0::/10, Multicast ff00::/8
         if (b[0] & 0xFE) == 0xFC { return false }
-        if b[0] == 0xFE && (b[1] & 0xC0) == 0x80 { return false }
-        if b[0] == 0xFE && (b[1] & 0xC0) == 0xC0 { return false }
+        if b[0] == 0xFE, (b[1] & 0xC0) == 0x80 { return false }
+        if b[0] == 0xFE, (b[1] & 0xC0) == 0xC0 { return false }
         if b[0] == 0xFF { return false }
 
         // IPv4-mapped ::ffff:0:0/96 -> unpack embedded IPv4 and apply IPv4 rules (preserving Fake-IP allowlist).
-        if b[0..<10].allSatisfy({ $0 == 0 }) && b[10] == 0xFF && b[11] == 0xFF {
+        if b[0 ..< 10].allSatisfy({ $0 == 0 }), b[10] == 0xFF, b[11] == 0xFF {
             return isAllowedIPv4(packIPv4(b[12], b[13], b[14], b[15]))
         }
 
         // IPv4-translated ::ffff:0:0:0/96 -> hard block.
-        if b[0..<8].allSatisfy({ $0 == 0 }) && b[8] == 0xFF && b[9] == 0xFF && b[10] == 0 && b[11] == 0 {
+        if b[0 ..< 8].allSatisfy({ $0 == 0 }), b[8] == 0xFF, b[9] == 0xFF, b[10] == 0, b[11] == 0 {
             return false
         }
 
         // NAT64 well-known 64:ff9b::/96 -> unpack embedded IPv4; NAT64 local-use 64:ff9b:1::/48 -> hard block.
-        if b[0] == 0x00 && b[1] == 0x64 && b[2] == 0xFF && b[3] == 0x9B {
-            if b[4] == 0x00 && b[5] == 0x01 {
+        if b[0] == 0x00, b[1] == 0x64, b[2] == 0xFF, b[3] == 0x9B {
+            if b[4] == 0x00, b[5] == 0x01 {
                 return false
             }
-            if b[4..<12].allSatisfy({ $0 == 0 }) {
+            if b[4 ..< 12].allSatisfy({ $0 == 0 }) {
                 return isAllowedIPv4(packIPv4(b[12], b[13], b[14], b[15]))
             }
         }
 
         // 6to4 2002::/16 -> unpack embedded IPv4 from bytes 2..5.
-        if b[0] == 0x20 && b[1] == 0x02 {
+        if b[0] == 0x20, b[1] == 0x02 {
             return isAllowedIPv4(packIPv4(b[2], b[3], b[4], b[5]))
         }
 
         // Teredo 2001::/32 and documentation 2001:db8::/32 -> hard block.
-        if b[0] == 0x20 && b[1] == 0x01 {
+        if b[0] == 0x20, b[1] == 0x01 {
             if (b[2] == 0x00 && b[3] == 0x00) || (b[2] == 0x0D && b[3] == 0xB8) {
                 return false
             }
@@ -287,7 +288,7 @@ public enum SSRFGuard: Sendable {
 
     private static func isIPLiteral(_ host: String) -> Bool {
         var cleaned = host
-        if cleaned.hasPrefix("[") && cleaned.hasSuffix("]") {
+        if cleaned.hasPrefix("["), cleaned.hasSuffix("]") {
             cleaned = String(cleaned.dropFirst().dropLast())
         }
         var v4 = in_addr()
@@ -315,7 +316,7 @@ public enum SSRFGuard: Sendable {
         KithDomainError(
             code: .securitySSRFBlocked,
             userFacingSummaryKey: "error.security.ssrf_blocked",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

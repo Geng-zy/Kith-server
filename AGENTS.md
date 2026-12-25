@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2 / Step 11a+ 补课步 C 完成（CI 双作业拆分 + 7 份工程活文档建齐），待云端 CI 验收绿灯后合入 main 并推进 Step 11b`
+- **当前阶段**：`Phase 2 / Step 11a+ 补课收尾完成（SwiftLint/SwiftFormat 0 违规 + ci.yml 修复），待云端 CI 全绿后合入 main 并推进 Step 11b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

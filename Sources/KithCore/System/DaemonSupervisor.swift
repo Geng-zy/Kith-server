@@ -25,14 +25,14 @@ public struct DaemonSupervisorPolicy: Sendable, Equatable {
         maxRapidCrashes: 3,
         rapidCrashWindowSeconds: 10,
         backoffIntervalsNanoseconds: [200_000_000, 500_000_000, 1_000_000_000],
-        stopGracePeriod: .milliseconds(500)
+        stopGracePeriod: .milliseconds(500),
     )
 
     public init(
         maxRapidCrashes: Int = 3,
         rapidCrashWindowSeconds: TimeInterval = 10,
         backoffIntervalsNanoseconds: [UInt64] = [200_000_000, 500_000_000, 1_000_000_000],
-        stopGracePeriod: Duration = .milliseconds(500)
+        stopGracePeriod: Duration = .milliseconds(500),
     ) {
         self.maxRapidCrashes = max(1, maxRapidCrashes)
         self.rapidCrashWindowSeconds = max(0.1, rapidCrashWindowSeconds)
@@ -63,7 +63,7 @@ public actor DaemonSupervisor {
     private let monitorQueue = DispatchQueue(
         label: "kith.supervisor.monitor",
         qos: .userInitiated,
-        attributes: .concurrent
+        attributes: .concurrent,
     )
 
     private var currentState: DaemonSupervisorState = .stopped
@@ -80,7 +80,7 @@ public actor DaemonSupervisor {
         environment: SubprocessEnvironment,
         policy: DaemonSupervisorPolicy = .default,
         readinessMarker: String? = nil,
-        nowProvider: @escaping @Sendable () -> Date = Date.init
+        nowProvider: @escaping @Sendable () -> Date = Date.init,
     ) {
         self.executableURL = executableURL.standardizedFileURL
         self.arguments = arguments
@@ -89,8 +89,8 @@ public actor DaemonSupervisor {
         self.readinessMarker = readinessMarker
         self.nowProvider = nowProvider
         let (stream, continuation) = AsyncStream.makeStream(of: DaemonSupervisorState.self)
-        self.states = stream
-        self.stateContinuation = continuation
+        states = stream
+        stateContinuation = continuation
     }
 
     deinit {
@@ -147,7 +147,7 @@ public actor DaemonSupervisor {
         try POSIXSpawnSupport.validateLaunchInputs(
             executableURL: executableURL,
             arguments: arguments,
-            workingDirectory: nil
+            workingDirectory: nil,
         )
 
         transition(to: .starting)
@@ -156,7 +156,7 @@ public actor DaemonSupervisor {
             executablePath: executableURL.path,
             arguments: arguments,
             environmentEntries: environment.formattedEntries(),
-            workingDirectoryPath: nil
+            workingDirectoryPath: nil,
         )
 
         let childPID = spawned.pid
@@ -180,7 +180,7 @@ public actor DaemonSupervisor {
                 maxBytes: 64 * 1024,
                 onChunk: { chunk in
                     guard let marker else { return }
-                    let piece = String(decoding: chunk, as: UTF8.self)
+                    let piece = String(bytes: chunk, encoding: .utf8) ?? ""
                     let shouldSignal = readinessBox.withLock { state -> Bool in
                         guard !state.signaled else { return false }
                         state.buffer += piece
@@ -198,7 +198,7 @@ public actor DaemonSupervisor {
                             await supervisor.markChildReady(pid: childPID)
                         }
                     }
-                }
+                },
             )
             group.leave()
         }
@@ -208,7 +208,7 @@ public actor DaemonSupervisor {
             _ = POSIXSpawnSupport.drainPipe(
                 fd: spawned.stderrReadFD,
                 maxBytes: 64 * 1024,
-                onChunk: nil
+                onChunk: nil,
             )
             group.leave()
         }

@@ -25,10 +25,10 @@ public actor KithLogger {
         maxFileBytes: Int = 5 * 1024 * 1024,
         maxArchivedFiles: Int = 5,
         minimumLevel: KithLogLevel = .debug,
-        emitToOSLog: Bool = true
+        emitToOSLog: Bool = true,
     ) {
         self.logsDirectory = logsDirectory.standardizedFileURL
-        self.activeLogFileURL = logsDirectory.standardizedFileURL
+        activeLogFileURL = logsDirectory.standardizedFileURL
             .appendingPathComponent(fileName, isDirectory: false)
         self.subsystem = subsystem
         self.maxFileBytes = max(256, maxFileBytes)
@@ -39,11 +39,11 @@ public actor KithLogger {
         let enc = JSONEncoder()
         enc.dateEncodingStrategy = .iso8601
         enc.outputFormatting = [.sortedKeys]
-        self.encoder = enc
+        encoder = enc
 
         let dec = JSONDecoder()
         dec.dateDecodingStrategy = .iso8601
-        self.decoder = dec
+        decoder = dec
     }
 
     /// Redacts and logs a structured entry to both OSLog (when enabled) and the rotating `0600` JSONL file.
@@ -52,7 +52,7 @@ public actor KithLogger {
         category: String,
         message: String,
         metadata: [String: String] = [:],
-        timestamp: Date = Date()
+        timestamp: Date = Date(),
     ) throws {
         guard level >= minimumLevel else { return }
 
@@ -64,7 +64,7 @@ public actor KithLogger {
                 level: level,
                 category: category,
                 message: redactedMessage,
-                metadata: redactedMetadata
+                metadata: redactedMetadata,
             )
         }
 
@@ -74,7 +74,7 @@ public actor KithLogger {
             subsystem: subsystem,
             category: category,
             message: redactedMessage,
-            metadata: redactedMetadata
+            metadata: redactedMetadata,
         )
 
         var lineData = try encoder.encode(entry)
@@ -144,7 +144,7 @@ public actor KithLogger {
         level: KithLogLevel,
         category: String,
         message: String,
-        metadata: [String: String]
+        metadata: [String: String],
     ) {
         let osLogger = os.Logger(subsystem: subsystem, category: category)
         let suffix: String
@@ -203,7 +203,7 @@ public actor KithLogger {
         let fd = Darwin.open(
             fileURL.path,
             O_CREAT | O_WRONLY | O_APPEND | O_NOFOLLOW,
-            mode_t(0o600)
+            mode_t(0o600),
         )
         guard fd >= 0 else {
             throw logError("Failed to open log file for append (errno=\(errno)).")
@@ -221,7 +221,7 @@ public actor KithLogger {
                 let written = Darwin.write(fd, base.advanced(by: offset), rawBuffer.count - offset)
                 if written > 0 {
                     offset += written
-                } else if written == -1 && errno == EINTR {
+                } else if written == -1, errno == EINTR {
                     continue
                 } else {
                     throw logError("Failed writing to log file (errno=\(errno)).")
@@ -234,7 +234,7 @@ public actor KithLogger {
         KithDomainError(
             code: .storagePersistenceFailure,
             userFacingSummaryKey: "error.logging.io_failure",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

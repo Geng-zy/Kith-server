@@ -29,8 +29,8 @@ public final class LocalUDSClient: Sendable {
         self.socketURL = socketURL.standardizedFileURL
         self.maxFrameBytes = maxFrameBytes
         let (stream, continuation) = AsyncStream.makeStream(of: DaemonServerEvent.self)
-        self.events = stream
-        self.eventContinuation = continuation
+        events = stream
+        eventContinuation = continuation
     }
 
     deinit {
@@ -102,7 +102,7 @@ public final class LocalUDSClient: Sendable {
             }
 
             var decoderBuffer = UDSFrameDecoderBuffer(maxFrameBytes: maxBytes)
-            var readBuf = [UInt8](repeating: 0, count: 16_384)
+            var readBuf = [UInt8](repeating: 0, count: 16384)
             var pollFDs = [
                 pollfd(fd: fd, events: Int16(POLLIN), revents: 0),
                 pollfd(fd: wakePipe.readFD, events: Int16(POLLIN), revents: 0),
@@ -122,7 +122,7 @@ public final class LocalUDSClient: Sendable {
                 if (pollFDs[0].revents & Int16(POLLIN | POLLHUP | POLLERR)) != 0 {
                     let count = Darwin.read(fd, &readBuf, readBuf.count)
                     if count > 0 {
-                        let chunk = Data(readBuf[0..<count])
+                        let chunk = Data(readBuf[0 ..< count])
                         do {
                             let frames = try decoderBuffer.append(chunk)
                             for frame in frames {
@@ -183,8 +183,8 @@ public final class LocalUDSClient: Sendable {
                         throwing: KithDomainError(
                             code: .invalidContractFormat,
                             userFacingSummaryKey: "error.ipc.duplicate_request_id",
-                            diagnosticDetail: "Duplicate in-flight DaemonRequest ID '\(requestID)'."
-                        )
+                            diagnosticDetail: "Duplicate in-flight DaemonRequest ID '\(requestID)'.",
+                        ),
                     )
                     return
                 }
@@ -234,10 +234,10 @@ public final class LocalUDSClient: Sendable {
 
     private func dispatchInboundFrame(_ frame: DaemonIPCFrame) {
         switch frame {
-        case .response(let response):
+        case let .response(response):
             let pending = state.withLock { $0.pendingResponses.removeValue(forKey: response.requestID) }
             pending?.resume(returning: response)
-        case .event(let event):
+        case let .event(event):
             eventContinuation.yield(event)
         case .request:
             break
@@ -266,7 +266,7 @@ public final class LocalUDSClient: Sendable {
         KithDomainError(
             code: .daemonUnavailable,
             userFacingSummaryKey: "error.daemon.unavailable",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

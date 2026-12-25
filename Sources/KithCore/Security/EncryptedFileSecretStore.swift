@@ -93,7 +93,7 @@ public actor EncryptedFileSecretStore: SecretStore {
             plaintext = try AES.GCM.open(
                 sealedBox,
                 using: symmetricKey,
-                authenticating: envelope.authenticatedHeaderData()
+                authenticating: envelope.authenticatedHeaderData(),
             )
         } catch {
             throw storeError("AES-256-GCM authentication or decryption failed (wrong key or tampered data).")
@@ -127,7 +127,7 @@ public actor EncryptedFileSecretStore: SecretStore {
             saltBase64: saltBase64,
             nonceBase64: Data(nonce).base64EncodedString(),
             ciphertextBase64: "",
-            tagBase64: ""
+            tagBase64: "",
         )
 
         let sealed: AES.GCM.SealedBox
@@ -136,7 +136,7 @@ public actor EncryptedFileSecretStore: SecretStore {
                 plaintext,
                 using: symmetricKey,
                 nonce: nonce,
-                authenticating: headerEnvelope.authenticatedHeaderData()
+                authenticating: headerEnvelope.authenticatedHeaderData(),
             )
         } catch {
             throw storeError("AES-256-GCM encryption failed.")
@@ -149,7 +149,7 @@ public actor EncryptedFileSecretStore: SecretStore {
             saltBase64: saltBase64,
             nonceBase64: Data(nonce).base64EncodedString(),
             ciphertextBase64: sealed.ciphertext.base64EncodedString(),
-            tagBase64: sealed.tag.base64EncodedString()
+            tagBase64: sealed.tag.base64EncodedString(),
         )
 
         let diskEncoder = JSONEncoder()
@@ -161,12 +161,12 @@ public actor EncryptedFileSecretStore: SecretStore {
 
     private func resolveEncryptionKey() throws -> (String, UInt32?, String?, SymmetricKey) {
         switch keySource {
-        case .symmetricKey(let key):
+        case let .symmetricKey(key):
             guard key.bitCount == 256 else {
                 throw storeError("SymmetricKey must be exactly 256 bits (32 bytes).")
             }
             return (EncryptedSecretsEnvelope.directKDFName, nil, nil, key)
-        case .passphrase(let passphrase, let iterations):
+        case let .passphrase(passphrase, iterations):
             guard !passphrase.isEmpty else {
                 throw storeError("Passphrase must not be empty.")
             }
@@ -217,7 +217,7 @@ public actor EncryptedFileSecretStore: SecretStore {
                     CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
                     iterations,
                     &derivedBytes,
-                    derivedBytes.count
+                    derivedBytes.count,
                 )
             }
         }
@@ -267,7 +267,7 @@ public actor EncryptedFileSecretStore: SecretStore {
                 let n = Darwin.write(fd, base.advanced(by: writtenTotal), rawBuffer.count - writtenTotal)
                 if n > 0 {
                     writtenTotal += n
-                } else if n == -1 && errno == EINTR {
+                } else if n == -1, errno == EINTR {
                     continue
                 } else {
                     throw storeError("Failed writing encrypted secrets file (errno=\(errno)).")
@@ -295,7 +295,7 @@ public actor EncryptedFileSecretStore: SecretStore {
         KithDomainError(
             code: .secretStoreFailure,
             userFacingSummaryKey: "error.secret.store_failure",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

@@ -6,8 +6,8 @@ import Testing
 
 @Suite("KithMemory Skeleton")
 struct KithMemoryTests {
-    @Test("Executes real in-memory GRDB parameterized SQLite write and read")
-    func inMemoryGRDBRoundTrip() throws {
+    @Test
+    func `Executes real in-memory GRDB parameterized SQLite write and read`() throws {
         let dbQueue = try KithMemoryModule.makeInMemoryProbeQueue()
 
         try dbQueue.write { db in
@@ -17,11 +17,11 @@ struct KithMemoryTests {
                     key TEXT PRIMARY KEY NOT NULL,
                     value TEXT NOT NULL
                 )
-                """
+                """,
             )
             try db.execute(
                 sql: "INSERT INTO kith_smoke_kv (key, value) VALUES (?, ?)",
-                arguments: ["phase", "phase1-step5"]
+                arguments: ["phase", "phase1-step5"],
             )
         }
 
@@ -29,7 +29,7 @@ struct KithMemoryTests {
             try String.fetchOne(
                 db,
                 sql: "SELECT value FROM kith_smoke_kv WHERE key = ?",
-                arguments: ["phase"]
+                arguments: ["phase"],
             )
         }
 

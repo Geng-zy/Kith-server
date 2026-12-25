@@ -30,8 +30,9 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 1. Multi-Character Physical Isolation, 9 Tables + FTS5 & Foreign Keys
 
-    @Test("CharacterDatabaseStore physically isolates char-alpha and char-beta with all 9 tables, FTS5, WAL, and FK enforcement")
-    func multiCharacterIsolationAndSchemaIntegrity() async throws {
+    @Test
+    func `CharacterDatabaseStore physically isolates char-alpha and char-beta with all 9 tables, FTS5, WAL, and FK enforcement`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -48,7 +49,7 @@ struct CharacterDatabaseAndFTSTests {
         let (tables, journalMode, userVersion, foreignKeysOn) = try await alpha.read { db in
             let names = try String.fetchAll(
                 db,
-                sql: "SELECT name FROM sqlite_master WHERE type = 'table'"
+                sql: "SELECT name FROM sqlite_master WHERE type = 'table'",
             )
             let mode = try String.fetchOne(db, sql: "PRAGMA journal_mode") ?? ""
             let ver = try Int32.fetchOne(db, sql: "PRAGMA user_version") ?? 0
@@ -69,12 +70,12 @@ struct CharacterDatabaseAndFTSTests {
             try await alpha.write { db in
                 try db.execute(
                     sql: """
-                        INSERT INTO memory_facts (
-                            id, character_id, layer, subject_kind, audience_scope,
-                            gist, segmented_text, source_message_id, valid_from, updated_at
-                        ) VALUES (?, ?, 'episodic', 'owner', 'private_owner', ?, ?, ?, 100, 100)
-                        """,
-                    arguments: ["fact-orphan", "char-alpha", "test", "test", "missing-msg-id"]
+                    INSERT INTO memory_facts (
+                        id, character_id, layer, subject_kind, audience_scope,
+                        gist, segmented_text, source_message_id, valid_from, updated_at
+                    ) VALUES (?, ?, 'episodic', 'owner', 'private_owner', ?, ?, ?, 100, 100)
+                    """,
+                    arguments: ["fact-orphan", "char-alpha", "test", "test", "missing-msg-id"],
                 )
             }
         }
@@ -83,12 +84,12 @@ struct CharacterDatabaseAndFTSTests {
         try await alpha.write { db in
             try db.execute(
                 sql: """
-                    INSERT INTO messages (
-                        id, character_id, channel_entity_id, sender_id,
-                        is_from_owner, direction, body, created_at
-                    ) VALUES (?, ?, 'telegram:dm:1', 'owner', 1, 'in', 'hello alpha', 1000)
-                    """,
-                arguments: ["msg-1", "char-alpha"]
+                INSERT INTO messages (
+                    id, character_id, channel_entity_id, sender_id,
+                    is_from_owner, direction, body, created_at
+                ) VALUES (?, ?, 'telegram:dm:1', 'owner', 1, 'in', 'hello alpha', 1000)
+                """,
+                arguments: ["msg-1", "char-alpha"],
             )
         }
         let betaCount = try await beta.read { db in
@@ -99,8 +100,9 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 2. Schema Downgrade Refusal (user_version > current)
 
-    @Test("CharacterDatabaseStore refuses to open a newer schema (user_version = 999) without mutating the file")
-    func refusesSchemaDowngradeWithoutMutation() async throws {
+    @Test
+    func `CharacterDatabaseStore refuses to open a newer schema (user_version = 999) without mutating the file`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -128,8 +130,9 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 3. Corruption Self-Healing Quarantining Triplet (.sqlite + -wal + -shm)
 
-    @Test("CharacterDatabaseStore quarantines corrupted kith.sqlite, -wal, and -shm triplet as .broken-* and rebuilds cleanly")
-    func corruptionRecoveryQuarantinesTripletAndRebuilds() async throws {
+    @Test
+    func `CharacterDatabaseStore quarantines corrupted kith.sqlite, -wal, and -shm triplet as .broken-* and rebuilds cleanly`(
+    ) async throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -149,7 +152,7 @@ struct CharacterDatabaseAndFTSTests {
         let recovered = try await CharacterDatabaseStore.open(
             characterID: "char-corrupt",
             paths: paths,
-            logger: logger
+            logger: logger,
         )
 
         #expect(recovered.recoveredFromCorruption == true)
@@ -164,17 +167,17 @@ struct CharacterDatabaseAndFTSTests {
         try await recovered.write { db in
             try db.execute(
                 sql: """
-                    INSERT INTO evolution_state (character_id, turns_since_evolution, updated_at)
-                    VALUES (?, 12, 1798000000)
-                    """,
-                arguments: ["char-corrupt"]
+                INSERT INTO evolution_state (character_id, turns_since_evolution, updated_at)
+                VALUES (?, 12, 1798000000)
+                """,
+                arguments: ["char-corrupt"],
             )
         }
         let turns = try await recovered.read { db in
             try Int.fetchOne(
                 db,
                 sql: "SELECT turns_since_evolution FROM evolution_state WHERE character_id = ?",
-                arguments: ["char-corrupt"]
+                arguments: ["char-corrupt"],
             )
         }
         #expect(turns == 12)
@@ -182,8 +185,9 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 4. NLTokenizer CJK & Mixed-Language FTS5 Search + Operator Injection Safety
 
-    @Test("NLTokenizerSegmenter indexes and ranks CJK/mixed facts via bm25 and neutralizes hostile FTS5 operator queries")
-    func nlTokenizerCJKAndMixedFTSSearch() throws {
+    @Test
+    func `NLTokenizerSegmenter indexes and ranks CJK/mixed facts via bm25 and neutralizes hostile FTS5 operator queries`(
+    ) throws {
         let store = try CharacterDatabaseStore.openInMemory(characterID: "char-fts")
 
         try store.writeSync { db in
@@ -197,16 +201,16 @@ struct CharacterDatabaseAndFTSTests {
                     in: db,
                     factID: fact.id,
                     characterID: "char-fts",
-                    rawText: fact.text
+                    rawText: fact.text,
                 )
                 try db.execute(
                     sql: """
-                        INSERT INTO memory_facts (
-                            id, character_id, layer, subject_kind, audience_scope,
-                            gist, segmented_text, valid_from, updated_at
-                        ) VALUES (?, 'char-fts', 'episodic', 'owner', 'private_owner', ?, ?, 100, 100)
-                        """,
-                    arguments: [fact.id, fact.text, segmented]
+                    INSERT INTO memory_facts (
+                        id, character_id, layer, subject_kind, audience_scope,
+                        gist, segmented_text, valid_from, updated_at
+                    ) VALUES (?, 'char-fts', 'episodic', 'owner', 'private_owner', ?, ?, 100, 100)
+                    """,
+                    arguments: [fact.id, fact.text, segmented],
                 )
             }
         }
@@ -234,8 +238,9 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 5. OwnerCardStore Atomic 0600 Persistence
 
-    @Test("OwnerCardStore returns nil when missing, writes atomically with 0600 permissions, and reloads updated card")
-    func ownerCardStoreLifecycleAndPermissions() throws {
+    @Test
+    func `OwnerCardStore returns nil when missing, writes atomically with 0600 permissions, and reloads updated card`(
+    ) throws {
         let (sandbox, paths) = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -248,7 +253,7 @@ struct CharacterDatabaseAndFTSTests {
             birthday: "06-15",
             occupation: "独立开发者",
             sleepScheduleNote: "通常凌晨一点睡",
-            updatedAt: fixedDate
+            updatedAt: fixedDate,
         )
         try store.save(card)
 
@@ -262,7 +267,7 @@ struct CharacterDatabaseAndFTSTests {
             birthday: "06-15",
             occupation: "系统架构师",
             sleepScheduleNote: "23:30 准备休息",
-            updatedAt: fixedDate.addingTimeInterval(60)
+            updatedAt: fixedDate.addingTimeInterval(60),
         )
         try store.save(updated)
         #expect(try store.load() == updated)
@@ -270,34 +275,35 @@ struct CharacterDatabaseAndFTSTests {
 
     // MARK: - 6. Regression: FTS5 Delete Cascade / Update Sync & Natural Long Query OR Recall
 
-    @Test("Deleting message cascades to memory_facts and triggers FTS5 cleanup with zero orphans, and UPDATE syncs FTS5")
-    func ftsTriggersKeepIndexSyncedOnUpdateAndCascadeDelete() throws {
+    @Test
+    func `Deleting message cascades to memory_facts and triggers FTS5 cleanup with zero orphans, and UPDATE syncs FTS5`(
+    ) throws {
         let store = try CharacterDatabaseStore.openInMemory(characterID: "char-trig")
 
         try store.writeSync { db in
             try db.execute(
                 sql: """
-                    INSERT INTO messages (
-                        id, character_id, channel_entity_id, sender_id,
-                        is_from_owner, direction, body, created_at
-                    ) VALUES ('m-secret', 'char-trig', 'telegram:dm:1', 'owner', 1, 'in', '隐私密码在抽屉里', 100)
-                    """
+                INSERT INTO messages (
+                    id, character_id, channel_entity_id, sender_id,
+                    is_from_owner, direction, body, created_at
+                ) VALUES ('m-secret', 'char-trig', 'telegram:dm:1', 'owner', 1, 'in', '隐私密码在抽屉里', 100)
+                """,
             )
             let seg = try NLTokenizerSegmenter.indexFact(
                 in: db,
                 factID: "f-secret",
                 characterID: "char-trig",
-                rawText: "隐私密码在抽屉里"
+                rawText: "隐私密码在抽屉里",
             )
             try db.execute(
                 sql: """
-                    INSERT INTO memory_facts (
-                        id, character_id, layer, subject_kind, audience_scope,
-                        gist, segmented_text, source_message_id, valid_from, updated_at
-                    ) VALUES ('f-secret', 'char-trig', 'episodic', 'owner', 'private_owner',
-                              '隐私密码在抽屉里', ?, 'm-secret', 100, 100)
-                    """,
-                arguments: [seg]
+                INSERT INTO memory_facts (
+                    id, character_id, layer, subject_kind, audience_scope,
+                    gist, segmented_text, source_message_id, valid_from, updated_at
+                ) VALUES ('f-secret', 'char-trig', 'episodic', 'owner', 'private_owner',
+                          '隐私密码在抽屉里', ?, 'm-secret', 100, 100)
+                """,
+                arguments: [seg],
             )
         }
 
@@ -311,7 +317,7 @@ struct CharacterDatabaseAndFTSTests {
         try store.writeSync { db in
             try db.execute(
                 sql: "UPDATE memory_facts SET segmented_text = ? WHERE id = 'f-secret'",
-                arguments: [updatedSeg]
+                arguments: [updatedSeg],
             )
         }
         let afterUpdateOld = try store.readSync { db in
@@ -338,8 +344,8 @@ struct CharacterDatabaseAndFTSTests {
         #expect(searchAfterDelete.isEmpty)
     }
 
-    @Test("NLTokenizerSegmenter natural long conversational query recalls Hangzhou fact via default OR + bm25")
-    func naturalLongQueryRecallsViaDefaultOR() throws {
+    @Test
+    func `NLTokenizerSegmenter natural long conversational query recalls Hangzhou fact via default OR + bm25`() throws {
         let store = try CharacterDatabaseStore.openInMemory(characterID: "char-or")
 
         try store.writeSync { db in
@@ -351,16 +357,16 @@ struct CharacterDatabaseAndFTSTests {
                     in: db,
                     factID: id,
                     characterID: "char-or",
-                    rawText: text
+                    rawText: text,
                 )
                 try db.execute(
                     sql: """
-                        INSERT INTO memory_facts (
-                            id, character_id, layer, subject_kind, audience_scope,
-                            gist, segmented_text, valid_from, updated_at
-                        ) VALUES (?, 'char-or', 'episodic', 'owner', 'private_owner', ?, ?, 100, 100)
-                        """,
-                    arguments: [id, text, seg]
+                    INSERT INTO memory_facts (
+                        id, character_id, layer, subject_kind, audience_scope,
+                        gist, segmented_text, valid_from, updated_at
+                    ) VALUES (?, 'char-or', 'episodic', 'owner', 'private_owner', ?, ?, 100, 100)
+                    """,
+                    arguments: [id, text, seg],
                 )
             }
         }

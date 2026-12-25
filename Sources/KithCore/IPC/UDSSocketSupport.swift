@@ -13,7 +13,7 @@ enum UDSSocketSupport: Sendable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.ipc.invalid_socket_url",
-                diagnosticDetail: "UDS socket URL must be a file URL."
+                diagnosticDetail: "UDS socket URL must be a file URL.",
             )
         }
         let path = socketURL.standardizedFileURL.path
@@ -22,7 +22,7 @@ enum UDSSocketSupport: Sendable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.ipc.socket_path_too_long",
-                diagnosticDetail: "UDS path UTF-8 length \(utf8.count) exceeds macOS limit of \(maxSunPathUTF8Bytes) bytes."
+                diagnosticDetail: "UDS path UTF-8 length \(utf8.count) exceeds macOS limit of \(maxSunPathUTF8Bytes) bytes.",
             )
         }
 
@@ -50,7 +50,7 @@ enum UDSSocketSupport: Sendable {
             throw KithDomainError(
                 code: .daemonUnavailable,
                 userFacingSummaryKey: "error.ipc.pipe_failed",
-                diagnosticDetail: "Failed to create UDS wakeup pipe (errno=\(errno))."
+                diagnosticDetail: "Failed to create UDS wakeup pipe (errno=\(errno)).",
             )
         }
         _ = Darwin.fcntl(fds[0], F_SETFD, FD_CLOEXEC)
@@ -71,7 +71,7 @@ enum UDSSocketSupport: Sendable {
                 let n = Darwin.write(fd, base.advanced(by: offset), rawBuffer.count - offset)
                 if n > 0 {
                     offset += n
-                } else if n == -1 && errno == EINTR {
+                } else if n == -1, errno == EINTR {
                     continue
                 } else {
                     return false

@@ -7,4 +7,5 @@
 --importgrouping alpha
 --self remove
 --stripunusedargs closure-only
+--disable wrapMultilineStatementBraces
 --exclude .build,DerivedData

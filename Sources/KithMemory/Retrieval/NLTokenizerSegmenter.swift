@@ -26,7 +26,7 @@ public enum NLTokenizerSegmenter: Sendable {
         tokenizer.string = text
 
         var tokens: [String] = []
-        tokenizer.enumerateTokens(in: text.startIndex..<text.endIndex) { range, _ in
+        tokenizer.enumerateTokens(in: text.startIndex ..< text.endIndex) { range, _ in
             let rawToken = String(text[range])
             let cleaned = sanitizeToken(rawToken)
             if !cleaned.isEmpty {
@@ -65,16 +65,16 @@ public enum NLTokenizerSegmenter: Sendable {
         in db: Database,
         factID: String,
         characterID: String,
-        rawText: String
+        rawText: String,
     ) throws -> String {
         let segmented = segment(rawText)
         try db.execute(
             sql: "DELETE FROM memory_facts_fts WHERE fact_id = ? AND character_id = ?",
-            arguments: [factID, characterID]
+            arguments: [factID, characterID],
         )
         try db.execute(
             sql: "INSERT INTO memory_facts_fts (fact_id, character_id, segmented_text) VALUES (?, ?, ?)",
-            arguments: [factID, characterID, segmented]
+            arguments: [factID, characterID, segmented],
         )
         return segmented
     }
@@ -85,7 +85,7 @@ public enum NLTokenizerSegmenter: Sendable {
         characterID: String,
         userQuery: String,
         limit: Int = 20,
-        matchAll: Bool = false
+        matchAll: Bool = false,
     ) throws -> [FTSFactMatch] {
         guard limit > 0, let matchExpr = buildSafeFTSQuery(from: userQuery, matchAll: matchAll) else {
             return []
@@ -94,13 +94,13 @@ public enum NLTokenizerSegmenter: Sendable {
         let rows = try Row.fetchAll(
             db,
             sql: """
-                SELECT fact_id, bm25(memory_facts_fts) AS score
-                FROM memory_facts_fts
-                WHERE memory_facts_fts MATCH ? AND character_id = ?
-                ORDER BY score ASC
-                LIMIT ?
-                """,
-            arguments: [matchExpr, characterID, limit]
+            SELECT fact_id, bm25(memory_facts_fts) AS score
+            FROM memory_facts_fts
+            WHERE memory_facts_fts MATCH ? AND character_id = ?
+            ORDER BY score ASC
+            LIMIT ?
+            """,
+            arguments: [matchExpr, characterID, limit],
         )
 
         return rows.compactMap { row in
@@ -127,8 +127,7 @@ public enum NLTokenizerSegmenter: Sendable {
             }
             if CharacterSet.punctuationCharacters.contains(scalar)
                 || CharacterSet.symbols.contains(scalar)
-                || CharacterSet.whitespacesAndNewlines.contains(scalar)
-            {
+                || CharacterSet.whitespacesAndNewlines.contains(scalar) {
                 continue
             }
             scalars.append(scalar)

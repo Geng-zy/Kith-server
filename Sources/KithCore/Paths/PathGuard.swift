@@ -23,7 +23,7 @@ public enum PathGuard: Sendable {
     public static func validateContainedURL(
         _ candidate: URL,
         within allowedRoot: URL,
-        allowNonexistentLeaf: Bool = true
+        allowNonexistentLeaf: Bool = true,
     ) throws -> URL {
         try assertNoControlScalars(candidate.path, label: "candidate")
         try assertNoControlScalars(allowedRoot.path, label: "allowedRoot")
@@ -73,12 +73,12 @@ public enum PathGuard: Sendable {
     public static func assertSafeForDeletion(
         _ target: URL,
         within allowedRoot: URL,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) throws -> URL {
         let validated = try validateContainedURL(
             target,
             within: allowedRoot,
-            allowNonexistentLeaf: false
+            allowNonexistentLeaf: false,
         )
 
         let canonicalRoot = try resolveRealPath(allowedRoot.path)
@@ -168,7 +168,7 @@ public enum PathGuard: Sendable {
     private static func isAncestor(
         _ ancestor: FileIdentity,
         ofRealPath realPath: String,
-        leafIdentity: FileIdentity
+        leafIdentity: FileIdentity,
     ) -> Bool {
         if leafIdentity == ancestor {
             return true
@@ -199,7 +199,7 @@ public enum PathGuard: Sendable {
 
     private static func normalize(_ path: String, caseSensitive: Bool) -> String {
         var normalized = path.precomposedStringWithCanonicalMapping
-        while normalized.count > 1 && normalized.hasSuffix("/") {
+        while normalized.count > 1, normalized.hasSuffix("/") {
             normalized.removeLast()
         }
         return caseSensitive ? normalized : normalized.lowercased()
@@ -239,7 +239,7 @@ public enum PathGuard: Sendable {
         KithDomainError(
             code: .securityPathTraversal,
             userFacingSummaryKey: "error.security.path_traversal",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

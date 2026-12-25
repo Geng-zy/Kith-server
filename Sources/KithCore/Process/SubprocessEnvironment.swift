@@ -14,7 +14,7 @@ public struct SubprocessProxyConfig: Sendable, Equatable {
         httpProxy: String? = nil,
         httpsProxy: String? = nil,
         allProxy: String? = nil,
-        noProxy: String? = nil
+        noProxy: String? = nil,
     ) {
         self.httpProxy = httpProxy
         self.httpsProxy = httpsProxy
@@ -32,7 +32,7 @@ public struct SubprocessMirrorConfig: Sendable, Equatable {
     public static let official = SubprocessMirrorConfig(
         hfEndpoints: ["https://huggingface.co"],
         pypiIndexURLs: ["https://pypi.org/simple"],
-        githubMirrorPrefixes: []
+        githubMirrorPrefixes: [],
     )
 
     public static let chinaDefault = SubprocessMirrorConfig(
@@ -48,25 +48,25 @@ public struct SubprocessMirrorConfig: Sendable, Equatable {
         githubMirrorPrefixes: [
             "https://ghfast.top/",
             "https://gh-proxy.com/",
-        ]
+        ],
     )
 
     public static func custom(
         hfEndpoints: [String] = [],
         pypiIndexURLs: [String] = [],
-        githubMirrorPrefixes: [String] = []
+        githubMirrorPrefixes: [String] = [],
     ) -> SubprocessMirrorConfig {
         SubprocessMirrorConfig(
             hfEndpoints: hfEndpoints,
             pypiIndexURLs: pypiIndexURLs,
-            githubMirrorPrefixes: githubMirrorPrefixes
+            githubMirrorPrefixes: githubMirrorPrefixes,
         )
     }
 
     public init(
         hfEndpoints: [String] = [],
         pypiIndexURLs: [String] = [],
-        githubMirrorPrefixes: [String] = []
+        githubMirrorPrefixes: [String] = [],
     ) {
         self.hfEndpoints = hfEndpoints
         self.pypiIndexURLs = pypiIndexURLs
@@ -109,7 +109,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
         proxy: SubprocessProxyConfig? = nil,
         mirrors: SubprocessMirrorConfig? = nil,
         extraVariables: [String: String] = [:],
-        locale: String = "en_US.UTF-8"
+        locale: String = "en_US.UTF-8",
     ) throws {
         let hfHubCachePath = paths.hfCacheDir.appendingPathComponent("hub", isDirectory: true).path
         var env: [String: String] = [
@@ -182,7 +182,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
                 throw KithDomainError(
                     code: .securityPathTraversal,
                     userFacingSummaryKey: "error.subprocess.protected_env_override",
-                    diagnosticDetail: "Attempted to override protected isolation environment variable '\(key)'."
+                    diagnosticDetail: "Attempted to override protected isolation environment variable '\(key)'.",
                 )
             }
             env[key] = value
@@ -193,7 +193,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             try Self.validateEnvToken(value, isKey: false)
         }
 
-        self.variables = env
+        variables = env
         self.mirrors = mirrors
     }
 
@@ -210,7 +210,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.subprocess.invalid_network_url",
-                diagnosticDetail: "Field '\(fieldName)' must not contain whitespace."
+                diagnosticDetail: "Field '\(fieldName)' must not contain whitespace.",
             )
         }
         guard let components = URLComponents(string: raw),
@@ -222,7 +222,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.subprocess.invalid_network_url",
-                diagnosticDetail: "Field '\(fieldName)' must use http/https/socks5/socks5h scheme with a valid host."
+                diagnosticDetail: "Field '\(fieldName)' must use http/https/socks5/socks5h scheme with a valid host.",
             )
         }
     }
@@ -236,7 +236,7 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.subprocess.invalid_network_url",
-                diagnosticDetail: "Field '\(fieldName)' contains forbidden control characters or newlines."
+                diagnosticDetail: "Field '\(fieldName)' contains forbidden control characters or newlines.",
             )
         }
     }
@@ -246,14 +246,14 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.subprocess.invalid_env",
-                diagnosticDetail: "Environment variable key must be non-empty and must not contain '='."
+                diagnosticDetail: "Environment variable key must be non-empty and must not contain '='.",
             )
         }
         guard !token.utf8.contains(0) else {
             throw KithDomainError(
                 code: .invalidContractFormat,
                 userFacingSummaryKey: "error.subprocess.invalid_env",
-                diagnosticDetail: "Environment variable key or value contains NUL byte."
+                diagnosticDetail: "Environment variable key or value contains NUL byte.",
             )
         }
     }

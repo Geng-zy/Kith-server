@@ -16,7 +16,7 @@ private final class SpySleepBackend: SleepAssertionBackend, Sendable {
     private let lock: OSAllocatedUnfairLock<State>
 
     init(power: PowerSourceSnapshot) {
-        self.lock = OSAllocatedUnfairLock(initialState: State(power: power))
+        lock = OSAllocatedUnfairLock(initialState: State(power: power))
     }
 
     func setPower(_ power: PowerSourceSnapshot) {
@@ -95,7 +95,7 @@ private final class MockLoginItemBackend: LoginItemServiceBackend, Sendable {
                 throw KithDomainError(
                     code: .subprocessFailed,
                     userFacingSummaryKey: "error.login_item.register_failed",
-                    diagnosticDetail: "Simulated register error."
+                    diagnosticDetail: "Simulated register error.",
                 )
             }
             state.status = state.requiresApprovalOnRegister ? .requiresApproval : .enabled
@@ -109,7 +109,7 @@ private final class MockLoginItemBackend: LoginItemServiceBackend, Sendable {
                 throw KithDomainError(
                     code: .subprocessFailed,
                     userFacingSummaryKey: "error.login_item.unregister_failed",
-                    diagnosticDetail: "Simulated unregister error."
+                    diagnosticDetail: "Simulated unregister error.",
                 )
             }
             state.status = .notRegistered
@@ -119,8 +119,9 @@ private final class MockLoginItemBackend: LoginItemServiceBackend, Sendable {
 
 @Suite("App Nap Suppression & SMAppService LoginItemController")
 struct KeepaliveAndLoginItemTests {
-    @Test("PowerKeepaliveController synchronizes App Nap token with IOPMAssertion across active, low-battery, and releaseAll")
-    func appNapLifecycleMatchesSleepAssertion() async throws {
+    @Test
+    func `PowerKeepaliveController synchronizes App Nap token with IOPMAssertion across active, low-battery, and releaseAll`(
+    ) async throws {
         let sleep = SpySleepBackend(power: PowerSourceSnapshot(isOnACPower: true, batteryPercentage: nil))
         let appNap = SpyAppNapBackend()
         let controller = PowerKeepaliveController(backend: sleep, appNapBackend: appNap, lowBatteryThreshold: 20)
@@ -156,8 +157,8 @@ struct KeepaliveAndLoginItemTests {
         #expect(await appNap.endCount == 2)
     }
 
-    @Test("ProcessInfoAppNapBackend smoke test acquires and releases a real macOS ProcessInfo activity token")
-    func realProcessInfoAppNapSmokeTest() async {
+    @Test
+    func `ProcessInfoAppNapBackend smoke test acquires and releases a real macOS ProcessInfo activity token`() async {
         let backend = ProcessInfoAppNapBackend()
         let token = await backend.beginPreventAppNap(reason: "Kith-server Step B App Nap Smoke Test")
         #expect(await backend.activeTokenCount() == 1)
@@ -168,8 +169,8 @@ struct KeepaliveAndLoginItemTests {
         #expect(await backend.activeTokenCount() == 0)
     }
 
-    @Test("LoginItemController handles all registration states, idempotent setEnabled, and error propagation")
-    func loginItemStateTransitionsAndErrors() throws {
+    @Test
+    func `LoginItemController handles all registration states, idempotent setEnabled, and error propagation`() throws {
         let mock = MockLoginItemBackend()
         let controller = LoginItemController(backend: mock)
 

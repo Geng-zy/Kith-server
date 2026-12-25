@@ -12,7 +12,8 @@ public enum KeepaliveReason: String, Sendable, Hashable, Codable {
     case unattendedDaemon
 }
 
-/// Real-time AC/battery power snapshot. Desktop Macs without a battery report `isOnACPower == true` and `batteryPercentage == nil`.
+/// Real-time AC/battery power snapshot. Desktop Macs without a battery report `isOnACPower == true` and
+/// `batteryPercentage == nil`.
 public struct PowerSourceSnapshot: Sendable, Equatable, Codable {
     public let isOnACPower: Bool
     public let batteryPercentage: Int?
@@ -43,7 +44,7 @@ public struct KeepaliveStatusSnapshot: Sendable, Equatable, Codable {
         activeReasons: Set<KeepaliveReason>,
         powerSource: PowerSourceSnapshot,
         isHoldingAssertion: Bool,
-        isAppNapDisabled: Bool = false
+        isAppNapDisabled: Bool = false,
     ) {
         self.state = state
         self.activeReasons = activeReasons
@@ -76,7 +77,7 @@ public actor ProcessInfoAppNapBackend: AppNapActivityBackend {
         let token = UUID()
         let activity = ProcessInfo.processInfo.beginActivity(
             options: [.idleSystemSleepDisabled, .suddenTerminationDisabled, .automaticTerminationDisabled],
-            reason: reason
+            reason: reason,
         )
         activities[token] = activity
         return token
@@ -103,13 +104,13 @@ public struct IOKitSleepAssertionBackend: SleepAssertionBackend, Sendable {
             kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
             name as CFString,
-            &assertionID
+            &assertionID,
         )
         guard status == kIOReturnSuccess else {
             throw KithDomainError(
                 code: .subprocessFailed,
                 userFacingSummaryKey: "error.power.assertion_create_failed",
-                diagnosticDetail: "IOPMAssertionCreateWithName failed with IOReturn \(status)."
+                diagnosticDetail: "IOPMAssertionCreateWithName failed with IOReturn \(status).",
             )
         }
         return assertionID
@@ -121,7 +122,7 @@ public struct IOKitSleepAssertionBackend: SleepAssertionBackend, Sendable {
             throw KithDomainError(
                 code: .subprocessFailed,
                 userFacingSummaryKey: "error.power.assertion_release_failed",
-                diagnosticDetail: "IOPMAssertionRelease failed for id=\(id) with IOReturn \(status)."
+                diagnosticDetail: "IOPMAssertionRelease failed for id=\(id) with IOReturn \(status).",
             )
         }
     }
@@ -139,7 +140,9 @@ public struct IOKitSleepAssertionBackend: SleepAssertionBackend, Sendable {
         var lowestBattery: Int?
 
         for source in list {
-            guard let description = IOPSGetPowerSourceDescription(info, source)?.takeUnretainedValue() as? [String: Any] else {
+            guard let description = IOPSGetPowerSourceDescription(info, source)?
+                .takeUnretainedValue() as? [String: Any]
+            else {
                 continue
             }
             if let state = description[kIOPSPowerSourceStateKey as String] as? String {
@@ -149,8 +152,7 @@ public struct IOKitSleepAssertionBackend: SleepAssertionBackend, Sendable {
             }
             if let current = description[kIOPSCurrentCapacityKey as String] as? Int,
                let maximum = description[kIOPSMaxCapacityKey as String] as? Int,
-               maximum > 0
-            {
+               maximum > 0 {
                 let pct = min(100, max(0, (current * 100) / maximum))
                 if let existing = lowestBattery {
                     lowestBattery = min(existing, pct)
@@ -183,13 +185,13 @@ public actor PowerKeepaliveController {
         backend: any SleepAssertionBackend = IOKitSleepAssertionBackend(),
         appNapBackend: any AppNapActivityBackend = ProcessInfoAppNapBackend(),
         lowBatteryThreshold: Int = 20,
-        onStateChange: (@Sendable (KeepaliveStatusSnapshot) -> Void)? = nil
+        onStateChange: (@Sendable (KeepaliveStatusSnapshot) -> Void)? = nil,
     ) {
         self.backend = backend
         self.appNapBackend = appNapBackend
         self.lowBatteryThreshold = min(99, max(1, lowBatteryThreshold))
         self.onStateChange = onStateChange
-        self.lastPowerSource = backend.currentPowerSource()
+        lastPowerSource = backend.currentPowerSource()
     }
 
     /// Increments the reference count for `reason` and reconciles the OS sleep assertion + App Nap token.
@@ -214,7 +216,9 @@ public actor PowerKeepaliveController {
 
     /// Refreshes power source state (or applies an injected test snapshot) and reconciles keepalive assertions.
     @discardableResult
-    public func refreshPowerState(overrideSnapshot: PowerSourceSnapshot? = nil) async throws -> KeepaliveStatusSnapshot {
+    public func refreshPowerState(
+        overrideSnapshot: PowerSourceSnapshot? = nil,
+    ) async throws -> KeepaliveStatusSnapshot {
         let source = overrideSnapshot ?? backend.currentPowerSource()
         return try await reconcile(powerSource: source)
     }
@@ -234,7 +238,7 @@ public actor PowerKeepaliveController {
             activeReasons: Set(reasonCounts.keys),
             powerSource: lastPowerSource,
             isHoldingAssertion: heldAssertionID != nil,
-            isAppNapDisabled: heldAppNapToken != nil
+            isAppNapDisabled: heldAppNapToken != nil,
         )
     }
 
@@ -260,9 +264,9 @@ public actor PowerKeepaliveController {
                 // Reentrancy guard: if another call released or deferred during await, immediately release token.
                 let stillNeedsHold = shouldHoldAssertions(
                     activeReasons: Set(reasonCounts.keys),
-                    powerSource: lastPowerSource
+                    powerSource: lastPowerSource,
                 )
-                if stillNeedsHold && heldAppNapToken == nil && heldAssertionID != nil {
+                if stillNeedsHold, heldAppNapToken == nil, heldAssertionID != nil {
                     heldAppNapToken = token
                 } else {
                     await appNapBackend.endPreventAppNap(token: token)
@@ -277,7 +281,7 @@ public actor PowerKeepaliveController {
 
     private func shouldHoldAssertions(
         activeReasons: Set<KeepaliveReason>,
-        powerSource: PowerSourceSnapshot
+        powerSource: PowerSourceSnapshot,
     ) -> Bool {
         guard !activeReasons.isEmpty else { return false }
         let isLowBattery = !powerSource.isOnACPower

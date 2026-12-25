@@ -41,7 +41,7 @@ public struct EncryptedSecretsEnvelope: Sendable, Equatable, Codable {
         saltBase64: String?,
         nonceBase64: String,
         ciphertextBase64: String,
-        tagBase64: String
+        tagBase64: String,
     ) {
         self.version = version
         self.kdf = kdf
@@ -67,7 +67,7 @@ enum SecretKeyValidator: Sendable {
             throw KithDomainError(
                 code: .secretStoreFailure,
                 userFacingSummaryKey: "error.secret.invalid_key",
-                diagnosticDetail: "Secret key must not be empty."
+                diagnosticDetail: "Secret key must not be empty.",
             )
         }
         let hasControl = key.unicodeScalars.contains { scalar in
@@ -78,7 +78,7 @@ enum SecretKeyValidator: Sendable {
             throw KithDomainError(
                 code: .secretStoreFailure,
                 userFacingSummaryKey: "error.secret.invalid_key",
-                diagnosticDetail: "Secret key contains forbidden control characters."
+                diagnosticDetail: "Secret key contains forbidden control characters.",
             )
         }
     }

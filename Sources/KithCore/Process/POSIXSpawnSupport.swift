@@ -20,7 +20,7 @@ enum POSIXSpawnSupport: Sendable {
     static func validateLaunchInputs(
         executableURL: URL,
         arguments: [String],
-        workingDirectory: URL?
+        workingDirectory: URL?,
     ) throws {
         guard executableURL.isFileURL, !executableURL.path.isEmpty else {
             throw launchError("Executable URL must be a non-empty file URL.")
@@ -42,7 +42,7 @@ enum POSIXSpawnSupport: Sendable {
         executablePath: String,
         arguments: [String],
         environmentEntries: [String],
-        workingDirectoryPath: String?
+        workingDirectoryPath: String?,
     ) throws -> SpawnedProcess {
         var stdoutFDs: [Int32] = [-1, -1]
         var stderrFDs: [Int32] = [-1, -1]
@@ -111,7 +111,7 @@ enum POSIXSpawnSupport: Sendable {
             &fileActions,
             &attr,
             &cArgv,
-            &cEnvp
+            &cEnvp,
         )
 
         Darwin.close(devNullFD)
@@ -127,23 +127,23 @@ enum POSIXSpawnSupport: Sendable {
         return SpawnedProcess(
             pid: childPID,
             stdoutReadFD: stdoutFDs[0],
-            stderrReadFD: stderrFDs[0]
+            stderrReadFD: stderrFDs[0],
         )
     }
 
     static func drainPipe(
         fd: Int32,
         maxBytes: Int,
-        onChunk: (@Sendable (Data) -> Void)?
+        onChunk: (@Sendable (Data) -> Void)?,
     ) -> PipeCapture {
         defer { Darwin.close(fd) }
         var capture = PipeCapture()
-        var buffer = [UInt8](repeating: 0, count: 16_384)
+        var buffer = [UInt8](repeating: 0, count: 16384)
 
         while true {
             let bytesRead = Darwin.read(fd, &buffer, buffer.count)
             if bytesRead > 0 {
-                let chunk = Data(buffer[0..<bytesRead])
+                let chunk = Data(buffer[0 ..< bytesRead])
                 onChunk?(chunk)
 
                 if capture.data.count < maxBytes {
@@ -151,7 +151,7 @@ enum POSIXSpawnSupport: Sendable {
                     if bytesRead <= remaining {
                         capture.data.append(chunk)
                     } else {
-                        capture.data.append(contentsOf: buffer[0..<remaining])
+                        capture.data.append(contentsOf: buffer[0 ..< remaining])
                         capture.truncated = true
                     }
                 } else {
@@ -175,7 +175,7 @@ enum POSIXSpawnSupport: Sendable {
             if rc == pid {
                 return status
             }
-            if rc == -1 && errno == EINTR {
+            if rc == -1, errno == EINTR {
                 continue
             }
             return status
@@ -193,7 +193,7 @@ enum POSIXSpawnSupport: Sendable {
             if !isProcessGroupAlive(pgid) {
                 return
             }
-            Darwin.usleep(10_000)
+            Darwin.usleep(10000)
         }
 
         if isProcessGroupAlive(pgid) {
@@ -203,7 +203,7 @@ enum POSIXSpawnSupport: Sendable {
                 if !isProcessGroupAlive(pgid) {
                     return
                 }
-                Darwin.usleep(10_000)
+                Darwin.usleep(10000)
             }
         }
     }
@@ -226,7 +226,7 @@ enum POSIXSpawnSupport: Sendable {
 
     static func dispatchInterval(from duration: Duration) -> DispatchTimeInterval {
         let (seconds, attoseconds) = duration.components
-        let millis = seconds * 1_000 + attoseconds / 1_000_000_000_000_000
+        let millis = seconds * 1000 + attoseconds / 1_000_000_000_000_000
         return .milliseconds(Int(max(1, millis)))
     }
 
@@ -240,7 +240,7 @@ enum POSIXSpawnSupport: Sendable {
         KithDomainError(
             code: .subprocessFailed,
             userFacingSummaryKey: "error.subprocess.launch_failed",
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

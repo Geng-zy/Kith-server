@@ -34,8 +34,8 @@ struct LoggingAndSSRFTests {
 
     // MARK: - LogRedactor
 
-    @Test("LogRedactor masks headers, keys, query params, and PII in priority order without mangling UUIDs or timestamps")
-    func logRedactorPriorityAndBoundaries() {
+    @Test
+    func `LogRedactor masks headers, keys, query params, and PII in priority order without mangling UUIDs or timestamps`() {
         let input = """
         Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.supersecretpayload.sig123 key=rawKeyValue
         x-goog-api-key: AIzaSyDemoKeyValue1234567890abcdef
@@ -91,8 +91,9 @@ struct LoggingAndSSRFTests {
 
     // MARK: - KithLogger
 
-    @Test("KithLogger writes 0600 redacted JSONL, prevents plaintext leakage on disk, and rotates over size cap")
-    func kithLoggerRedactionPermissionsAndRotation() async throws {
+    @Test
+    func `KithLogger writes 0600 redacted JSONL, prevents plaintext leakage on disk, and rotates over size cap`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -102,13 +103,13 @@ struct LoggingAndSSRFTests {
             maxFileBytes: 420,
             maxArchivedFiles: 3,
             minimumLevel: .info,
-            emitToOSLog: true
+            emitToOSLog: true,
         )
 
         let secretBearer = "bearer-secret-token-never-on-disk"
         let secretMeta = "sk-live-MetaSecretKey999888777"
 
-        for index in 1...6 {
+        for index in 1 ... 6 {
             try await logger.log(
                 level: .info,
                 category: "network",
@@ -116,7 +117,7 @@ struct LoggingAndSSRFTests {
                 metadata: [
                     "apiKey": secretMeta,
                     "requestIndex": "\(index)",
-                ]
+                ],
             )
         }
         try await logger.flush()
@@ -136,7 +137,7 @@ struct LoggingAndSSRFTests {
 
         // Raw disk bytes across both active and archived files must contain ZERO plaintext secrets.
         for fileURL in [activeURL, archive1URL] {
-            let rawText = String(decoding: try Data(contentsOf: fileURL), as: UTF8.self)
+            let rawText = try String(bytes: Data(contentsOf: fileURL), encoding: .utf8) ?? ""
             #expect(!rawText.contains(secretBearer))
             #expect(!rawText.contains(secretMeta))
             #expect(!rawText.contains("13900139000"))
@@ -151,8 +152,8 @@ struct LoggingAndSSRFTests {
 
     // MARK: - SSRFGuard
 
-    @Test("SSRFGuard allows proxy Fake-IP 198.18.0.0/15 and public IPs while blocking all dangerous IPv4/IPv6 ranges")
-    func ssrfIPMatrix() {
+    @Test
+    func `SSRFGuard allows proxy Fake-IP 198.18.0.0/15 and public IPs while blocking all dangerous IPv4/IPv6 ranges`() {
         // Allowed: Proxy TUN Fake-IP (198.18.0.0/15) & public IPv4/IPv6.
         let allowedIPs = [
             "198.18.0.1",
@@ -202,8 +203,9 @@ struct LoggingAndSSRFTests {
         }
     }
 
-    @Test("SSRFGuard blocks dangerous URLs, rejects mixed public+private DNS answers, and strips cross-origin redirect headers")
-    func ssrfURLResolutionAndRedirectSanitization() async throws {
+    @Test
+    func `SSRFGuard blocks dangerous URLs, rejects mixed public+private DNS answers, and strips cross-origin redirect headers`(
+    ) async throws {
         // Forbidden schemes, credentials, and local hostnames.
         let forbiddenURLs = [
             "file:///etc/passwd",
@@ -270,8 +272,9 @@ struct LoggingAndSSRFTests {
         }
     }
 
-    @Test("KithLogger recentEntries skips a power-loss truncated trailing JSONL line and returns intact entries")
-    func kithLoggerRecoversFromTruncatedTrailingLine() async throws {
+    @Test
+    func `KithLogger recentEntries skips a power-loss truncated trailing JSONL line and returns intact entries`(
+    ) async throws {
         let sandbox = try makeSandbox()
         defer { cleanup(sandbox) }
 
@@ -293,11 +296,11 @@ struct LoggingAndSSRFTests {
         #expect(entries.map(\.message) == ["first intact entry", "second intact entry"])
     }
 
-    @Test("SystemDNSResolver resolves hosts asynchronously off cooperative threads")
-    func systemDNSResolverOffloadedAsyncResolution() async throws {
+    @Test
+    func `SystemDNSResolver resolves hosts asynchronously off cooperative threads`() async throws {
         let resolver = SystemDNSResolver()
         let results: [[String]] = try await withThrowingTaskGroup(of: [String].self) { group in
-            for _ in 0..<4 {
+            for _ in 0 ..< 4 {
                 group.addTask {
                     try await resolver.resolveIPAddresses(host: "localhost")
                 }

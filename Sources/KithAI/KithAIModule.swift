@@ -31,7 +31,7 @@ public enum KithAIModule: Sendable {
         }
         return MetalComputeProbeResult(
             gpuAvailable: gpuAvailable,
-            values: values
+            values: values,
         )
     }
 }

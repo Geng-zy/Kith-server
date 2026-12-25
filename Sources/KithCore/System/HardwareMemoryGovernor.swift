@@ -38,7 +38,7 @@ public struct SystemHardwareMemoryProbe: HardwareMemoryProbe, Sendable {
         let metalWorkingSet = MTLCreateSystemDefaultDevice()?.recommendedMaxWorkingSetSize
         return HardwareMemoryProbeResult(
             physicalMemoryBytes: physical,
-            recommendedMaxWorkingSetBytes: metalWorkingSet
+            recommendedMaxWorkingSetBytes: metalWorkingSet,
         )
     }
 }
@@ -86,12 +86,12 @@ public actor HardwareMemoryGovernor {
 
     public init(
         probe: any HardwareMemoryProbe = SystemHardwareMemoryProbe(),
-        logger: KithLogger? = nil
+        logger: KithLogger? = nil,
     ) {
         let sample = probe.sample()
-        self.physicalMemoryBytes = sample.physicalMemoryBytes
-        self.recommendedMaxWorkingSetBytes = sample.recommendedMaxWorkingSetBytes
-        self.detectedTier = HardwareMemoryTier.classify(physicalMemoryBytes: sample.physicalMemoryBytes)
+        physicalMemoryBytes = sample.physicalMemoryBytes
+        recommendedMaxWorkingSetBytes = sample.recommendedMaxWorkingSetBytes
+        detectedTier = HardwareMemoryTier.classify(physicalMemoryBytes: sample.physicalMemoryBytes)
         self.logger = logger
     }
 
@@ -115,7 +115,7 @@ public actor HardwareMemoryGovernor {
             manualOverride: manualOverride,
             isOverridingAboveHardware: effective > detectedTier,
             budget: HardwareMemoryBudget.defaultBudget(for: effective),
-            pressureLevel: pressureLevel
+            pressureLevel: pressureLevel,
         )
     }
 
@@ -130,7 +130,7 @@ public actor HardwareMemoryGovernor {
     /// Registers a named reclaim callback invoked under memory pressure or explicit model eviction.
     public func registerReclaimHandler(
         id: String,
-        handler: @escaping @Sendable (String) async throws -> Void
+        handler: @escaping @Sendable (String) async throws -> Void,
     ) {
         reclaimHandlers[id] = handler
     }
@@ -145,7 +145,7 @@ public actor HardwareMemoryGovernor {
         let queue = DispatchQueue(label: "kith.memory.pressure", qos: .utility)
         let source = DispatchSource.makeMemoryPressureSource(
             eventMask: [.warning, .critical],
-            queue: queue
+            queue: queue,
         )
         source.setEventHandler { [weak self] in
             let event = source.data
@@ -203,7 +203,7 @@ public actor HardwareMemoryGovernor {
                             level: .warning,
                             category: "memory-governor",
                             message: "Model reclaim handler '\(id)' failed during '\(reason)'.",
-                            metadata: ["handlerID": id, "reason": reason]
+                            metadata: ["handlerID": id, "reason": reason],
                         )
                     } catch {
                         // Logging failure must never interrupt remaining memory eviction callbacks.
@@ -215,7 +215,7 @@ public actor HardwareMemoryGovernor {
         return MemoryReclaimReport(
             reason: reason,
             succeededHandlerIDs: succeeded,
-            failedHandlerIDs: failed
+            failedHandlerIDs: failed,
         )
     }
 
@@ -224,7 +224,7 @@ public actor HardwareMemoryGovernor {
     public func withHeavyComputeSlot<T: Sendable>(
         taskID: String,
         onQueued: (@Sendable () -> Void)? = nil,
-        operation: @Sendable () async throws -> T
+        operation: @Sendable () async throws -> T,
     ) async throws -> T {
         let slotToken = try await acquireHeavySlot(taskID: taskID, onQueued: onQueued)
         do {
@@ -276,7 +276,7 @@ public actor HardwareMemoryGovernor {
                     return
                 }
                 self.waitingHeavyTasks.append(
-                    HeavyWaiter(slotToken: slotToken, taskID: taskID, continuation: continuation)
+                    HeavyWaiter(slotToken: slotToken, taskID: taskID, continuation: continuation),
                 )
                 onQueued?()
             }
@@ -301,7 +301,7 @@ public actor HardwareMemoryGovernor {
 
     private func wakeEligibleHeavyWaiters() {
         let limit = currentConcurrencyLimit()
-        while activeHeavySlots.count < limit && !waitingHeavyTasks.isEmpty {
+        while activeHeavySlots.count < limit, !waitingHeavyTasks.isEmpty {
             let next = waitingHeavyTasks.removeFirst()
             activeHeavySlots.insert(next.slotToken)
             next.continuation.resume()

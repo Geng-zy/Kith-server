@@ -22,13 +22,13 @@ public enum ManagedFFmpeg: Sendable {
         expectedSHA256: String,
         paths: KithPaths,
         runner: ProcessGroupRunner,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
     ) async throws -> URL {
         let normalizedExpected = expectedSHA256.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard Self.isValidSHA256Hex(normalizedExpected) else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.invalid_checksum",
-                detail: "Expected SHA-256 must be a 64-character hexadecimal string."
+                detail: "Expected SHA-256 must be a 64-character hexadecimal string.",
             )
         }
 
@@ -36,7 +36,7 @@ public enum ManagedFFmpeg: Sendable {
         guard actualDigest == normalizedExpected else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.checksum_mismatch",
-                detail: "SHA-256 digest mismatch for staged ffmpeg binary."
+                detail: "SHA-256 digest mismatch for staged ffmpeg binary.",
             )
         }
 
@@ -48,7 +48,7 @@ public enum ManagedFFmpeg: Sendable {
             .appendingPathComponent(".ffmpeg.staging.\(UUID().uuidString)", isDirectory: false)
         var promoted = false
         defer {
-            if !promoted && fileManager.fileExists(atPath: tempBinaryURL.path) {
+            if !promoted, fileManager.fileExists(atPath: tempBinaryURL.path) {
                 do {
                     try fileManager.removeItem(at: tempBinaryURL)
                 } catch {
@@ -60,7 +60,7 @@ public enum ManagedFFmpeg: Sendable {
         try fileManager.copyItem(at: stagingFileURL, to: tempBinaryURL)
         try fileManager.setAttributes(
             [.posixPermissions: NSNumber(value: 0o755)],
-            ofItemAtPath: tempBinaryURL.path
+            ofItemAtPath: tempBinaryURL.path,
         )
 
         let environment = try SubprocessEnvironment(paths: paths)
@@ -68,7 +68,7 @@ public enum ManagedFFmpeg: Sendable {
             executableURL: tempBinaryURL,
             arguments: ["-version"],
             environment: environment,
-            timeout: .seconds(10)
+            timeout: .seconds(10),
         )
 
         let combinedOutput = probe.stdoutUTF8 + "\n" + probe.stderrUTF8
@@ -79,7 +79,7 @@ public enum ManagedFFmpeg: Sendable {
         else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.selftest_failed",
-                detail: "Managed ffmpeg -version self-test failed (exitCode=\(probe.exitCode))."
+                detail: "Managed ffmpeg -version self-test failed (exitCode=\(probe.exitCode)).",
             )
         }
 
@@ -88,7 +88,7 @@ public enum ManagedFFmpeg: Sendable {
         guard renameRC == 0 else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.install_failed",
-                detail: "Atomic POSIX rename into managedBinDir failed (errno=\(errno))."
+                detail: "Atomic POSIX rename into managedBinDir failed (errno=\(errno)).",
             )
         }
 
@@ -102,19 +102,19 @@ public enum ManagedFFmpeg: Sendable {
         inputFiles: [URL],
         extraArguments: [String],
         outputFile: URL,
-        allowedRoots: [URL]
+        allowedRoots: [URL],
     ) throws -> [String] {
         guard !allowedRoots.isEmpty else {
             throw KithDomainError(
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.security.path_traversal",
-                diagnosticDetail: "At least one allowed root directory must be provided."
+                diagnosticDetail: "At least one allowed root directory must be provided.",
             )
         }
         guard !inputFiles.isEmpty else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.no_inputs",
-                detail: "At least one input file is required."
+                detail: "At least one input file is required.",
             )
         }
 
@@ -124,7 +124,7 @@ public enum ManagedFFmpeg: Sendable {
             let validated = try validateMediaFile(
                 input,
                 allowedRoots: allowedRoots,
-                allowNonexistentLeaf: false
+                allowNonexistentLeaf: false,
             )
             validatedInputs.append(validated)
         }
@@ -132,7 +132,7 @@ public enum ManagedFFmpeg: Sendable {
         let validatedOutput = try validateMediaFile(
             outputFile,
             allowedRoots: allowedRoots,
-            allowNonexistentLeaf: true
+            allowNonexistentLeaf: true,
         )
 
         for arg in extraArguments {
@@ -141,12 +141,11 @@ public enum ManagedFFmpeg: Sendable {
             if lowered == "-protocol_whitelist"
                 || lowered.hasPrefix("-protocol_whitelist=")
                 || lowered == "protocol_whitelist"
-                || lowered.hasPrefix("protocol_whitelist=")
-            {
+                || lowered.hasPrefix("protocol_whitelist=") {
                 throw KithDomainError(
                     code: .securityToolForbidden,
                     userFacingSummaryKey: "error.ffmpeg.forbidden_argument",
-                    diagnosticDetail: "Overriding -protocol_whitelist in extraArguments is strictly forbidden."
+                    diagnosticDetail: "Overriding -protocol_whitelist in extraArguments is strictly forbidden.",
                 )
             }
         }
@@ -174,7 +173,7 @@ public enum ManagedFFmpeg: Sendable {
 
         var hasher = SHA256()
         while true {
-            let chunk = try handle.read(upToCount: 65_536) ?? Data()
+            let chunk = try handle.read(upToCount: 65536) ?? Data()
             if chunk.isEmpty {
                 break
             }
@@ -190,14 +189,14 @@ public enum ManagedFFmpeg: Sendable {
     private static func validateMediaFile(
         _ fileURL: URL,
         allowedRoots: [URL],
-        allowNonexistentLeaf: Bool
+        allowNonexistentLeaf: Bool,
     ) throws -> URL {
         try assertNoControlScalars(fileURL.path, label: "mediaFile")
         guard !fileURL.path.hasPrefix("-"), !fileURL.lastPathComponent.hasPrefix("-") else {
             throw KithDomainError(
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.ffmpeg.invalid_media_path",
-                diagnosticDetail: "Media file path or name must not begin with '-'."
+                diagnosticDetail: "Media file path or name must not begin with '-'.",
             )
         }
 
@@ -207,13 +206,13 @@ public enum ManagedFFmpeg: Sendable {
                 let validated = try PathGuard.validateContainedURL(
                     fileURL,
                     within: root,
-                    allowNonexistentLeaf: allowNonexistentLeaf
+                    allowNonexistentLeaf: allowNonexistentLeaf,
                 )
                 guard !validated.path.hasPrefix("-"), !validated.lastPathComponent.hasPrefix("-") else {
                     throw KithDomainError(
                         code: .securityPathTraversal,
                         userFacingSummaryKey: "error.ffmpeg.invalid_media_path",
-                        diagnosticDetail: "Canonical media file path must not begin with '-'."
+                        diagnosticDetail: "Canonical media file path must not begin with '-'.",
                     )
                 }
                 return validated
@@ -225,7 +224,7 @@ public enum ManagedFFmpeg: Sendable {
         throw lastError ?? KithDomainError(
             code: .securityPathTraversal,
             userFacingSummaryKey: "error.security.path_traversal",
-            diagnosticDetail: "Media file is outside all allowed root directories."
+            diagnosticDetail: "Media file is outside all allowed root directories.",
         )
     }
 
@@ -237,7 +236,7 @@ public enum ManagedFFmpeg: Sendable {
         guard !hasControl else {
             throw ffmpegError(
                 userKey: "error.ffmpeg.invalid_argument",
-                detail: "\(label) contains forbidden control characters."
+                detail: "\(label) contains forbidden control characters.",
             )
         }
     }
@@ -254,7 +253,7 @@ public enum ManagedFFmpeg: Sendable {
         KithDomainError(
             code: .subprocessFailed,
             userFacingSummaryKey: userKey,
-            diagnosticDetail: detail
+            diagnosticDetail: detail,
         )
     }
 }

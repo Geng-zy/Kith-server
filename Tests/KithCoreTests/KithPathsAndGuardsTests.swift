@@ -26,8 +26,9 @@ struct KithPathsAndGuardsTests {
 
     // MARK: - KithPaths
 
-    @Test("KithPaths creates core directory tree with 0700 permissions and does not create external models root")
-    func kithPathsCoreDirectoriesAndPermissions() throws {
+    @Test
+    func `KithPaths creates core directory tree with 0700 permissions and does not create external models root`(
+    ) throws {
         let sandbox = try makeSandboxDirectory()
         defer { cleanup(sandbox) }
 
@@ -80,8 +81,8 @@ struct KithPathsAndGuardsTests {
         #expect(venvDir.lastPathComponent == "venv-mflux")
     }
 
-    @Test("KithPaths rejects malformed characterID and venvName traversal payloads")
-    func kithPathsRejectsMalformedIdentifiers() throws {
+    @Test
+    func `KithPaths rejects malformed characterID and venvName traversal payloads`() throws {
         let sandbox = try makeSandboxDirectory()
         defer { cleanup(sandbox) }
 
@@ -111,8 +112,8 @@ struct KithPathsAndGuardsTests {
 
     // MARK: - PathGuard
 
-    @Test("PathGuard blocks symlink escapes, dangling symlinks, sibling prefix tricks, and '..' traversal")
-    func pathGuardContainmentSecurity() throws {
+    @Test
+    func `PathGuard blocks symlink escapes, dangling symlinks, sibling prefix tricks, and '..' traversal`() throws {
         let sandbox = try makeSandboxDirectory()
         defer { cleanup(sandbox) }
 
@@ -138,7 +139,7 @@ struct KithPathsAndGuardsTests {
         let danglingSymlink = allowedRoot.appendingPathComponent("dangling_link")
         try fm.createSymbolicLink(
             at: danglingSymlink,
-            withDestinationURL: outsideDir.appendingPathComponent("does_not_exist.txt")
+            withDestinationURL: outsideDir.appendingPathComponent("does_not_exist.txt"),
         )
 
         // 1. Symlink escape must be rejected.
@@ -167,7 +168,7 @@ struct KithPathsAndGuardsTests {
         let validatedFuture = try PathGuard.validateContainedURL(
             futureFile,
             within: allowedRoot,
-            allowNonexistentLeaf: true
+            allowNonexistentLeaf: true,
         )
         #expect(validatedFuture.lastPathComponent == "new-note.json")
 
@@ -176,8 +177,8 @@ struct KithPathsAndGuardsTests {
         }
     }
 
-    @Test("PathGuard assertSafeForDeletion blocks allowedRoot itself, system dirs, and personal directories")
-    func pathGuardDeletionSafety() throws {
+    @Test
+    func `PathGuard assertSafeForDeletion blocks allowedRoot itself, system dirs, and personal directories`() throws {
         let sandbox = try makeSandboxDirectory()
         defer { cleanup(sandbox) }
 
@@ -221,8 +222,9 @@ struct KithPathsAndGuardsTests {
 
     // MARK: - ExternalVolumeGuard
 
-    @Test("ExternalVolumeGuard handles full mount, unplug, tamper, and remount lifecycle without recreating missing root")
-    func externalVolumeFullLifecycle() throws {
+    @Test
+    func `ExternalVolumeGuard handles full mount, unplug, tamper, and remount lifecycle without recreating missing root`(
+    ) throws {
         let sandbox = try makeSandboxDirectory()
         defer { cleanup(sandbox) }
 
@@ -238,7 +240,7 @@ struct KithPathsAndGuardsTests {
         // Local storage (no expected external UUID) evaluates to .localReady.
         let localState = ExternalVolumeGuard.evaluateStorageState(
             modelsRoot: volumeRoot,
-            expectedExternalSentinelUUID: nil
+            expectedExternalSentinelUUID: nil,
         )
         #expect(localState == .localReady(root: volumeRoot.standardizedFileURL))
         #expect(localState.ipcVolumeStatus == .internalStorage)
@@ -249,7 +251,7 @@ struct KithPathsAndGuardsTests {
 
         let readyState = ExternalVolumeGuard.evaluateStorageState(
             modelsRoot: volumeRoot,
-            expectedExternalSentinelUUID: sentinel.uuid
+            expectedExternalSentinelUUID: sentinel.uuid,
         )
         #expect(readyState == .externalReady(root: volumeRoot.standardizedFileURL, sentinelUUID: sentinel.uuid))
         #expect(readyState.ipcVolumeStatus == .mounted(volumeID: sentinel.uuid.uuidString))
@@ -261,14 +263,14 @@ struct KithPathsAndGuardsTests {
 
         let offlineMissingState = ExternalVolumeGuard.evaluateStorageState(
             modelsRoot: volumeRoot,
-            expectedExternalSentinelUUID: sentinel.uuid
+            expectedExternalSentinelUUID: sentinel.uuid,
         )
         #expect(
             offlineMissingState == .externalVolumeOffline(
                 expectedRoot: volumeRoot.standardizedFileURL,
                 expectedUUID: sentinel.uuid,
-                reasonCode: "volume_root_missing"
-            )
+                reasonCode: "volume_root_missing",
+            ),
         )
         #expect(offlineMissingState.ipcVolumeStatus == .offlineReadOnly(expectedVolumeID: sentinel.uuid.uuidString))
         // Crucially: evaluating offline state must NEVER recreate the unmounted directory.
@@ -279,21 +281,21 @@ struct KithPathsAndGuardsTests {
         _ = try ExternalVolumeGuard.initializeExternalVolume(at: volumeRoot)
         let tamperedState = ExternalVolumeGuard.evaluateStorageState(
             modelsRoot: volumeRoot,
-            expectedExternalSentinelUUID: sentinel.uuid
+            expectedExternalSentinelUUID: sentinel.uuid,
         )
         #expect(
             tamperedState == .externalVolumeOffline(
                 expectedRoot: volumeRoot.standardizedFileURL,
                 expectedUUID: sentinel.uuid,
-                reasonCode: "sentinel_uuid_mismatch"
-            )
+                reasonCode: "sentinel_uuid_mismatch",
+            ),
         )
 
         // Restore original sentinel -> automatically recovers to .externalReady.
         try originalSentinelData.write(to: sentinelURL, options: [.atomic])
         let recoveredState = ExternalVolumeGuard.evaluateStorageState(
             modelsRoot: volumeRoot,
-            expectedExternalSentinelUUID: sentinel.uuid
+            expectedExternalSentinelUUID: sentinel.uuid,
         )
         #expect(recoveredState == .externalReady(root: volumeRoot.standardizedFileURL, sentinelUUID: sentinel.uuid))
     }
