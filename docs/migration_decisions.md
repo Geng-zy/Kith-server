@@ -4,7 +4,7 @@
 > **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–2 与 49 批非业务资产已定案，波次 3 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–3 与 49 批非业务资产已定案，波次 4 精读完毕待拍板）。
 
 ---
 
@@ -138,3 +138,34 @@
 - 机器人群内管理角色查询与群管执行（`B028: group-roles.js`）。
 - 其余 13 个非应急 IM 斜杠命令、按天 JSONL 流水与 `receiveOwnerMessage` 正则直通桥（`B023/B024`）。
 - D 类全部 4 项历史债务：6 个纯兼容 re-export 空壳（`B024/B028/B030`）、DSH/MCP 宿主挂载与子智能体残留（`B021–B022/B026–B028/B030`）、QQ/OneBot 硬编码偏科（`B021–B025/B028–B030`）、散落状态 JSON/`AsyncLocalStorage`/上帝文件与空 `catch {}` 吞错（`B022–B025/B028–B030`）。
+
+---
+
+### 波次 3 瘦身定案（IM 通道 `B031–B041`，共 11 批 / 71 文件）
+
+> **核心裁决原则**：全 IM 平台彻底平等、零单平台偏科、聚焦统一 `KithChannels` 底座与真实协议防坑。
+
+#### 1. 保留进 v1.0（全新 Swift 6 原生最优解重实现）
+1. **统一平等底座 `KithChannels` 5 大核心原语**：
+   - **多账号实例化 `ChannelAdapter` 协议与单一强类型能力矩阵**（`B031: index.js, manager.js, registry.js`；`B035: contract.js`）：破除单平台单例限制，改为 `channelInstanceId = (platform, accountId)` 1:1 绑定 `character_id`，声明支持即必有实现，缺能力抛 `FeatureUnavailableError` 优雅降级。
+   - **三大通用传输驱动**（`B032: ws-client.js, webhook-crypto.js`；`B033–B034`；`B037: transport.js`）：WS 长连（动态 URL/Header、世代号、服务端动态心跳、**macOS 休眠时钟跳变探活**与僵尸踢除）、长轮询游标驱动（代次防重入、仅成功/明确丢弃推游标、启动窗防历史风暴）、Webhook 安全网关（1MB `413`、300s 防重放、定长摘要常量时间比对、毫秒级 200 ACK 异步解耦）。
+   - **跨平台共享原语 `ChannelSharedKit`**（`B032: adapter-helpers.js, audio-transcode.js`；`B033–B034`；`B041: qq-file.js`）：单飞 `TokenCache`（提前刷新 + 401/业务过期码主动失效）、双键滑窗去重（`eventId + messageId`）、短期被动回复上下文 `EphemeralReplyContext`、fail-closed 白名单、彻底去 Base64 的 `KithPaths` 临时文件流式 SSRF 媒体管线、魔数嗅探 + 托管 `ffmpeg` 转码降级、平台无关只读文本附件安全读取（白名单/2MB/NUL 嗅探/UTF-8→GB18030/防注入包裹）。
+   - **账号核对门禁、三态错误、GRDB Outbox 与双窗补拉 Inbox**（`B035–B037: inbox.js, outbox.js, transport.js`；`B039–B040: gate-status.js, login.js, lifecycle.js, outbound.js, outbox-*.js`）：登录号核对缓冲（上限 200）与 `wrongAccount` 冻结看门狗防错号代回；`transport`/`uncertain`/`business` 三态错误语义；GRDB 持久化 Outbox（先删后发 At-most-once + 分级 TTL + `beforeSend` 屏障 + 5 重冲刷闸）；Inbox 重启 30s / 断连 120s 双窗限并发补拉。
+   - **线性防 ReDoS 卡片、有界递归转发、分步链路诊断与统一 `QRAuthProvider`**（`B031: forward-format.js`；`B034: wechat-clawbot`；`B035: cards.js, forward.js, diagnose.js`；`B041: quote.js`）。
+2. **v1.0 首批内置 2 个免公网标准平等参考适配器**：
+   - **`OneBot v11 / Milky` 通用适配器**（`B035–B037`）：仅含标准消息收发、引用、转发、撤回、拍一拍、输入态、语音；329 条系统表情严格收口适配器内部，零核心偏科。
+   - **`Telegram Long-Polling` 适配器**（`B034: telegram/index.js`）：免公网 IP、协议规范，与 OneBot 共享同一套 `KithChannels` 底座验证平等性。
+3. **全部 C 类跨平台与各平台协议实机硬坑教训**（纳入后续 `docs/specs/` 工程规范）：
+   - 通用：macOS 休眠 WS 跳变主动探活与 `generation + socket === ws` 防竞态；`uncertain` 绝不重试入队与 Outbox 先删后发；SILK 双魔数头/Ogg `OpusHead`/AMR-NB 8kHz 单声道强制参数；长耗时异步 TOCTOU 复查与按 `message_id` 查引用核对 `self_id`/`chatId` 防串线；Webhook 常量时间比对与 `redirect: 'error'`。
+   - 分平台留档：Telegram 游标推进与 1024 字 caption 拆条/`multipart` 上传；OneBot 合并转发三形态/NapCat `is_add` 差异/`sub_type === 7` 排除/`join_time > 0` 真成员校验/卡片强弱信号优先级；飞书 PBBP2 先 ACK 再异步拉图/双 ID 去重；钉钉动态 Ticket/`sessionWebhook` TTL 与 `*.dingtalk.com` 白名单/Base64 签名；QQBot `READY` 就绪/`msg_seq` 递增/5min 窗/`op=13` 防签名预言机；企微 32B PKCS#7/5s 快返/HTTP 200 JSON 错包检测；微信 `-14` 停轮询与 `context_token`；QZone 实例串行限速/非标 JS 禁 `eval`/分页防截断。
+
+#### 2. 延后至 v1.1
+- **更多官方 IM 渠道适配器**：飞书（PBBP2 WS）、钉钉（Stream）、QQ 官方 Bot（Gateway）、企业微信（公网 HTTPS Webhook）（`B033–B034`）。
+- **第三方/自定义外部桥接（统一走独立 UDS + JSON-RPC 2.0 外部插件）**：微信 ClawBot / iLink 与通用外部 Bridge（`B031: bridge/index.js`；`B034: wechat-clawbot/index.js`）。
+- **QQ 空间与 QQ 专属扩展全量外置为 v1.1 可选 UDS 插件**：QQ 空间日记/浏览图归档/空间社交互动（`B036–B039/B041`）、QQ 群管（`B039`）、好友/加群审批（`B038`，不含白名单变更）、QQ 资料查改（`B040`）、QQ 收藏/市场表情同步（`B041`）、QQ 专属卡片与跨会话代发（`B041`）。
+
+#### 3. 彻底废弃
+- OneBot 裸接口元工具 `qq-api`（110+ 私有动作）与无类型 `call(action, params)` 逃生口（`B031/B040`）。
+- 让 LLM 修改系统白名单的 `qq_whitelist` 工具（属 L3 高敏配置，`B038`）。
+- 企业微信非标自创 WS 中继模式（`B034`）、双轨重复能力常量 `CAPS + L2_CAPS`（`B031/B033/B034`）、适配器私写明文凭据文件 `clawbot-auth.json`（`B034`）。
+- D 类全部 5 项历史债务与旧仓实机协议 Bug：SnowLuma/Docker/`6081`/`ownerQQ`/`botQQ` 单号偏科与 `isLegacyDirectRecord`；全平台 Base64 媒体驻留内存与 `resolveMediaBuffer` 路径穿越漏洞；飞书先处理后 ACK/PBBP2 早退/企微 JSON 当图片/Telegram 漏 SSRF/钉钉 `isInAtList ?? true`/QQBot 丢多附件/微信虚假 `quote` 声明；WS Query 明文 Token、`24×500ms` 轮询重连、同步文件写与空 `catch {}` 吞错；纯兼容空壳与 JS 轮子（`B031–B041`）。
