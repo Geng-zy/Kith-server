@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 1 已合入 main 毕业；Phase 2 细化规格书 02-memory-and-evolution.md 已编写待审阅`
+- **当前阶段**：`Phase 2 / Step 11a 完成（GRDB v7 9 表隔离库、损坏自愈与 NLTokenizer FTS5 实测通过），待推进 Step 11b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
