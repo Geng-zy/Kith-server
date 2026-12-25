@@ -91,17 +91,17 @@
 | B067 | 特性层：表情包、知识库、联网工具与通知（2/2） | 3 | 1,413 | 已定案 |
 | B068 | 特性层：面板与心智/运行环境/备份 HTTP 路由（1/2） | 8 | 1,472 | 已定案 |
 | B069 | 特性层：面板与心智/运行环境/备份 HTTP 路由（2/2） | 5 | 981 | 已定案 |
-| B070 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（1/3） | 9 | 1,340 | 讨论中 |
-| B071 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（2/3） | 9 | 1,592 | 讨论中 |
-| B072 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（3/3） | 4 | 1,426 | 讨论中 |
-| B073 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（1/6） | 6 | 1,481 | 讨论中 |
-| B074 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（2/6） | 4 | 1,719 | 讨论中 |
-| B075 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（3/6） | 5 | 1,816 | 讨论中 |
-| B076 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（4/6） | 6 | 1,835 | 讨论中 |
-| B077 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（5/6） | 5 | 1,922 | 讨论中 |
-| B078 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（6/6） | 4 | 1,284 | 讨论中 |
-| B079 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（1/2） | 6 | 1,464 | 讨论中 |
-| B080 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（2/2） | 4 | 1,025 | 讨论中 |
+| B070 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（1/3） | 9 | 1,340 | 已定案 |
+| B071 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（2/3） | 9 | 1,592 | 已定案 |
+| B072 | 旧版前端契约：类型定义与基础库（仅审功能与 API 契约）（3/3） | 4 | 1,426 | 已定案 |
+| B073 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（1/6） | 6 | 1,481 | 已定案 |
+| B074 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（2/6） | 4 | 1,719 | 已定案 |
+| B075 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（3/6） | 5 | 1,816 | 已定案 |
+| B076 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（4/6） | 6 | 1,835 | 已定案 |
+| B077 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（5/6） | 5 | 1,922 | 已定案 |
+| B078 | 旧版前端页面：功能面盘点（严禁参考 UI 样式）（6/6） | 4 | 1,284 | 已定案 |
+| B079 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（1/2） | 6 | 1,464 | 已定案 |
+| B080 | 旧版前端组件：功能面盘点（严禁参考 UI 样式）（2/2） | 4 | 1,025 | 已定案 |
 | B081 | 旧版前端样式表（依红线严禁参考，仅记录留档） | 6 | 1,481 | 已定案 |
 | B082 | 工程构建、回放与验收脚本（scripts）（1/2） | 6 | 285 | 已定案 |
 | B083 | 工程构建、回放与验收脚本（scripts）（2/2） | 5 | 1,459 | 已定案 |
@@ -632,68 +632,68 @@
 | B069 | `src/features/runtime-fs.js` | 356 | 运行环境盘点与治理的底层文件系统原语： | 已定案 | APFS防逃逸路径护栏与安全清理（留Ping测速/APFS防误删与scanEpoch；弃5套碎片venv与旧面板路由壳） |
 | B069 | `src/features/runtime-inventory.js` | 295 | 统一运行环境盘点与安全治理深模块： | 已定案 | 运行环境盘点缓存清理与卸载（留Ping测速/APFS防误删与scanEpoch；弃5套碎片venv与旧面板路由壳） |
 | B069 | `src/features/runtime-routes.js` | 46 | 运行环境盘点与安全治理 HTTP 路由： | 已定案 | 运行环境盘点清理卸载HTTP路由（留Ping测速/APFS防误删与scanEpoch；弃5套碎片venv与旧面板路由壳） |
-| B070 | `client/README.md` | 14 | client 单文件构建 | 讨论中 | 前端打包契约与宿主外置说明 |
-| B070 | `client/src/index.ts` | 137 | 工程脚本/配置文件（index.ts） | 讨论中 | 面板入口导出与测试句柄聚合 |
-| B070 | `client/src/lib/api.ts` | 62 | 旧版前端辅助库（api.ts） | 讨论中 | JSON请求、专属校验头与中止判定 |
-| B070 | `client/src/lib/cache.ts` | 68 | 旧版前端辅助库（cache.ts） | 讨论中 | 15s主态与30s次级数据TTL缓存 |
-| B070 | `client/src/lib/confirmBus.ts` | 58 | 旧版前端辅助库（confirmBus.ts） | 讨论中 | 单活确认总线、多选与抢占解挂 |
-| B070 | `client/src/lib/extensions.ts` | 148 | 旧版前端辅助库（extensions.ts） | 讨论中 | 扩展ID/配置校验与权限状态表 |
-| B070 | `client/src/lib/format.ts` | 194 | 旧版前端辅助库（format.ts） | 讨论中 | 费用/时间格式化、分节与IME防呆 |
-| B070 | `client/src/lib/localImage.ts` | 337 | 旧版前端辅助库（localImage.ts） | 讨论中 | 本地生图预设、路径/LoRA校验 |
-| B070 | `client/src/lib/navData.tsx` | 322 | 旧版前端辅助库（navData.tsx） | 讨论中 | 功能索引、旧路由兼容与模块门控 |
-| B071 | `client/src/lib/pageModel.ts` | 53 | 旧版前端辅助库（pageModel.ts） | 讨论中 | 路由派生与按域键脏状态判定 |
-| B071 | `client/src/lib/platforms.ts` | 298 | 旧版前端辅助库（platforms.ts） | 讨论中 | 8平台目录、接入判定与清密补丁 |
-| B071 | `client/src/lib/primitives.ts` | 37 | 延迟获取 DSH UI primitives：不能在模块求值期直接 require，否则旧宿主缺 primitives 时 | 讨论中 | 宿主能力延迟解析与系统探测 |
-| B071 | `client/src/lib/runtimeEnv.ts` | 53 | 将磁盘字节数格式化为人类可读文本（0 B / 512 B / 12.4 KB / 34.2 MB / 5.62 GB）。 | 讨论中 | 磁盘字节、依赖摘要与环境状态 |
-| B071 | `client/src/lib/tabContent.ts` | 120 | 旧版前端辅助库（tabContent.ts） | 讨论中 | 页面路由表与各域配置键映射 |
-| B071 | `client/src/lib/toastBus.ts` | 39 | 旧版前端辅助库（toastBus.ts） | 讨论中 | 单活提示总线与3.2s定时回收 |
-| B071 | `client/src/lib/usePolling.ts` | 47 | 旧版前端辅助库（usePolling.ts） | 讨论中 | 防重入、可自停与Abort轮询器 |
-| B071 | `client/src/lib/useStyle.ts` | 17 | 旧版前端辅助库（useStyle.ts） | 讨论中 | 宿主环境样式注入生命周期 |
-| B071 | `client/src/types/api.ts` | 928 | 旧版前端 TypeScript 接口契约（api.ts） | 讨论中 | 全量接口响应DTO与错误消息提取 |
-| B072 | `client/src/types/config.ts` | 584 | 旧版前端 TypeScript 接口契约（config.ts） | 讨论中 | 全域/平台/媒体配置模型定义 |
-| B072 | `client/src/types/index.ts` | 4 | 旧版前端 TypeScript 接口契约（index.ts） | 讨论中 | 类型定义统一出口 |
-| B072 | `client/src/types/mind.ts` | 619 | 旧版前端 TypeScript 接口契约（mind.ts） | 讨论中 | 心智/人格/记忆/关系响应DTO |
-| B072 | `client/src/types/panel.ts` | 219 | 旧版前端 TypeScript 接口契约（panel.ts） | 讨论中 | 面板状态、通道能力与会话DTO |
-| B073 | `client/src/pages/About.tsx` | 163 | 旧版 Web 控制台页面模块（About，仅核对功能面） | 讨论中 | 版本更新镜像检查与一键升级 |
-| B073 | `client/src/pages/Access.tsx` | 283 | 旧版 Web 控制台页面模块（Access，仅核对功能面） | 讨论中 | 白名单/画图/本机工具与资料权限 |
-| B073 | `client/src/pages/Asr.tsx` | 94 | 旧版 Web 控制台页面模块（Asr，仅核对功能面） | 讨论中 | 语音识别分级策略与实测 |
-| B073 | `client/src/pages/Backup.tsx` | 420 | 旧版 Web 控制台页面模块（Backup，仅核对功能面） | 讨论中 | 本地云端备份恢复与心智重置 |
-| B073 | `client/src/pages/Bili.tsx` | 268 | 旧版 Web 控制台页面模块（Bili，仅核对功能面） | 讨论中 | B站扫码风控策略与相册(已搁置) |
-| B073 | `client/src/pages/Diary.tsx` | 253 | 旧版 Web 控制台页面模块（Diary，仅核对功能面） | 讨论中 | 空间日记定时预览与互动(v1.1) |
-| B074 | `client/src/pages/Extensions.tsx` | 723 | 旧版 Web 控制台页面模块（Extensions，仅核对功能面） | 讨论中 | 扩展TOFU信任安全模式与配置 |
-| B074 | `client/src/pages/Group.tsx` | 462 | 旧版 Web 控制台页面模块（Group，仅核对功能面） | 讨论中 | 群唤醒秘书闸去人机味与过滤 |
-| B074 | `client/src/pages/HubPages.tsx` | 277 | 旧版 Web 控制台页面模块（HubPages，仅核对功能面） | 讨论中 | 能力分区路由聚合与子页记忆 |
-| B074 | `client/src/pages/Identity.tsx` | 257 | 旧版 Web 控制台页面模块（Identity，仅核对功能面） | 讨论中 | 19项性格基线与自我版本回退 |
-| B075 | `client/src/pages/ImageGen.tsx` | 924 | 旧版 Web 控制台页面模块（ImageGen，仅核对功能面） | 讨论中 | 多端生图本地部署形象与画作 |
-| B075 | `client/src/pages/KithPage.tsx` | 496 | 旧版 Web 控制台页面模块（KithPage，仅核对功能面） | 讨论中 | 主控轮询脏检保存与更新缓存 |
-| B075 | `client/src/pages/Knowledge.tsx` | 247 | 旧版 Web 控制台页面模块（Knowledge，仅核对功能面） | 讨论中 | 知识库检索分片阅读导入(v1.1) |
-| B075 | `client/src/pages/LocalApi.tsx` | 78 | 旧版 Web 控制台页面模块（LocalApi，仅核对功能面） | 讨论中 | FFmpeg多源探测与托管安装 |
-| B075 | `client/src/pages/Logs.tsx` | 71 | 旧版 Web 控制台页面模块（Logs，仅核对功能面） | 讨论中 | 日志级别模块过滤与自动轮询 |
-| B076 | `client/src/pages/MindInner.tsx` | 367 | 旧版 Web 控制台页面模块（MindInner，仅核对功能面） | 讨论中 | 本地小模型、念头日志与权限审批 |
-| B076 | `client/src/pages/MindNow.tsx` | 156 | 旧版 Web 控制台页面模块（MindNow，仅核对功能面） | 讨论中 | 身心情绪状态、作息控制与投喂 |
-| B076 | `client/src/pages/MindPeople.tsx` | 542 | 旧版 Web 控制台页面模块（MindPeople，仅核对功能面） | 讨论中 | 关系管理、跨平台绑定与遗忘恢复 |
-| B076 | `client/src/pages/MindSettings.tsx` | 212 | 旧版 Web 控制台页面模块（MindSettings，仅核对功能面） | 讨论中 | 心智参数检索、范围校验与重置 |
-| B076 | `client/src/pages/Model.tsx` | 222 | 旧版 Web 控制台页面模块（Model，仅核对功能面） | 讨论中 | 模型路由、长会话压缩与峰谷模式 |
-| B076 | `client/src/pages/Mood.tsx` | 336 | 旧版 Web 控制台页面模块（Mood，仅核对功能面） | 讨论中 | 记忆管理、隐私分享与向量精排 |
-| B077 | `client/src/pages/Overview.tsx` | 439 | 旧版 Web 控制台页面模块（Overview，仅核对功能面） | 讨论中 | 运行概览、用量明细与调试对话 |
-| B077 | `client/src/pages/Platforms.tsx` | 543 | 旧版 Web 控制台页面模块（Platforms，仅核对功能面） | 讨论中 | 平台增删、能力矩阵与断线告警 |
-| B077 | `client/src/pages/RuntimeEnv.tsx` | 412 | 旧版 Web 控制台页面模块（RuntimeEnv，仅核对功能面） | 讨论中 | 底座盘点、环境卸修与缓存清理 |
-| B077 | `client/src/pages/Security.tsx` | 182 | 旧版 Web 控制台页面模块（Security，仅核对功能面） | 讨论中 | 危险命令确认、SSRF与联网反代 |
-| B077 | `client/src/pages/Song.tsx` | 346 | 旧版 Web 控制台页面模块（Song，仅核对功能面） | 讨论中 | RVC翻唱安装、音色导入与试唱 |
-| B078 | `client/src/pages/Stickers.tsx` | 409 | 旧版 Web 控制台页面模块（Stickers，仅核对功能面） | 讨论中 | 表情库、AI补标与偷/贴表情 |
-| B078 | `client/src/pages/Video.tsx` | 254 | 旧版 Web 控制台页面模块（Video，仅核对功能面） | 讨论中 | 远程生视频、计费确认与理解缓存 |
-| B078 | `client/src/pages/Voice.tsx` | 437 | 旧版 Web 控制台页面模块（Voice，仅核对功能面） | 讨论中 | 多引擎TTS、密钥池与语音试听 |
-| B078 | `client/src/pages/Wizard.tsx` | 184 | 旧版 Web 控制台页面模块（Wizard，仅核对功能面） | 讨论中 | 四步冷启动、号码核验与试运行 |
-| B079 | `client/src/components/FormKit.tsx` | 183 | 旧版 Web 控制台交互组件（FormKit，仅核对功能面） | 讨论中 | 表单字段绑定、密钥占位与模型拉取 |
-| B079 | `client/src/components/LogsView.tsx` | 58 | 旧版 Web 控制台交互组件（LogsView，仅核对功能面） | 讨论中 | 最近日志按需轮询与条目去重键 |
-| B079 | `client/src/components/MindVersions.tsx` | 110 | 旧版 Web 控制台交互组件（MindVersions，仅核对功能面） | 讨论中 | 心智版本分页、对比、标记与清理 |
-| B079 | `client/src/components/Navigation.tsx` | 357 | 旧版 Web 控制台交互组件（Navigation，仅核对功能面） | 讨论中 | 功能全局检索与运行模式总控 |
-| B079 | `client/src/components/PersonaEditor.tsx` | 332 | 旧版 Web 控制台交互组件（PersonaEditor，仅核对功能面） | 讨论中 | 人格分节编辑、草稿恢复与AI润色 |
-| B079 | `client/src/components/PlatformForms.tsx` | 424 | 旧版 Web 控制台交互组件（PlatformForms，仅核对功能面） | 讨论中 | 多平台凭证配置与未接入平台筛选 |
-| B080 | `client/src/components/Primitives.tsx` | 663 | 旧版 Web 控制台交互组件（Primitives，仅核对功能面） | 讨论中 | 异步防重、号码过滤与全局确认 |
-| B080 | `client/src/components/QrLoginCard.tsx` | 193 | 旧版 Web 控制台交互组件（QrLoginCard，仅核对功能面） | 讨论中 | 扫码会话发起、轮询取消与登出 |
-| B080 | `client/src/components/StateViews.tsx` | 157 | 旧版 Web 控制台交互组件（StateViews，仅核对功能面） | 讨论中 | 异常降级、诊断复制与模块关停 |
-| B080 | `client/src/components/WhaleIcon.tsx` | 12 | 旧版 Web 控制台交互组件（WhaleIcon，仅核对功能面） | 讨论中 | 品牌静态标识（无业务逻辑） |
+| B070 | `client/README.md` | 14 | client 单文件构建 | 已定案 | 前端打包契约与宿主外置说明（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/index.ts` | 137 | 工程脚本/配置文件（index.ts） | 已定案 | 面板入口导出与测试句柄聚合（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/api.ts` | 62 | 旧版前端辅助库（api.ts） | 已定案 | JSON请求、专属校验头与中止判定（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/cache.ts` | 68 | 旧版前端辅助库（cache.ts） | 已定案 | 15s主态与30s次级数据TTL缓存（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/confirmBus.ts` | 58 | 旧版前端辅助库（confirmBus.ts） | 已定案 | 单活确认总线、多选与抢占解挂（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/extensions.ts` | 148 | 旧版前端辅助库（extensions.ts） | 已定案 | 扩展ID/配置校验与权限状态表（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/format.ts` | 194 | 旧版前端辅助库（format.ts） | 已定案 | 费用/时间格式化、分节与IME防呆（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/localImage.ts` | 337 | 旧版前端辅助库（localImage.ts） | 已定案 | 本地生图预设、路径/LoRA校验（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B070 | `client/src/lib/navData.tsx` | 322 | 旧版前端辅助库（navData.tsx） | 已定案 | 功能索引、旧路由兼容与模块门控（留IME拦截/单活确认/清零宽/4位小数；弃DSH与React前端） |
+| B071 | `client/src/lib/pageModel.ts` | 53 | 旧版前端辅助库（pageModel.ts） | 已定案 | 路由派生与按域键脏状态判定（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/platforms.ts` | 298 | 旧版前端辅助库（platforms.ts） | 已定案 | 8平台目录、接入判定与清密补丁（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/primitives.ts` | 37 | 延迟获取 DSH UI primitives：不能在模块求值期直接 require，否则旧宿主缺 primitives 时 | 已定案 | 宿主能力延迟解析与系统探测（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/runtimeEnv.ts` | 53 | 将磁盘字节数格式化为人类可读文本（0 B / 512 B / 12.4 KB / 34.2 MB / 5.62 GB）。 | 已定案 | 磁盘字节、依赖摘要与环境状态（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/tabContent.ts` | 120 | 旧版前端辅助库（tabContent.ts） | 已定案 | 页面路由表与各域配置键映射（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/toastBus.ts` | 39 | 旧版前端辅助库（toastBus.ts） | 已定案 | 单活提示总线与3.2s定时回收（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/usePolling.ts` | 47 | 旧版前端辅助库（usePolling.ts） | 已定案 | 防重入、可自停与Abort轮询器（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/lib/useStyle.ts` | 17 | 旧版前端辅助库（useStyle.ts） | 已定案 | 宿主环境样式注入生命周期（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B071 | `client/src/types/api.ts` | 928 | 旧版前端 TypeScript 接口契约（api.ts） | 已定案 | 全量接口响应DTO与错误消息提取（留防重入轮询/null清密/脏态域键；弃DSH基元与18条旧路由） |
+| B072 | `client/src/types/config.ts` | 584 | 旧版前端 TypeScript 接口契约（config.ts） | 已定案 | 全域/平台/媒体配置模型定义（纯后端DTO镜像已全量覆盖；弃旧前端TS类型文件） |
+| B072 | `client/src/types/index.ts` | 4 | 旧版前端 TypeScript 接口契约（index.ts） | 已定案 | 类型定义统一出口（纯后端DTO镜像已全量覆盖；弃旧前端TS类型文件） |
+| B072 | `client/src/types/mind.ts` | 619 | 旧版前端 TypeScript 接口契约（mind.ts） | 已定案 | 心智/人格/记忆/关系响应DTO（纯后端DTO镜像已全量覆盖；弃旧前端TS类型文件） |
+| B072 | `client/src/types/panel.ts` | 219 | 旧版前端 TypeScript 接口契约（panel.ts） | 已定案 | 面板状态、通道能力与会话DTO（纯后端DTO镜像已全量覆盖；弃旧前端TS类型文件） |
+| B073 | `client/src/pages/About.tsx` | 163 | 旧版 Web 控制台页面模块（About，仅核对功能面） | 已定案 | 版本更新镜像检查与一键升级（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B073 | `client/src/pages/Access.tsx` | 283 | 旧版 Web 控制台页面模块（Access，仅核对功能面） | 已定案 | 白名单/画图/本机工具与资料权限（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B073 | `client/src/pages/Asr.tsx` | 94 | 旧版 Web 控制台页面模块（Asr，仅核对功能面） | 已定案 | 语音识别分级策略与实测（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B073 | `client/src/pages/Backup.tsx` | 420 | 旧版 Web 控制台页面模块（Backup，仅核对功能面） | 已定案 | 本地云端备份恢复与心智重置（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B073 | `client/src/pages/Bili.tsx` | 268 | 旧版 Web 控制台页面模块（Bili，仅核对功能面） | 已定案 | B站扫码风控策略与相册(已搁置)（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B073 | `client/src/pages/Diary.tsx` | 253 | 旧版 Web 控制台页面模块（Diary，仅核对功能面） | 已定案 | 空间日记定时预览与互动(v1.1)（留更新版本绑定/pending取消/确认防呆；Bili搁置，弃DSH页） |
+| B074 | `client/src/pages/Extensions.tsx` | 723 | 旧版 Web 控制台页面模块（Extensions，仅核对功能面） | 已定案 | 扩展TOFU信任安全模式与配置（留防加主人屏蔽/单入口同步；弃QQ前缀与723行上帝页） |
+| B074 | `client/src/pages/Group.tsx` | 462 | 旧版 Web 控制台页面模块（Group，仅核对功能面） | 已定案 | 群唤醒秘书闸去人机味与过滤（留防加主人屏蔽/单入口同步；弃QQ前缀与723行上帝页） |
+| B074 | `client/src/pages/HubPages.tsx` | 277 | 旧版 Web 控制台页面模块（HubPages，仅核对功能面） | 已定案 | 能力分区路由聚合与子页记忆（留防加主人屏蔽/单入口同步；弃QQ前缀与723行上帝页） |
+| B074 | `client/src/pages/Identity.tsx` | 257 | 旧版 Web 控制台页面模块（Identity，仅核对功能面） | 已定案 | 19项性格基线与自我版本回退（留防加主人屏蔽/单入口同步；弃QQ前缀与723行上帝页） |
+| B075 | `client/src/pages/ImageGen.tsx` | 924 | 旧版 Web 控制台页面模块（ImageGen，仅核对功能面） | 已定案 | 多端生图本地部署形象与画作（留⌘S写锁防覆盖/部署前自动保存/补日志搜索导出；弃924行页） |
+| B075 | `client/src/pages/KithPage.tsx` | 496 | 旧版 Web 控制台页面模块（KithPage，仅核对功能面） | 已定案 | 主控轮询脏检保存与更新缓存（留⌘S写锁防覆盖/部署前自动保存/补日志搜索导出；弃924行页） |
+| B075 | `client/src/pages/Knowledge.tsx` | 247 | 旧版 Web 控制台页面模块（Knowledge，仅核对功能面） | 已定案 | 知识库检索分片阅读导入(v1.1)（留⌘S写锁防覆盖/部署前自动保存/补日志搜索导出；弃924行页） |
+| B075 | `client/src/pages/LocalApi.tsx` | 78 | 旧版 Web 控制台页面模块（LocalApi，仅核对功能面） | 已定案 | FFmpeg多源探测与托管安装（留⌘S写锁防覆盖/部署前自动保存/补日志搜索导出；弃924行页） |
+| B075 | `client/src/pages/Logs.tsx` | 71 | 旧版 Web 控制台页面模块（Logs，仅核对功能面） | 已定案 | 日志级别模块过滤与自动轮询（留⌘S写锁防覆盖/部署前自动保存/补日志搜索导出；弃924行页） |
+| B076 | `client/src/pages/MindInner.tsx` | 367 | 旧版 Web 控制台页面模块（MindInner，仅核对功能面） | 已定案 | 本地小模型、念头日志与权限审批（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B076 | `client/src/pages/MindNow.tsx` | 156 | 旧版 Web 控制台页面模块（MindNow，仅核对功能面） | 已定案 | 身心情绪状态、作息控制与投喂（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B076 | `client/src/pages/MindPeople.tsx` | 542 | 旧版 Web 控制台页面模块（MindPeople，仅核对功能面） | 已定案 | 关系管理、跨平台绑定与遗忘恢复（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B076 | `client/src/pages/MindSettings.tsx` | 212 | 旧版 Web 控制台页面模块（MindSettings，仅核对功能面） | 已定案 | 心智参数检索、范围校验与重置（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B076 | `client/src/pages/Model.tsx` | 222 | 旧版 Web 控制台页面模块（Model，仅核对功能面） | 已定案 | 模型路由、长会话压缩与峰谷模式（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B076 | `client/src/pages/Mood.tsx` | 336 | 旧版 Web 控制台页面模块（Mood，仅核对功能面） | 已定案 | 记忆管理、隐私分享与向量精排（修取消确认未return与keepRatio交叉校验；弃React心智页） |
+| B077 | `client/src/pages/Overview.tsx` | 439 | 旧版 Web 控制台页面模块（Overview，仅核对功能面） | 已定案 | 运行概览、用量明细与调试对话（留无痕取消与明示留记忆/busy禁操作；弃DSH与单平台页） |
+| B077 | `client/src/pages/Platforms.tsx` | 543 | 旧版 Web 控制台页面模块（Platforms，仅核对功能面） | 已定案 | 平台增删、能力矩阵与断线告警（留无痕取消与明示留记忆/busy禁操作；弃DSH与单平台页） |
+| B077 | `client/src/pages/RuntimeEnv.tsx` | 412 | 旧版 Web 控制台页面模块（RuntimeEnv，仅核对功能面） | 已定案 | 底座盘点、环境卸修与缓存清理（留无痕取消与明示留记忆/busy禁操作；弃DSH与单平台页） |
+| B077 | `client/src/pages/Security.tsx` | 182 | 旧版 Web 控制台页面模块（Security，仅核对功能面） | 已定案 | 危险命令确认、SSRF与联网反代（留无痕取消与明示留记忆/busy禁操作；弃DSH与单平台页） |
+| B077 | `client/src/pages/Song.tsx` | 346 | 旧版 Web 控制台页面模块（Song，仅核对功能面） | 已定案 | RVC翻唱安装、音色导入与试唱（留无痕取消与明示留记忆/busy禁操作；弃DSH与单平台页） |
+| B078 | `client/src/pages/Stickers.tsx` | 409 | 旧版 Web 控制台页面模块（Stickers，仅核对功能面） | 已定案 | 表情库、AI补标与偷/贴表情（留向导恢复入口与号互斥/修自测改dryRun Bug；弃生视频页） |
+| B078 | `client/src/pages/Video.tsx` | 254 | 旧版 Web 控制台页面模块（Video，仅核对功能面） | 已定案 | 远程生视频、计费确认与理解缓存（留向导恢复入口与号互斥/修自测改dryRun Bug；弃生视频页） |
+| B078 | `client/src/pages/Voice.tsx` | 437 | 旧版 Web 控制台页面模块（Voice，仅核对功能面） | 已定案 | 多引擎TTS、密钥池与语音试听（留向导恢复入口与号互斥/修自测改dryRun Bug；弃生视频页） |
+| B078 | `client/src/pages/Wizard.tsx` | 184 | 旧版 Web 控制台页面模块（Wizard，仅核对功能面） | 已定案 | 四步冷启动、号码核验与试运行（留向导恢复入口与号互斥/修自测改dryRun Bug；弃生视频页） |
+| B079 | `client/src/components/FormKit.tsx` | 183 | 旧版 Web 控制台交互组件（FormKit，仅核对功能面） | 已定案 | 表单字段绑定、密钥占位与模型拉取（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B079 | `client/src/components/LogsView.tsx` | 58 | 旧版 Web 控制台交互组件（LogsView，仅核对功能面） | 已定案 | 最近日志按需轮询与条目去重键（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B079 | `client/src/components/MindVersions.tsx` | 110 | 旧版 Web 控制台交互组件（MindVersions，仅核对功能面） | 已定案 | 心智版本分页、对比、标记与清理（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B079 | `client/src/components/Navigation.tsx` | 357 | 旧版 Web 控制台交互组件（Navigation，仅核对功能面） | 已定案 | 功能全局检索与运行模式总控（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B079 | `client/src/components/PersonaEditor.tsx` | 332 | 旧版 Web 控制台交互组件（PersonaEditor，仅核对功能面） | 已定案 | 人格分节编辑、草稿恢复与AI润色（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B079 | `client/src/components/PlatformForms.tsx` | 424 | 旧版 Web 控制台交互组件（PlatformForms，仅核对功能面） | 已定案 | 多平台凭证配置与未接入平台筛选（留显式三态密钥/分节保护与未决润色拦截/hasMore与seqId；弃React组件） |
+| B080 | `client/src/components/Primitives.tsx` | 663 | 旧版 Web 控制台交互组件（Primitives，仅核对功能面） | 已定案 | 异步防重、号码过滤与全局确认（留单通道扫码状态机与崩溃复位首页；弃DSH 0.2.2-rc.3门禁） |
+| B080 | `client/src/components/QrLoginCard.tsx` | 193 | 旧版 Web 控制台交互组件（QrLoginCard，仅核对功能面） | 已定案 | 扫码会话发起、轮询取消与登出（留单通道扫码状态机与崩溃复位首页；弃DSH 0.2.2-rc.3门禁） |
+| B080 | `client/src/components/StateViews.tsx` | 157 | 旧版 Web 控制台交互组件（StateViews，仅核对功能面） | 已定案 | 异常降级、诊断复制与模块关停（留单通道扫码状态机与崩溃复位首页；弃DSH 0.2.2-rc.3门禁） |
+| B080 | `client/src/components/WhaleIcon.tsx` | 12 | 旧版 Web 控制台交互组件（WhaleIcon，仅核对功能面） | 已定案 | 品牌静态标识（无业务逻辑）（留单通道扫码状态机与崩溃复位首页；弃DSH 0.2.2-rc.3门禁） |
 | B081 | `client/src/styles/browser-ui.css` | 13 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
 | B081 | `client/src/styles/components.css` | 494 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
 | B081 | `client/src/styles/index.css` | 5 | 旧版前端样式表（严禁参考 UI 样式） | 已定案 | 依红线跳过（旧版 CSS 样式表，严禁参考） |
