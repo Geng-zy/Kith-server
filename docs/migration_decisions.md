@@ -1,9 +1,10 @@
 # 原仓功能迁移决策台账（Migration Decisions）
 
-> **最高原则**：仅提取功能清单，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
+> **最高统筹原则**：**脱离旧仓碎片、立足 macOS 终版架构、联网查最新正式版最优解、以全局系统合理性与高内聚为最高准则，绝不逐条堆补丁。**
+> **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1 与 49 批非业务资产已定案，波次 2 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–2 与 49 批非业务资产已定案，波次 3 精读完毕待拍板）。
 
 ---
 
@@ -99,3 +100,41 @@
   5. Anthropic / Claude 残留条目（旧价目表与旧协议标签硬编码，绝对红线，`B016–B017`）；
   6. 随仓 ONNX/WASM 权重、`CC BY-NC-SA` 默认头像、Python MLX/`edge-tts` venv、GPL `Rubber Band CLI`、BreezeBlue 模拟登录与非公开 Codex 端点（`B001`、`B009`、`B014`）；
   7. Gitee 95MB 分卷强推、旧版配置别名迁移补丁（`snowluma`/`freeWill`/QQ 纯数字硬编码/`win32`）、手写 ZIP32/QR-SVG/线性插值 WAV/JSON 全量账本与旧目录软链迁移（`B009–B012`、`B014–B016`）。
+
+---
+
+### 波次 2 瘦身定案（对话中枢 `B021–B030`，共 10 批 / 79 文件）
+
+> **核心裁决原则**：立足 macOS 终版统一架构与高内聚原则，零新 UI 负担，全 IM 平台平等零偏科。
+
+#### 1. 保留进 v1.0（融入统一架构原生重实现，零新 UI 负担）
+1. **投递期插话即刻中止与后台互斥锁**（`B021: deliver-turn.js`；`B022: hub-runtime.js`；`B023: attention.js`；`B030: turn-helpers.js`）：多气泡慢发期收到用户新消息立即 `interruptDelivery` 取消剩余旧气泡；定时随访/主动消息发送前须过 `turnSendLocks` 互斥锁，防插队打散多条回复。
+2. **三层确定性自愈状态机与后台轮次单飞退避**（`B026: run-system-turn.js`；`B030: turn-state.js`）：整轮空回无工具补问 1 次、审校判泄密 ≤20s 无工具重写、超时卡死取消后纯文本恢复或轮换会话重试；后台系统轮次单飞互斥 + 指数退避（`[2,5,15,30,60,120]min`）+ 关机快退。
+3. **结构层文本守卫与代码块全链路保护**（`B021: hub-pure.js`；`B024: output-guard.js, reply.js, reply-style.js`；`B025: send-text.js`）：含工具调用块的过程旁白直接置空；代码块全程占位保护（防洗 Markdown、防 TTS 念代码、防误展开 `@Decorator`）；连续短串重复 ≥6 次（豁免 base64）复读熔断；用户要求原样复述时豁免口语清洗；洗空强回退原文绝不吞消息。
+4. **跨受众隐私版本隔离与撤回原文纯内存即焚**（`B022: hub-runtime.js`；`B023: notify-events.js, on-message.js`；`B024: privacy-cleaning.js`；`B025: send-segments.js, send-voice.js`；`B029: recall-cache.js`）：非主人出站前校验 `audienceRevision` 与私密 10-gram/口令，触密拦截并轮换上下文；重连 outbox 重放复检隐私版本；撤回原文纯内存单次消费即焚、持久化日志绝不落盘。
+5. **会话级工具白名单闸门与按轮次全员主人动态开合**（`B027: session-ownership.js`；`B029: privileged-tools.js`；`B030: tool-scope.js`）：工具表未知默认空集全关（fail-closed）；群聊防抖合批一旦混入非主人即收紧高敏工具，且执行入口二次核验发言人。
+6. **结构化拆条、合批引用、平台无关真 `@` 与锚点降级**（`B021: deliver-turn.js`；`B023: attention.js`；`B024: reply.js`；`B025: send-text.js`；`B028: mentions.js`）：拆条保持代码块与列表块完整、单轮文本 ≤5 泡、群聊保末尾媒体压缩 ≤3 条与拟真打字节奏；私聊合批编号引用；按群名片最长前缀展开真 `@`（重名不乱 `@`）；过期引用/`@` 锚点确败时剥离重发正文。
+7. **出站输入态心跳、显式求语音兜底与应急口令保护**（`B021: deliver-turn.js`；`B023: typing-indicator.js, commands.js`；`B024: reply.js`）：按 `ChannelCaps.typing` 每 15s 续约输入态（6min 硬顶）；识别显式求语音（排除否定词）自动兜底短口语气泡转语音；`/暂停 <分钟>` 持久化到期且 4 个内置应急口令绝对优先防插件劫持。
+8. **上下文连贯隐形细节**（`B023: on-message.js`；`B024: reply-journal.js`；`B028: context-notes.js, group-context.js, history-seed.js`）：一次性“读后即删”事件与异处代发备注；新会话/重启首轮经隐私过滤的历史接续；本号手动发言回声入群上下文防串戏；看图纠错 5 分钟窗口自动回捞唯一原图。
+9. **多模态与运行态保底**（`B022: hub-runtime.js`；`B025: file-policy.js, send-file.js`；`B026: model-target.js`；`B028: images.js, image-admission.js`）：动图多帧提示防误判静图；多图超限降级保首图（全败退文字）；`reasoningEffort` 按目标模型能力收敛防 400；常驻缓存全有界 LRU 防 24/7 泄漏；非主人本机文件外泄白名单与文件名出站清洗。
+10. **全部 5 组 C 类实战防坑细则**（纳入后续 `docs/specs/` 工程约束）：
+    - 回合并发 Epoch Token 校验 + `pending*` 双缓冲防元数据踩踏 + `st.text` 含空串覆盖防误发过渡语 + 调工具即清重试 + `flushing` 仅锁装配临界区 + 权限指纹不变保护 Prompt Cache。
+    - 出站严格顺序（先洗工具/提示词复读 → 再剥模型特殊 Token → 先识列表块再剥 Markdown → 最后解析 `@mention`/表情段）+ 插件改写二次重洗 + TTS 合成前完成隐私校验 + 异步返回复检 `audienceRevision` + `definiteFailure` 与 `uncertain` 严格分流禁重发。
+    - 群聊用 `fed` 标记切新旧（非时间戳）+ 昵称与正文逐行 `\n│ ` 防伪造 + 伪造系统卡片降权 + `withoutImageBlocks` 同步删除前置图片来源标记防看图幻觉 + 识图代理透传来源/防自环/禁执行图内指令 + 合并转发按 `forwardRefKey` 去重懒展开。
+    - 引用缓存键 `chatId|replyId` + 绝对时间戳与历史声明；撤回缓存纯内存分桶 + `seq` 防误删；重连 `recovered` 跳命令；内容拒收撤回 `lastInputMessageId` 防毒化；头衔过滤出错保守拦截 5s；`[沉默]` 立即清参与态。
+    - 防抖 `maxSec` 硬顶与 `typing` 顺延上限 6s；退避期回灌 `pending`；文件白名单先 `resolvingSymlinksInPath` 防软链逃逸；插件身份由宿主注入；`dispose()` 按确定性顺序清理释放。
+
+#### 2. 延后至 v1.1
+- 跨聊天「单一注意力」全局排队与插队（`B023: attention.js`）。
+- 群聊便宜模型「秘书闸」（`B023: attention.js`）。
+- 推理中实时 `steer` 热插话注入（`B021: hub-push.js`；`B023: attention.js`）。
+- 多步工具中途抢先吐泡（`everyStep`/`takeInterim`）、思考区捞稿（`rescueFromThinking`）与 `⟦REPLY⟧` 外框重写回路（`B024: output-guard.js`；`B027: session-events.js`；`B029: steps.js`）。
+- 近 6 轮句首防复读 LRU 追踪与 `beforeTurn` 动态自动提档思考深度（`B021: hub-push.js`；`B024: humanize-rules.js`）。
+- 大文件回环临时 HTTP 下载中继（`B025: file-relay.js, send-file.js`）。
+
+#### 3. 彻底废弃
+- 进程内 JS 回调钩子链（`hooks.*`，`B021/B023`）。
+- 虚拟宠物式装死拒回与饥饿播报（`dislikeSilence`、`mind.gate` 睡眠拒回、`replyFeed`、`HUNGER_REPORT`，`B023/B024`）。
+- 机器人群内管理角色查询与群管执行（`B028: group-roles.js`）。
+- 其余 13 个非应急 IM 斜杠命令、按天 JSONL 流水与 `receiveOwnerMessage` 正则直通桥（`B023/B024`）。
+- D 类全部 4 项历史债务：6 个纯兼容 re-export 空壳（`B024/B028/B030`）、DSH/MCP 宿主挂载与子智能体残留（`B021–B022/B026–B028/B030`）、QQ/OneBot 硬编码偏科（`B021–B025/B028–B030`）、散落状态 JSON/`AsyncLocalStorage`/上帝文件与空 `catch {}` 吞错（`B022–B025/B028–B030`）。

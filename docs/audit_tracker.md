@@ -42,27 +42,27 @@
 | B018 | 宿主适配与生命周期（host）（1/2） | 9 | 1,895 | 已定案 |
 | B019 | 宿主适配与生命周期（host）（2/2） | 10 | 1,186 | 已定案 |
 | B020 | 用户扩展引擎（extensions） | 4 | 1,111 | 已定案 |
-| B021 | 对话中枢：Hub 组合与运行时控制（1/2） | 5 | 1,116 | 讨论中 |
-| B022 | 对话中枢：Hub 组合与运行时控制（2/2） | 2 | 1,103 | 讨论中 |
-| B023 | 对话中枢：入站门禁、命令与注意力 | 8 | 1,499 | 讨论中 |
-| B024 | 对话中枢：去人机味与回复风格/流水 | 10 | 1,302 | 讨论中 |
-| B025 | 对话中枢：出站投递与文件/媒体发送 | 9 | 721 | 讨论中 |
-| B026 | 对话中枢：会话挂载、恢复与子任务调度（1/2） | 10 | 1,071 | 讨论中 |
-| B027 | 对话中枢：会话挂载、恢复与子任务调度（2/2） | 6 | 806 | 讨论中 |
-| B028 | 对话中枢：群聊上下文、引用与视觉记忆辅助（1/3） | 10 | 789 | 讨论中 |
-| B029 | 对话中枢：群聊上下文、引用与视觉记忆辅助（2/3） | 10 | 804 | 讨论中 |
-| B030 | 对话中枢：群聊上下文、引用与视觉记忆辅助（3/3） | 9 | 1,100 | 讨论中 |
-| B031 | IM 通道：通用桥接与共享原语（1/2） | 7 | 1,085 | 未读 |
-| B032 | IM 通道：通用桥接与共享原语（2/2） | 4 | 1,056 | 未读 |
-| B033 | IM 通道：多平台适配器（Telegram/飞书/钉钉/企微/微信/QQBot）（1/2） | 4 | 1,626 | 未读 |
-| B034 | IM 通道：多平台适配器（Telegram/飞书/钉钉/企微/微信/QQBot）（2/2） | 3 | 1,338 | 未读 |
-| B035 | IM 通道：QQ 核心传输、收发与空间解析（1/3） | 9 | 1,408 | 未读 |
-| B036 | IM 通道：QQ 核心传输、收发与空间解析（2/3） | 5 | 1,380 | 未读 |
-| B037 | IM 通道：QQ 核心传输、收发与空间解析（3/3） | 3 | 648 | 未读 |
-| B038 | IM 通道：QQ 功能特性子模块（1/4） | 10 | 1,034 | 未读 |
-| B039 | IM 通道：QQ 功能特性子模块（2/4） | 10 | 908 | 未读 |
-| B040 | IM 通道：QQ 功能特性子模块（3/4） | 10 | 1,171 | 未读 |
-| B041 | IM 通道：QQ 功能特性子模块（4/4） | 6 | 1,245 | 未读 |
+| B021 | 对话中枢：Hub 组合与运行时控制（1/2） | 5 | 1,116 | 已定案 |
+| B022 | 对话中枢：Hub 组合与运行时控制（2/2） | 2 | 1,103 | 已定案 |
+| B023 | 对话中枢：入站门禁、命令与注意力 | 8 | 1,499 | 已定案 |
+| B024 | 对话中枢：去人机味与回复风格/流水 | 10 | 1,302 | 已定案 |
+| B025 | 对话中枢：出站投递与文件/媒体发送 | 9 | 721 | 已定案 |
+| B026 | 对话中枢：会话挂载、恢复与子任务调度（1/2） | 10 | 1,071 | 已定案 |
+| B027 | 对话中枢：会话挂载、恢复与子任务调度（2/2） | 6 | 806 | 已定案 |
+| B028 | 对话中枢：群聊上下文、引用与视觉记忆辅助（1/3） | 10 | 789 | 已定案 |
+| B029 | 对话中枢：群聊上下文、引用与视觉记忆辅助（2/3） | 10 | 804 | 已定案 |
+| B030 | 对话中枢：群聊上下文、引用与视觉记忆辅助（3/3） | 9 | 1,100 | 已定案 |
+| B031 | IM 通道：通用桥接与共享原语（1/2） | 7 | 1,085 | 讨论中 |
+| B032 | IM 通道：通用桥接与共享原语（2/2） | 4 | 1,056 | 讨论中 |
+| B033 | IM 通道：多平台适配器（Telegram/飞书/钉钉/企微/微信/QQBot）（1/2） | 4 | 1,626 | 讨论中 |
+| B034 | IM 通道：多平台适配器（Telegram/飞书/钉钉/企微/微信/QQBot）（2/2） | 3 | 1,338 | 讨论中 |
+| B035 | IM 通道：QQ 核心传输、收发与空间解析（1/3） | 9 | 1,408 | 讨论中 |
+| B036 | IM 通道：QQ 核心传输、收发与空间解析（2/3） | 5 | 1,380 | 讨论中 |
+| B037 | IM 通道：QQ 核心传输、收发与空间解析（3/3） | 3 | 648 | 讨论中 |
+| B038 | IM 通道：QQ 功能特性子模块（1/4） | 10 | 1,034 | 讨论中 |
+| B039 | IM 通道：QQ 功能特性子模块（2/4） | 10 | 908 | 讨论中 |
+| B040 | IM 通道：QQ 功能特性子模块（3/4） | 10 | 1,171 | 讨论中 |
+| B041 | IM 通道：QQ 功能特性子模块（4/4） | 6 | 1,245 | 讨论中 |
 | B042 | 心智核心：主引擎、存储与版本快照（1/3） | 9 | 925 | 未读 |
 | B043 | 心智核心：主引擎、存储与版本快照（2/3） | 9 | 1,602 | 未读 |
 | B044 | 心智核心：主引擎、存储与版本快照（3/3） | 6 | 1,388 | 未读 |
@@ -286,156 +286,156 @@
 | B020 | `src/extensions/dispatch.js` | 217 | 扩展运行时隔离分发器（工具/命令/规则/上下文/事件/钩子/子路由）与旧模块目录只读提示。 | 已定案 | 扩展隔离分发与脚手架UI读取（留TOFU/safeMode/声明表单；转UDS子进程） |
 | B020 | `src/extensions/engine.js` | 298 | 权限化用户扩展引擎：按需扫描（零轮询）、SHA-256 TOFU 信任校验、全局安全模式与管理生命周期。 | 已定案 | TOFU扩展引擎与安全模式（留TOFU/safeMode/声明表单；转UDS子进程） |
 | B020 | `src/extensions/manifest.js` | 299 | 用户扩展清单解析、路径安全边界（防穿越/软链逃逸/APFS 大小写绕过）与确定性 SHA-256 信任哈希。 | 已定案 | 扩展清单校验与防软链哈希（留TOFU/safeMode/声明表单；转UDS子进程） |
-| B021 | `src/chat/deliver-turn.js` | 244 | `chat` 模块源码（deliver-turn.js） | 讨论中 | 轮次出站清洗转语音与中止投递 |
-| B021 | `src/chat/hub-delivery.js` | 300 | 出站投递与消息装配管线：文本、语音、语音文件、文件（含中继）、表情包、图片与轮次多气泡投递。 | 讨论中 | 出站各媒体发送器与回复日志装配 |
-| B021 | `src/chat/hub-media.js` | 205 | 媒体感知与输入预备管线：引用解析、语音转写、图片缩放/准入、正在输入状态、历史补全与视觉路由。 | 讨论中 | 入站引用转写识图抽帧与打字装配 |
-| B021 | `src/chat/hub-pure.js` | 98 | hub 里那些「不依赖任何会话状态」的小工具。 | 讨论中 | 无状态文本整形去图块与路径辅助 |
-| B021 | `src/chat/hub-push.js` | 269 | 会话入队与轮次调度：提示词钩子、视觉裁剪、心智前置、历史补全、图片准入、steer/followup 与错误恢复。 | 讨论中 | 会话入队插话回执与拒收兜底 |
-| B022 | `src/chat/hub-runtime.js` | 604 | 消息中枢运行时状态、队列与确定性释放（dispose）控制器。 | 讨论中 | 有界状态桶并发锁与确定性释放 |
-| B022 | `src/chat/hub.js` | 499 | 消息中枢组合根：QQ / Telegram 等平台会话 ↔ DSH 会话。 | 讨论中 | 消息中枢组合根与全链路装配 |
-| B023 | `src/chat/attention.js` | 442 | `chat` 模块源码（attention.js） | 讨论中 | 防抖合批顺延秘书闸与单注意力 |
-| B023 | `src/chat/commands.js` | 256 | QQ 里的管理员命令：/silent /active 之类，直接在 QQ 上管她。只认管理员；在总开关关着时也能用（所以 /on 才有用 | 讨论中 | 斜杠管理员命令解析与定时闭嘴 |
-| B023 | `src/chat/notify-events.js` | 105 | QQ 通知和戳一戳：记流水、过滤白名单、把戳一戳转成一条消息。 | 讨论中 | 撤回瞬时缓存通知与戳一戳路由 |
-| B023 | `src/chat/on-delivered.js` | 37 | 收到有效回执后的记账：消息 ID、心智发言、投喂回执和回复流水。 | 讨论中 | 投递回执记账与已发消息ID去重 |
-| B023 | `src/chat/on-message-gate.js` | 225 | 入站消息决策闸：管理员斜杠命令执行、群聊插话/必回决策与心智回复门禁。 | 讨论中 | 命令鉴权群聊接话与静默决策闸 |
-| B023 | `src/chat/on-message.js` | 290 | 入站消息主流程：自发消息/过滤/群聊缓冲、媒体与语音感知、调用门禁判断后组装上下文入队。 | 讨论中 | 入站过滤转发抽帧感知与合批 |
-| B023 | `src/chat/owner-intake.js` | 100 | 外部入口（已鉴权管理员消息）摄入：复用已有聊天会话、语音转写、心智感知、聊天流水与入队逻辑。 | 讨论中 | 外部已鉴权管理员消息复用摄入 |
-| B023 | `src/chat/typing-indicator.js` | 44 | 「对方正在输入」的心跳：只对私聊、开着、非试运行、且渠道声明支持 typing 的会话生效； | 讨论中 | 私聊出站正在输入定时心跳管理 |
-| B024 | `src/chat/chat-log.js` | 150 | 聊天流水：近几天的工作文件（完整经历在心智核心）。 | 讨论中 | 按天JSONL流水与跨受众读隔离 |
-| B024 | `src/chat/html-fragments.js` | 2 | 兼容出口：实现已下沉至 security/html-fragments.js。 | 讨论中 | 安全模块HTML清洗兼容转发 |
-| B024 | `src/chat/humanize-rules.js` | 236 | 去人机味漏斗第 1 层（0ms 规则清洗）与第 2 层（0ms 精准打分器 + 近 6 轮防复读）。 | 讨论中 | 0ms洗壳打分与近6轮防复读 |
-| B024 | `src/chat/humanize.js` | 217 | 去人机味三层省 Token 漏斗与第 3 层极精瘦单次「判定 + 自然口语补写」引擎。 | 讨论中 | 三层去人机味漏斗与L3模型改写 |
-| B024 | `src/chat/outbound-clean.js` | 2 | 兼容出口：出站文本清洗已下沉至 security/outbound-clean.js，供 chat 与 channels 共用。 | 讨论中 | 安全模块出站清洗兼容转发 |
-| B024 | `src/chat/output-guard.js` | 122 | `chat` 模块源码（output-guard.js） | 讨论中 | 思考/草稿拦截与复读熔断 |
-| B024 | `src/chat/privacy-cleaning.js` | 158 | 隐私与出站清洗辅助：按对象版本隔离提示词原文与隐私屏蔽标记，记录会话用量并清理被网关拒收的上下文输入。 | 讨论中 | 受众隐私版本隔离与拒收清理 |
-| B024 | `src/chat/reply-journal.js` | 48 | 她实际发出回复后的流水：群话题计时、私聊/群聊最后发言、代发记录和活动通知。 | 讨论中 | 发出后群话题计时与代发记录 |
-| B024 | `src/chat/reply-style.js` | 46 | `chat` 模块源码（reply-style.js） | 讨论中 | 聊天语感提示与原样复述豁免 |
-| B024 | `src/chat/reply.js` | 321 | 把模型的一轮回复拆成要发到 QQ 的「一条条消息」。 | 讨论中 | 标签拆条、群压缩与打字延迟 |
-| B025 | `src/chat/file-policy.js` | 74 | 发文件/发图的路径与大小策略：宿主目录、面板额外目录和本机文件校验。 | 讨论中 | 发文件/图路径白名单与大小校验 |
-| B025 | `src/chat/file-relay.js` | 115 | 给「看不到本机文件」的 QQ 网关递大文件：网关跑在 Docker / 虚拟机里时，本机路径对它不存在， | 讨论中 | 回环口令大文件临时下载中继 |
-| B025 | `src/chat/send-file.js` | 96 | 把一个文件发到聊天平台：本机路径优先、明确失败才回落 base64/本机下载口。 | 讨论中 | 文件名清洗、直发失败回落中继 |
-| B025 | `src/chat/send-image.js` | 62 | 发图：本地路径优先直发，明确失败才回 base64；结果不确定不重发。 | 讨论中 | 发图路径优先与确败回落转码 |
-| B025 | `src/chat/send-segments.js` | 113 | 消息段最终出口：清洗、扩展钩子、隐私检查、截断、调试/试运行、网关发送和回执。 | 讨论中 | 出站总闸、钩子重洗与回执确认 |
-| B025 | `src/chat/send-sticker.js` | 48 | 发表情：平台原生表情优先，否则按普通图片降级；只有收到回执才记使用。 | 讨论中 | 表情发送、降级发图与回执计数 |
-| B025 | `src/chat/send-text.js` | 57 | 发文字：清洗、表情标签、群 @、引用以及锚点被拒后的正文重发。 | 讨论中 | 文本发送、代码豁免与锚点降级 |
-| B025 | `src/chat/send-voice.js` | 107 | 发语音：TTS 合成、时长补齐、失败回退文字、表情单独补发。 | 讨论中 | 语音发送、确败回文与表情补发 |
-| B025 | `src/chat/voice-file.js` | 49 | 语音条文件发送：时长探测 + 音频文件 base64 发送。 | 讨论中 | 音频时长探测与语音文件发送 |
-| B026 | `src/chat/agent-resolve.js` | 195 | `chat` 模块源码（agent-resolve.js） | 讨论中 | DSH会话解析、轮换与交接等待 |
-| B026 | `src/chat/debug-say.js` | 50 | 面板里的「调试对话」：走正常的管理员私聊链路（带此刻、记忆、心情、眼前的人）， | 讨论中 | 面板调试对话直连RPC |
-| B026 | `src/chat/model-target.js` | 74 | `chat` 模块源码（model-target.js） | 讨论中 | 分层选模与思考强度能力收敛 |
-| B026 | `src/chat/mount-debug.js` | 61 | 调试模式的「建一条调试会话 + 第一次开场白」。 | 讨论中 | DSH调试会话预建与开场白 |
-| B026 | `src/chat/mount-plan.js` | 32 | 会话挂载的决策：是否为管理员私聊完整权限会话、以及挂载指纹是什么。 | 讨论中 | 会话挂载权限判定与缓存指纹 |
-| B026 | `src/chat/mount.js` | 210 | `chat` 模块源码（mount.js） | 讨论中 | DSH挂载、慢工具提示与群权限闸 |
-| B026 | `src/chat/run-subagent-turn.js` | 116 | `chat` 模块源码（run-subagent-turn.js） | 讨论中 | DSH子智能体委派与超时中止 |
-| B026 | `src/chat/run-system-turn.js` | 205 | 后台轮次（系统任务 / 主动草稿 / 日记生成）：在专用 system 会话里跑一轮并支持超时恢复与冷却退避。 | 讨论中 | 后台轮次单飞、退避与卡死取消 |
-| B026 | `src/chat/session-archive.js` | 124 | 会话归档与重置：只管理 Kith 自己映射的 DSH 会话；归档前检查工作树标记以免误删用户自行创建的 worktree。 | 讨论中 | DSH会话归档重置与工作树保护 |
-| B026 | `src/chat/session-backoff.js` | 4 | 调度器只判断这个标识；退避状态和梯度统一由 hub 管理。 | 讨论中 | 会话退避错误码标识 |
-| B027 | `src/chat/session-create.js` | 125 | `chat` 模块源码（session-create.js） | 讨论中 | DSH建会话去重与挂区失败退避 |
-| B027 | `src/chat/session-events.js` | 313 | `chat` 模块源码（session-events.js） | 讨论中 | 回合状态机、代际围栏与恢复 |
-| B027 | `src/chat/session-ownership.js` | 78 | 「这个会话 / 这一轮是谁的」几个判定：管理员私聊、这一轮有没有管理员、说话的是谁、 | 讨论中 | 会话归属与本轮全员主人判定 |
-| B027 | `src/chat/session-recovery.js` | 129 | `chat` 模块源码（session-recovery.js） | 讨论中 | DSH挂区重试与孤儿会话清理 |
-| B027 | `src/chat/subagent-delegation.js` | 91 | 子智能体委派辅助：维护常驻父级 agent 句柄、判断调用来源（管理员最近活跃 vs 后台），并在卸载时中止运行中子任务。 | 讨论中 | 子智能体父句柄与宿主身份注入 |
-| B027 | `src/chat/workspace.js` | 70 | `chat` 模块源码（workspace.js） | 讨论中 | DSH工作区注册与会话标题生成 |
-| B028 | `src/chat/access.js` | 4 | 兼容出口：实现在 src/core/access.js。 | 讨论中 | 兼容壳，转发访问控制模块 |
-| B028 | `src/chat/chat-model.js` | 4 | 兼容出口：实现在 src/core/chat-model.js。 | 讨论中 | 兼容壳，转发聊天模型模块 |
-| B028 | `src/chat/context-notes.js` | 29 | 交给她之前，往这一轮的内容里补两段「上下文备注」，都在读后即删： | 讨论中 | 读后即删事件与异处发言备注 |
-| B028 | `src/chat/group-context.js` | 365 | `chat` 模块源码（group-context.js） | 讨论中 | 群上下文拼装、懒转发与看图纠错 |
-| B028 | `src/chat/group-policy.js` | 4 | 兼容出口：实现在 src/core/group-policy.js。 | 讨论中 | 兼容壳，转发群策略模块 |
-| B028 | `src/chat/group-roles.js` | 73 | 她在每个群里的身份（群主 / 群管理员 / 普通成员）：决定能不能做群管。查一次缓存 10 分钟。 | 讨论中 | 群主管理员身份缓存与权限查验 |
-| B028 | `src/chat/history-seed.js` | 97 | 新会话第一次说话时「补看最近几条历史」（默认开，由 chat.seedHistory 控制）： | 讨论中 | 新会话首轮历史接续与过滤补全 |
-| B028 | `src/chat/image-admission.js` | 43 | 给模型的图片准入：把这条消息里的图片交给 DSH 的 attachments 服务校验；数量或总大小超限时 | 讨论中 | 宿主图片准入校验与超限降级 |
-| B028 | `src/chat/images.js` | 60 | 收到图片的下载、缩小和动图说明。 | 讨论中 | 图片下载、动图提示与缩图适配 |
-| B028 | `src/chat/mentions.js` | 110 | 群里真 @：她写的 <at:QQ号>、<at:名字> 或顺手打的「@名字」，发的时候换成 QQ 的 @ 消息段（对方会收到提醒）。 | 讨论中 | 群成员标签与自然@最长名展开 |
-| B029 | `src/chat/privileged-tools.js` | 15 | 只有「这一轮说话的人全是管理员」时才能用的 QQ 工具。 | 讨论中 | 全员管理员轮次特权工具白名单 |
-| B029 | `src/chat/quote-format.js` | 44 | 引用内容的文字格式化：谁说的、说了什么、什么时候、有哪些附件。 | 讨论中 | 引用正文缩进、绝对时间与防注入 |
-| B029 | `src/chat/quote.js` | 78 | 引用消息解析：QQ 引用只有 message_id，正文要再取一次；带短期缓存。 | 讨论中 | 引用消息解析缓存与嵌套转发展开 |
-| B029 | `src/chat/react-sticker.js` | 172 | 给对方的某条消息「贴个表情」：要不要贴、贴哪个由她（心智）与语境、配置一起决定， | 讨论中 | 语境感知贴表情防违和与限频 |
-| B029 | `src/chat/recall-cache.js` | 166 | 纯内存撤回原文短期缓存：按规范化会话 ID 严格隔离，带 TTL 与容量上限，绝不落盘。 | 讨论中 | 纯内存分会话撤回原文短期缓存 |
-| B029 | `src/chat/recent-media.js` | 73 | 最近图片 / 表情的短期引用：按聊天保留 6 张，重启恢复时不重置 30 分钟有效期。 | 讨论中 | 最近6图30分钟持久化引用槽 |
-| B029 | `src/chat/reference.js` | 62 | 消息引用/最近媒体到图片附件的转换，以及「是否在回复机器人」判断。 | 讨论中 | 引用及近期媒体取图与回复判定 |
-| B029 | `src/chat/steps.js` | 84 | 一轮里的多段正文。 | 讨论中 | 多步分开发送与思考定稿救援 |
-| B029 | `src/chat/sticker-collect.js` | 36 | 看到别人发的表情要不要收：按 collectMode（auto 全收 / ask 她挑 / owner 只听管理员）决定， | 讨论中 | 三模式表情包收集策略分流 |
-| B029 | `src/chat/sticker-stash.js` | 74 | 「她挑表情」的暂存：这一轮收到的表情按会话记着，她想收时凭编号来取。 | 讨论中 | 选表情暂存槽与隐蔽轻提示语 |
-| B030 | `src/chat/tags.js` | 2 | 兼容出口：标签解析已下沉至 core/tags.js。 | 讨论中 | 兼容壳，转发标签解析模块 |
-| B030 | `src/chat/title-filter.js` | 106 | 按群头衔不回：在勾选的群里，专属头衔正好是某个词（默认「大肥鱼」）的成员说话、戳她，她都不理。 | 讨论中 | 白名单群头衔过滤防机器人互聊 |
-| B030 | `src/chat/tool-scope.js` | 80 | 会话级的工具闸：群聊里「管理员开口才给本机工具」，以及给非完整权限会话 | 讨论中 | 会话级工具白名单闸门动态开合 |
-| B030 | `src/chat/transcribe.js` | 85 | 语音转文字：云端 ASR、QQ 网关和 DSH SenseVoice。 | 讨论中 | 云端渠道本地三路语音转文字 |
-| B030 | `src/chat/turn-helpers.js` | 79 | 戳回去、静默、一轮投递入口和后台发送的排队辅助。 | 讨论中 | 回戳、沉默清态、防泄密与发送锁 |
-| B030 | `src/chat/turn-state.js` | 247 | `chat` 模块源码（turn-state.js） | 讨论中 | 轮次状态机、超时恢复与空回补问 |
-| B030 | `src/chat/usage-accounting.js` | 50 | 一轮模型调用的用量怎么记账。 | 讨论中 | Token汇总与模块归因记账 |
-| B030 | `src/chat/vision-routing.js` | 116 | 识图路由与兜底描述：决定聊天里的图片是直传模型、交给独立识图模型转述，还是降级成文字提示。 | 讨论中 | 识图三态路由与独立代理转述 |
-| B030 | `src/chat/visual-memory.js` | 335 | 后台视觉记忆沉淀：把聊天收到的照片、短视频关键帧、QQ 空间好友动态配图异步提炼为简洁中文摘要 | 讨论中 | 后台视觉记忆异步提炼与配额防爆 |
-| B031 | `src/channels/adapter-facade.js` | 69 | 统一的 PlatformAdapter 外形，参考 AstrBot： | 未读 | - |
-| B031 | `src/channels/bridge/index.js` | 320 | 通用 Bridge 适配器：标准 JSON 双向协议，同时支持出站 WebSocket 客户端与入站 HMAC 签名 Webhook + | 未读 | - |
-| B031 | `src/channels/forward-format.js` | 113 | 平台无关的合并转发文本格式化与引用摘要展开辅助（供 channels/* 与 chat/* 共用）。 | 未读 | - |
-| B031 | `src/channels/ids.js` | 4 | 兼容出口：实现在 src/core/ids.js。 | 未读 | - |
-| B031 | `src/channels/index.js` | 302 | 聊天平台的连接层：壳通过这里收发消息，不直接碰任何平台的接口。QQ 是第一个（./qq/），以后的飞书、企业微信照同一个接口写。 | 未读 | - |
-| B031 | `src/channels/manager.js` | 61 | 平台运行时：注册表 + 生命周期 + 统一事件。宿主只面对这个对象，不再自己给每个平台接事件。 | 未读 | - |
-| B031 | `src/channels/registry.js` | 216 | 平台适配器注册表：借鉴 AstrBot 的 PlatformAdapter / PlatformManager 分层。 | 未读 | - |
-| B032 | `src/channels/shared/adapter-helpers.js` | 286 | 跨平台适配器共享深模块：有界去重缓存、私聊/群白名单门控、Token 并发刷新缓存、媒体读取与标准入站消息构造。 | 未读 | - |
-| B032 | `src/channels/shared/audio-transcode.js` | 171 | 零 npm 依赖音频格式嗅探与托管 FFmpeg 转码适配（WAV / Ogg Opus / MP3 / AMR 互转与优雅降级）。 | 未读 | - |
-| B032 | `src/channels/shared/webhook-crypto.js` | 257 | 零依赖 Webhook 统一安全验签与加解密工具：HMAC 常量时间比对、时间窗防重放、企微/飞书 AES-256-CBC 加解密、QQ | 未读 | - |
-| B032 | `src/channels/shared/ws-client.js` | 342 | 零依赖 Node 24 原生 WebSocket 长连接引擎：支持动态地址/鉴权头、心跳保活、指数退避重连、并发防重与错误脱敏。 | 未读 | - |
-| B033 | `src/channels/dingtalk/index.js` | 385 | 钉钉企业机器人适配器：优先使用官方 Stream Mode（WebSocket 长连接，无需公网 IP）并支持可选 HMAC Webho | 未读 | - |
-| B033 | `src/channels/feishu/index.js` | 580 | 飞书 / Lark 平台适配器：支持官方 WebSocket（PBBP2 长连接，无需公网端口）与可选加密 Webhook 回调。 | 未读 | - |
-| B033 | `src/channels/feishu/pbbp2.js` | 171 | 零依赖飞书 PBBP2（Protocol Buffer Binary Protocol v2）长连接二进制帧编解码。 | 未读 | - |
-| B033 | `src/channels/qqbot/index.js` | 490 | QQ 官方 Bot（腾讯开放平台）适配器：支持官方 WebSocket Gateway 长连接（推荐，免公网 IP）与可选 Ed2551 | 未读 | - |
-| B034 | `src/channels/telegram/index.js` | 386 | Telegram 平台适配器：长轮询 Bot API，不要求公网端口。 | 未读 | - |
-| B034 | `src/channels/wechat-clawbot/index.js` | 538 | 微信 ClawBot / iLink 适配器：接入统一 core.qr 扫码登录、0o600 原子凭据保护、长轮询消息收发与托管 FFm | 未读 | - |
-| B034 | `src/channels/wecom/index.js` | 414 | 企业微信平台适配器：支持加密 Webhook 回调（GET echostr 核验 + SHA1 验签 + AES-256-CBC 解密） | 未读 | - |
-| B035 | `src/channels/qq/adapter.js` | 12 | AstrBot 风格的 QQ 适配器入口。平台只拿到统一 Adapter，OneBot 细节收在 transport。 | 未读 | - |
-| B035 | `src/channels/qq/cards.js` | 244 | QQ JSON / XML 卡片解析与聊天记录 resid 提取。纯函数，带输入长度裁剪与线性 XML 扫描（防 ReDoS）。 | 未读 | - |
-| B035 | `src/channels/qq/contract.js` | 18 | QQ 平台契约：平台 id、能力、chatId 解析。不包含连接或业务。 | 未读 | - |
-| B035 | `src/channels/qq/convert.js` | 210 | QQ / OneBot v11 事件 → 统一消息。纯函数。 | 未读 | - |
-| B035 | `src/channels/qq/diagnose.js` | 129 | 接 QQ 卡住时的一键诊断（Mac 版，参考原项目 b27ef5a 的思路重写）。 | 未读 | - |
-| B035 | `src/channels/qq/face-table.js` | 333 | QQ 系统表情全表：id 是表情回应 / CQ 码里用的编号（QQ 的 QSid），name 是 QQ 里显示的名字（已去掉前缀斜杠）。 | 未读 | - |
-| B035 | `src/channels/qq/faces.js` | 126 | QQ 系统表情（小黄脸）：名字 ↔ 编号。她在回复里写 <face:捂脸>，发的时候换成 QQ 自带的表情，和文字在同一条消息里。 | 未读 | - |
-| B035 | `src/channels/qq/forward.js` | 112 | 合并转发：把聊天记录展开成文字，顺带收集里面的图片。转发里可以再套转发，所以按层往下拉。 | 未读 | - |
-| B035 | `src/channels/qq/inbox.js` | 224 | `channels/qq` 模块源码（inbox.js） | 未读 | - |
-| B036 | `src/channels/qq/index.js` | 178 | QQ 的连接：OneBot v11（macOS 上是你自己跑的 SnowLuma）。连网关、核对登录的是不是机器人号、补发队列、 | 未读 | - |
-| B036 | `src/channels/qq/notices.js` | 113 | QQ 通知事件翻成她能看懂的一句话。字段按 SnowLuma 的事件来；这里只管翻译，要不要记由中枢决定。 | 未读 | - |
-| B036 | `src/channels/qq/outbox.js` | 198 | 网关未就绪时的本地发送队列：只在“确定没发出去”时入队，连接后补发。 | 未读 | - |
-| B036 | `src/channels/qq/qzone-ops.js` | 325 | QZone 8 个 Web CGI 操作的请求构造与响应解析。 | 未读 | - |
-| B036 | `src/channels/qq/qzone-parse.js` | 566 | QZone Web CGI 响应解析、凭据 Cookie/bkn 格式化与参数/结构映射纯函数。 | 未读 | - |
-| B037 | `src/channels/qq/qzone-session.js` | 179 | QZone 会话凭据缓存与实例级串行限速 HTTP 传输（消除模块全局并发尾链状态）。 | 未读 | - |
-| B037 | `src/channels/qq/qzone-web.js` | 106 | QQ 空间 Web API 客户端门面。 | 未读 | - |
-| B037 | `src/channels/qq/transport.js` | 363 | OneBot v11 transport：HTTP 调接口，WS（Universal）收事件，断线自动重连。 | 未读 | - |
-| B038 | `src/channels/qq/features/actions.js` | 49 | QQ 的轻量动作：贴表情、戳一戳、输入状态、语音转 wav / 转文字。 | 未读 | - |
-| B038 | `src/channels/qq/features/config.js` | 26 | QQ 平台读取配置的薄层：连接地址、启用状态、机器人号。 | 未读 | - |
-| B038 | `src/channels/qq/features/connection.js` | 46 | QQ 连接状态、登录信息、诊断、重连。连接本身由 transport 负责。 | 未读 | - |
-| B038 | `src/channels/qq/features/contacts/index.js` | 328 | 内置模块：好友 / 加群申请与白名单。 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/README.md` | 44 | 空间日记 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/archive.js` | 131 | 只归档已经取得的公开浏览图；不会截取桌面、私人聊天，也不会替管理员选择输出目录。 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/assets.js` | 94 | 预览和发布用同一份已缓存的图片；外部请求逐跳检查，接口只接受内容摘要。 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/diary-image.js` | 31 | 空间日记的配图：优先用今天她自己画的图，其次用今天收进表情库的表情包。 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/index.js` | 158 | 内置模块：空间日记。根据可公开的经历和当前心情写 QQ 空间说说。 | 未读 | - |
-| B038 | `src/channels/qq/features/diary/media.js` | 127 | `channels/qq/features/diary` 模块源码（media.js） | 未读 | - |
-| B039 | `src/channels/qq/features/diary/qzone-audience.js` | 4 | 兼容出口：实现在 src/core/qzone-audience.js。 | 未读 | - |
-| B039 | `src/channels/qq/features/diary/qzone.js` | 376 | QQ 空间：按配置写日记、发说说和核对发布记录。 | 未读 | - |
-| B039 | `src/channels/qq/features/diary/sources.js` | 177 | 图文日记只取表情、公开浏览记录和管理员明确指定的目录，不读取聊天流水或私人记忆。 | 未读 | - |
-| B039 | `src/channels/qq/features/dispatch.js` | 40 | 核对登录通过后的事件分发：raw → message / poke / notice / 群文件。 | 未读 | - |
-| B039 | `src/channels/qq/features/events.js` | 67 | QQ 入站事件的二次归类：戳一戳、群文件、通知、正在输入。 | 未读 | - |
-| B039 | `src/channels/qq/features/face-codec.js` | 12 | QQ 系统表情编解码：<face:名字> ↔ face id，以及文本到消息段。 | 未读 | - |
-| B039 | `src/channels/qq/features/gate-status.js` | 66 | 网关状态 + 登录核对：连接状态机、核对登录号是不是机器人、核对期间先把事件攒着。 | 未读 | - |
-| B039 | `src/channels/qq/features/group-admin/index.js` | 131 | 内置模块：群管。管理员开口时禁言、解禁、踢人、改头衔、发公告；她知道自己在每个群是什么身份。 | 未读 | - |
-| B039 | `src/channels/qq/features/history.js` | 20 | QQ 历史消息：只封装 OneBot 的 get_group_msg_history / get_friend_msg_history。 | 未读 | - |
-| B039 | `src/channels/qq/features/index.js` | 15 | 原生集成的 7 个 QQ 平台专属能力，保留原有 id 与业务配置键。 | 未读 | - |
-| B040 | `src/channels/qq/features/lifecycle.js` | 37 | QQ 适配器生命周期：启动/停止/看门狗/清理。 | 未读 | - |
-| B040 | `src/channels/qq/features/login.js` | 91 | QQ 登录核对：连上后确认是机器人号；核对期间暂存事件，通过后补处理。 | 未读 | - |
-| B040 | `src/channels/qq/features/outbound.js` | 63 | QQ 出站：发消息、发文件，以及网关没连上时的补发队列决定。 | 未读 | - |
-| B040 | `src/channels/qq/features/outbox-flush.js` | 33 | 补发队列：连接恢复后按 outbox 的 TTL 重发。用工厂延迟创建，避免在 ready()/channel 初始化前触发 TDZ。 | 未读 | - |
-| B040 | `src/channels/qq/features/outbox-wiring.js` | 49 | 补发队列的接线：把 outbox、网关调用与「发出了就广播 delivered」连起来，并按间隔定时重试。 | 未读 | - |
-| B040 | `src/channels/qq/features/people.js` | 39 | QQ 的人和群：只做 OneBot action 封装，不负责消息收发或业务策略。 | 未读 | - |
-| B040 | `src/channels/qq/features/profile/index.js` | 244 | 内置模块：管理员私聊时查看自己的 QQ 资料，以及按权限修改昵称、签名、头像。 | 未读 | - |
-| B040 | `src/channels/qq/features/profile/qq-profile.js` | 169 | 只读查询机器人自身的 QQ 资料；头像按需交给视觉模型描述。 | 未读 | - |
-| B040 | `src/channels/qq/features/qq-api/actions.js` | 129 | SnowLuma 的 OneBot 接口清单：qq_api 工具按这张表放行。 | 未读 | - |
-| B040 | `src/channels/qq/features/qq-api/index.js` | 317 | QQ 渠道内置功能：QQ 接口。SnowLuma 能做的事太多，不一个个写工具：一张权限表（actions.js）加两个工具， | 未读 | - |
-| B041 | `src/channels/qq/features/qq-tools/index.js` | 430 | QQ 渠道内置功能：基础 QQ 工具。翻聊天记录；管理员私聊里还能让她主动给别人发消息、发文件。 | 未读 | - |
-| B041 | `src/channels/qq/features/qq-tools/qq-file.js` | 54 | 读别人发来的 QQ 文件：私聊文件段自带下载地址，群文件要用 file_id 去换。只读文本类文件。 | 未读 | - |
-| B041 | `src/channels/qq/features/quote.js` | 91 | 引用消息的补取：引用段只有 message_id 时，从历史里找回原文。 | 未读 | - |
-| B041 | `src/channels/qq/features/qzone-social/index.js` | 52 | QQ 渠道内置功能：空间互动。逛好友动态点赞评论，回复自己说说下的新评论。 | 未读 | - |
-| B041 | `src/channels/qq/features/qzone-social/social.js` | 418 | QQ 空间互动：回复自己说说下的新评论；逛好友动态，偶尔点个赞、评一句。 | 未读 | - |
-| B041 | `src/channels/qq/features/stickers-qq.js` | 200 | QQ 专有表情：从机器人号「我喜欢的」导入。通用表情库不直接碰 OneBot。 | 未读 | - |
+| B021 | `src/chat/deliver-turn.js` | 244 | `chat` 模块源码（deliver-turn.js） | 已定案 | 轮次出站清洗转语音与中止投递（留interruptDelivery/旁白置空/防幻觉；steer归v1.1） |
+| B021 | `src/chat/hub-delivery.js` | 300 | 出站投递与消息装配管线：文本、语音、语音文件、文件（含中继）、表情包、图片与轮次多气泡投递。 | 已定案 | 出站各媒体发送器与回复日志装配（留interruptDelivery/旁白置空/防幻觉；steer归v1.1） |
+| B021 | `src/chat/hub-media.js` | 205 | 媒体感知与输入预备管线：引用解析、语音转写、图片缩放/准入、正在输入状态、历史补全与视觉路由。 | 已定案 | 入站引用转写识图抽帧与打字装配（留interruptDelivery/旁白置空/防幻觉；steer归v1.1） |
+| B021 | `src/chat/hub-pure.js` | 98 | hub 里那些「不依赖任何会话状态」的小工具。 | 已定案 | 无状态文本整形去图块与路径辅助（留interruptDelivery/旁白置空/防幻觉；steer归v1.1） |
+| B021 | `src/chat/hub-push.js` | 269 | 会话入队与轮次调度：提示词钩子、视觉裁剪、心智前置、历史补全、图片准入、steer/followup 与错误恢复。 | 已定案 | 会话入队插话回执与拒收兜底（留interruptDelivery/旁白置空/防幻觉；steer归v1.1） |
+| B022 | `src/chat/hub-runtime.js` | 604 | 消息中枢运行时状态、队列与确定性释放（dispose）控制器。 | 已定案 | 有界状态桶并发锁与确定性释放（留有界LRU/隐私版本/确定性释放；弃DSH与上帝文件） |
+| B022 | `src/chat/hub.js` | 499 | 消息中枢组合根：QQ / Telegram 等平台会话 ↔ DSH 会话。 | 已定案 | 消息中枢组合根与全链路装配（留有界LRU/隐私版本/确定性释放；弃DSH与上帝文件） |
+| B023 | `src/chat/attention.js` | 442 | `chat` 模块源码（attention.js） | 已定案 | 防抖合批顺延秘书闸与单注意力（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/commands.js` | 256 | QQ 里的管理员命令：/silent /active 之类，直接在 QQ 上管她。只认管理员；在总开关关着时也能用（所以 /on 才有用 | 已定案 | 斜杠管理员命令解析与定时闭嘴（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/notify-events.js` | 105 | QQ 通知和戳一戳：记流水、过滤白名单、把戳一戳转成一条消息。 | 已定案 | 撤回瞬时缓存通知与戳一戳路由（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/on-delivered.js` | 37 | 收到有效回执后的记账：消息 ID、心智发言、投喂回执和回复流水。 | 已定案 | 投递回执记账与已发消息ID去重（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/on-message-gate.js` | 225 | 入站消息决策闸：管理员斜杠命令执行、群聊插话/必回决策与心智回复门禁。 | 已定案 | 命令鉴权群聊接话与静默决策闸（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/on-message.js` | 290 | 入站消息主流程：自发消息/过滤/群聊缓冲、媒体与语音感知、调用门禁判断后组装上下文入队。 | 已定案 | 入站过滤转发抽帧感知与合批（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/owner-intake.js` | 100 | 外部入口（已鉴权管理员消息）摄入：复用已有聊天会话、语音转写、心智感知、聊天流水与入队逻辑。 | 已定案 | 外部已鉴权管理员消息复用摄入（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B023 | `src/chat/typing-indicator.js` | 44 | 「对方正在输入」的心跳：只对私聊、开着、非试运行、且渠道声明支持 typing 的会话生效； | 已定案 | 私聊出站正在输入定时心跳管理（留typing心跳/读后即焚/4口令；弃单一注意力/秘书闸/旧命令） |
+| B024 | `src/chat/chat-log.js` | 150 | 聊天流水：近几天的工作文件（完整经历在心智核心）。 | 已定案 | 按天JSONL流水与跨受众读隔离（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/html-fragments.js` | 2 | 兼容出口：实现已下沉至 security/html-fragments.js。 | 已定案 | 安全模块HTML清洗兼容转发（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/humanize-rules.js` | 236 | 去人机味漏斗第 1 层（0ms 规则清洗）与第 2 层（0ms 精准打分器 + 近 6 轮防复读）。 | 已定案 | 0ms洗壳打分与近6轮防复读（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/humanize.js` | 217 | 去人机味三层省 Token 漏斗与第 3 层极精瘦单次「判定 + 自然口语补写」引擎。 | 已定案 | 三层去人机味漏斗与L3模型改写（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/outbound-clean.js` | 2 | 兼容出口：出站文本清洗已下沉至 security/outbound-clean.js，供 chat 与 channels 共用。 | 已定案 | 安全模块出站清洗兼容转发（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/output-guard.js` | 122 | `chat` 模块源码（output-guard.js） | 已定案 | 思考/草稿拦截与复读熔断（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/privacy-cleaning.js` | 158 | 隐私与出站清洗辅助：按对象版本隔离提示词原文与隐私屏蔽标记，记录会话用量并清理被网关拒收的上下文输入。 | 已定案 | 受众隐私版本隔离与拒收清理（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/reply-journal.js` | 48 | 她实际发出回复后的流水：群话题计时、私聊/群聊最后发言、代发记录和活动通知。 | 已定案 | 发出后群话题计时与代发记录（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/reply-style.js` | 46 | `chat` 模块源码（reply-style.js） | 已定案 | 聊天语感提示与原样复述豁免（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B024 | `src/chat/reply.js` | 321 | 把模型的一轮回复拆成要发到 QQ 的「一条条消息」。 | 已定案 | 标签拆条、群压缩与打字延迟（留代码块保护/复读熔断/拆条节奏/隐私隔离；弃JSONL与饥饿播报） |
+| B025 | `src/chat/file-policy.js` | 74 | 发文件/发图的路径与大小策略：宿主目录、面板额外目录和本机文件校验。 | 已定案 | 发文件/图路径白名单与大小校验（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/file-relay.js` | 115 | 给「看不到本机文件」的 QQ 网关递大文件：网关跑在 Docker / 虚拟机里时，本机路径对它不存在， | 已定案 | 回环口令大文件临时下载中继（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-file.js` | 96 | 把一个文件发到聊天平台：本机路径优先、明确失败才回落 base64/本机下载口。 | 已定案 | 文件名清洗、直发失败回落中继（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-image.js` | 62 | 发图：本地路径优先直发，明确失败才回 base64；结果不确定不重发。 | 已定案 | 发图路径优先与确败回落转码（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-segments.js` | 113 | 消息段最终出口：清洗、扩展钩子、隐私检查、截断、调试/试运行、网关发送和回执。 | 已定案 | 出站总闸、钩子重洗与回执确认（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-sticker.js` | 48 | 发表情：平台原生表情优先，否则按普通图片降级；只有收到回执才记使用。 | 已定案 | 表情发送、降级发图与回执计数（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-text.js` | 57 | 发文字：清洗、表情标签、群 @、引用以及锚点被拒后的正文重发。 | 已定案 | 文本发送、代码豁免与锚点降级（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/send-voice.js` | 107 | 发语音：TTS 合成、时长补齐、失败回退文字、表情单独补发。 | 已定案 | 语音发送、确败回文与表情补发（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B025 | `src/chat/voice-file.js` | 49 | 语音条文件发送：时长探测 + 音频文件 base64 发送。 | 已定案 | 音频时长探测与语音文件发送（留文件防泄/锚点降级/TTS前置隐私；中继归v1.1，弃QQ特判） |
+| B026 | `src/chat/agent-resolve.js` | 195 | `chat` 模块源码（agent-resolve.js） | 已定案 | DSH会话解析、轮换与交接等待（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/debug-say.js` | 50 | 面板里的「调试对话」：走正常的管理员私聊链路（带此刻、记忆、心情、眼前的人）， | 已定案 | 面板调试对话直连RPC（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/model-target.js` | 74 | `chat` 模块源码（model-target.js） | 已定案 | 分层选模与思考强度能力收敛（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/mount-debug.js` | 61 | 调试模式的「建一条调试会话 + 第一次开场白」。 | 已定案 | DSH调试会话预建与开场白（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/mount-plan.js` | 32 | 会话挂载的决策：是否为管理员私聊完整权限会话、以及挂载指纹是什么。 | 已定案 | 会话挂载权限判定与缓存指纹（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/mount.js` | 210 | `chat` 模块源码（mount.js） | 已定案 | DSH挂载、慢工具提示与群权限闸（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/run-subagent-turn.js` | 116 | `chat` 模块源码（run-subagent-turn.js） | 已定案 | DSH子智能体委派与超时中止（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/run-system-turn.js` | 205 | 后台轮次（系统任务 / 主动草稿 / 日记生成）：在专用 system 会话里跑一轮并支持超时恢复与冷却退避。 | 已定案 | 后台轮次单飞、退避与卡死取消（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/session-archive.js` | 124 | 会话归档与重置：只管理 Kith 自己映射的 DSH 会话；归档前检查工作树标记以免误删用户自行创建的 worktree。 | 已定案 | DSH会话归档重置与工作树保护（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B026 | `src/chat/session-backoff.js` | 4 | 调度器只判断这个标识；退避状态和梯度统一由 hub 管理。 | 已定案 | 会话退避错误码标识（留后台单飞退避/reasoning收敛；弃DSH挂载与子智能体） |
+| B027 | `src/chat/session-create.js` | 125 | `chat` 模块源码（session-create.js） | 已定案 | DSH建会话去重与挂区失败退避（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B027 | `src/chat/session-events.js` | 313 | `chat` 模块源码（session-events.js） | 已定案 | 回合状态机、代际围栏与恢复（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B027 | `src/chat/session-ownership.js` | 78 | 「这个会话 / 这一轮是谁的」几个判定：管理员私聊、这一轮有没有管理员、说话的是谁、 | 已定案 | 会话归属与本轮全员主人判定（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B027 | `src/chat/session-recovery.js` | 129 | `chat` 模块源码（session-recovery.js） | 已定案 | DSH挂区重试与孤儿会话清理（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B027 | `src/chat/subagent-delegation.js` | 91 | 子智能体委派辅助：维护常驻父级 agent 句柄、判断调用来源（管理员最近活跃 vs 后台），并在卸载时中止运行中子任务。 | 已定案 | 子智能体父句柄与宿主身份注入（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B027 | `src/chat/workspace.js` | 70 | `chat` 模块源码（workspace.js） | 已定案 | DSH工作区注册与会话标题生成（留Epoch双缓冲/全员主人闸；弃DSH会话与子智能体） |
+| B028 | `src/chat/access.js` | 4 | 兼容出口：实现在 src/core/access.js。 | 已定案 | 兼容壳，转发访问控制模块（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/chat-model.js` | 4 | 兼容出口：实现在 src/core/chat-model.js。 | 已定案 | 兼容壳，转发聊天模型模块（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/context-notes.js` | 29 | 交给她之前，往这一轮的内容里补两段「上下文备注」，都在读后即删： | 已定案 | 读后即删事件与异处发言备注（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/group-context.js` | 365 | `chat` 模块源码（group-context.js） | 已定案 | 群上下文拼装、懒转发与看图纠错（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/group-policy.js` | 4 | 兼容出口：实现在 src/core/group-policy.js。 | 已定案 | 兼容壳，转发群策略模块（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/group-roles.js` | 73 | 她在每个群里的身份（群主 / 群管理员 / 普通成员）：决定能不能做群管。查一次缓存 10 分钟。 | 已定案 | 群主管理员身份缓存与权限查验（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/history-seed.js` | 97 | 新会话第一次说话时「补看最近几条历史」（默认开，由 chat.seedHistory 控制）： | 已定案 | 新会话首轮历史接续与过滤补全（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/image-admission.js` | 43 | 给模型的图片准入：把这条消息里的图片交给 DSH 的 attachments 服务校验；数量或总大小超限时 | 已定案 | 宿主图片准入校验与超限降级（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/images.js` | 60 | 收到图片的下载、缩小和动图说明。 | 已定案 | 图片下载、动图提示与缩图适配（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B028 | `src/chat/mentions.js` | 110 | 群里真 @：她写的 <at:QQ号>、<at:名字> 或顺手打的「@名字」，发的时候换成 QQ 的 @ 消息段（对方会收到提醒）。 | 已定案 | 群成员标签与自然@最长名展开（留读后即删/历史接续/看图回捞/真@；弃群管与空壳） |
+| B029 | `src/chat/privileged-tools.js` | 15 | 只有「这一轮说话的人全是管理员」时才能用的 QQ 工具。 | 已定案 | 全员管理员轮次特权工具白名单（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/quote-format.js` | 44 | 引用内容的文字格式化：谁说的、说了什么、什么时候、有哪些附件。 | 已定案 | 引用正文缩进、绝对时间与防注入（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/quote.js` | 78 | 引用消息解析：QQ 引用只有 message_id，正文要再取一次；带短期缓存。 | 已定案 | 引用消息解析缓存与嵌套转发展开（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/react-sticker.js` | 172 | 给对方的某条消息「贴个表情」：要不要贴、贴哪个由她（心智）与语境、配置一起决定， | 已定案 | 语境感知贴表情防违和与限频（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/recall-cache.js` | 166 | 纯内存撤回原文短期缓存：按规范化会话 ID 严格隔离，带 TTL 与容量上限，绝不落盘。 | 已定案 | 纯内存分会话撤回原文短期缓存（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/recent-media.js` | 73 | 最近图片 / 表情的短期引用：按聊天保留 6 张，重启恢复时不重置 30 分钟有效期。 | 已定案 | 最近6图30分钟持久化引用槽（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/reference.js` | 62 | 消息引用/最近媒体到图片附件的转换，以及「是否在回复机器人」判断。 | 已定案 | 引用及近期媒体取图与回复判定（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/steps.js` | 84 | 一轮里的多段正文。 | 已定案 | 多步分开发送与思考定稿救援（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/sticker-collect.js` | 36 | 看到别人发的表情要不要收：按 collectMode（auto 全收 / ask 她挑 / owner 只听管理员）决定， | 已定案 | 三模式表情包收集策略分流（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B029 | `src/chat/sticker-stash.js` | 74 | 「她挑表情」的暂存：这一轮收到的表情按会话记着，她想收时凭编号来取。 | 已定案 | 选表情暂存槽与隐蔽轻提示语（留引用防碰撞/撤回内存分桶；弃QQ特权硬编码/吐泡归v1.1） |
+| B030 | `src/chat/tags.js` | 2 | 兼容出口：标签解析已下沉至 core/tags.js。 | 已定案 | 兼容壳，转发标签解析模块（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/title-filter.js` | 106 | 按群头衔不回：在勾选的群里，专属头衔正好是某个词（默认「大肥鱼」）的成员说话、戳她，她都不理。 | 已定案 | 白名单群头衔过滤防机器人互聊（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/tool-scope.js` | 80 | 会话级的工具闸：群聊里「管理员开口才给本机工具」，以及给非完整权限会话 | 已定案 | 会话级工具白名单闸门动态开合（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/transcribe.js` | 85 | 语音转文字：云端 ASR、QQ 网关和 DSH SenseVoice。 | 已定案 | 云端渠道本地三路语音转文字（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/turn-helpers.js` | 79 | 戳回去、静默、一轮投递入口和后台发送的排队辅助。 | 已定案 | 回戳、沉默清态、防泄密与发送锁（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/turn-state.js` | 247 | `chat` 模块源码（turn-state.js） | 已定案 | 轮次状态机、超时恢复与空回补问（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/usage-accounting.js` | 50 | 一轮模型调用的用量怎么记账。 | 已定案 | Token汇总与模块归因记账（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/vision-routing.js` | 116 | 识图路由与兜底描述：决定聊天里的图片是直传模型、交给独立识图模型转述，还是降级成文字提示。 | 已定案 | 识图三态路由与独立代理转述（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B030 | `src/chat/visual-memory.js` | 335 | 后台视觉记忆沉淀：把聊天收到的照片、短视频关键帧、QQ 空间好友动态配图异步提炼为简洁中文摘要 | 已定案 | 后台视觉记忆异步提炼与配额防爆（留三层自愈/工具闭默认/发送锁；弃空壳/DSH/QQ耦合） |
+| B031 | `src/channels/adapter-facade.js` | 69 | 统一的 PlatformAdapter 外形，参考 AstrBot： | 讨论中 | 适配器门面包装与会话ID转换 |
+| B031 | `src/channels/bridge/index.js` | 320 | 通用 Bridge 适配器：标准 JSON 双向协议，同时支持出站 WebSocket 客户端与入站 HMAC 签名 Webhook + | 讨论中 | 通用JSON双向Bridge通道 |
+| B031 | `src/channels/forward-format.js` | 113 | 平台无关的合并转发文本格式化与引用摘要展开辅助（供 channels/* 与 chat/* 共用）。 | 讨论中 | 合并转发格式化与引用展开 |
+| B031 | `src/channels/ids.js` | 4 | 兼容出口：实现在 src/core/ids.js。 | 讨论中 | ids兼容再导出空壳 |
+| B031 | `src/channels/index.js` | 302 | 聊天平台的连接层：壳通过这里收发消息，不直接碰任何平台的接口。QQ 是第一个（./qq/），以后的飞书、企业微信照同一个接口写。 | 讨论中 | 通道契约校验与L2能力矩阵 |
+| B031 | `src/channels/manager.js` | 61 | 平台运行时：注册表 + 生命周期 + 统一事件。宿主只面对这个对象，不再自己给每个平台接事件。 | 讨论中 | 通道生命周期与统一事件总线 |
+| B031 | `src/channels/registry.js` | 216 | 平台适配器注册表：借鉴 AstrBot 的 PlatformAdapter / PlatformManager 分层。 | 讨论中 | 平台适配器静态注册表与元信息 |
+| B032 | `src/channels/shared/adapter-helpers.js` | 286 | 跨平台适配器共享深模块：有界去重缓存、私聊/群白名单门控、Token 并发刷新缓存、媒体读取与标准入站消息构造。 | 讨论中 | 去重白名单Token与入站构造 |
+| B032 | `src/channels/shared/audio-transcode.js` | 171 | 零 npm 依赖音频格式嗅探与托管 FFmpeg 转码适配（WAV / Ogg Opus / MP3 / AMR 互转与优雅降级）。 | 讨论中 | 魔数嗅探与FFmpeg转码降级 |
+| B032 | `src/channels/shared/webhook-crypto.js` | 257 | 零依赖 Webhook 统一安全验签与加解密工具：HMAC 常量时间比对、时间窗防重放、企微/飞书 AES-256-CBC 加解密、QQ | 讨论中 | Webhook验签防重放加解密 |
+| B032 | `src/channels/shared/ws-client.js` | 342 | 零依赖 Node 24 原生 WebSocket 长连接引擎：支持动态地址/鉴权头、心跳保活、指数退避重连、并发防重与错误脱敏。 | 讨论中 | WS重连退避心跳与唤醒探活 |
+| B033 | `src/channels/dingtalk/index.js` | 385 | 钉钉企业机器人适配器：优先使用官方 Stream Mode（WebSocket 长连接，无需公网 IP）并支持可选 HMAC Webho | 讨论中 | 钉钉Stream长连、HMAC与会话回复 |
+| B033 | `src/channels/feishu/index.js` | 580 | 飞书 / Lark 平台适配器：支持官方 WebSocket（PBBP2 长连接，无需公网端口）与可选加密 Webhook 回调。 | 讨论中 | 飞书PBBP2长连与Webhook媒体 |
+| B033 | `src/channels/feishu/pbbp2.js` | 171 | 零依赖飞书 PBBP2（Protocol Buffer Binary Protocol v2）长连接二进制帧编解码。 | 讨论中 | 零依赖PBBP2二进制帧编解码 |
+| B033 | `src/channels/qqbot/index.js` | 490 | QQ 官方 Bot（腾讯开放平台）适配器：支持官方 WebSocket Gateway 长连接（推荐，免公网 IP）与可选 Ed2551 | 讨论中 | QQ官方Bot网关、验签与回复 |
+| B034 | `src/channels/telegram/index.js` | 386 | Telegram 平台适配器：长轮询 Bot API，不要求公网端口。 | 讨论中 | Telegram长轮询、游标与容错 |
+| B034 | `src/channels/wechat-clawbot/index.js` | 538 | 微信 ClawBot / iLink 适配器：接入统一 core.qr 扫码登录、0o600 原子凭据保护、长轮询消息收发与托管 FFm | 讨论中 | 微信ClawBot扫码与长轮询 |
+| B034 | `src/channels/wecom/index.js` | 414 | 企业微信平台适配器：支持加密 Webhook 回调（GET echostr 核验 + SHA1 验签 + AES-256-CBC 解密） | 讨论中 | 企微AES加密回调与XML收发 |
+| B035 | `src/channels/qq/adapter.js` | 12 | AstrBot 风格的 QQ 适配器入口。平台只拿到统一 Adapter，OneBot 细节收在 transport。 | 讨论中 | QQ适配器薄门面装配 |
+| B035 | `src/channels/qq/cards.js` | 244 | QQ JSON / XML 卡片解析与聊天记录 resid 提取。纯函数，带输入长度裁剪与线性 XML 扫描（防 ReDoS）。 | 讨论中 | 卡片防ReDoS解析与resid提取 |
+| B035 | `src/channels/qq/contract.js` | 18 | QQ 平台契约：平台 id、能力、chatId 解析。不包含连接或业务。 | 讨论中 | QQ能力声明与chatId契约 |
+| B035 | `src/channels/qq/convert.js` | 210 | QQ / OneBot v11 事件 → 统一消息。纯函数。 | 讨论中 | OneBot消息段统一归一化 |
+| B035 | `src/channels/qq/diagnose.js` | 129 | 接 QQ 卡住时的一键诊断（Mac 版，参考原项目 b27ef5a 的思路重写）。 | 讨论中 | QQ连网关分步链路诊断 |
+| B035 | `src/channels/qq/face-table.js` | 333 | QQ 系统表情全表：id 是表情回应 / CQ 码里用的编号（QQ 的 QSid），name 是 QQ 里显示的名字（已去掉前缀斜杠）。 | 讨论中 | QQ系统表情329条静态映射表 |
+| B035 | `src/channels/qq/faces.js` | 126 | QQ 系统表情（小黄脸）：名字 ↔ 编号。她在回复里写 <face:捂脸>，发的时候换成 QQ 自带的表情，和文字在同一条消息里。 | 讨论中 | 系统表情目录缓存与编解码 |
+| B035 | `src/channels/qq/forward.js` | 112 | 合并转发：把聊天记录展开成文字，顺带收集里面的图片。转发里可以再套转发，所以按层往下拉。 | 讨论中 | 合并转发递归展开与防环限流 |
+| B035 | `src/channels/qq/inbox.js` | 224 | `channels/qq` 模块源码（inbox.js） | 讨论中 | 断线重连补拉与去重防抖 |
+| B036 | `src/channels/qq/index.js` | 178 | QQ 的连接：OneBot v11（macOS 上是你自己跑的 SnowLuma）。连网关、核对登录的是不是机器人号、补发队列、 | 讨论中 | QQ通道总装与生命周期接线 |
+| B036 | `src/channels/qq/notices.js` | 113 | QQ 通知事件翻成她能看懂的一句话。字段按 SnowLuma 的事件来；这里只管翻译，要不要记由中枢决定。 | 讨论中 | 撤回/群通知/输入状态转译 |
+| B036 | `src/channels/qq/outbox.js` | 198 | 网关未就绪时的本地发送队列：只在“确定没发出去”时入队，连接后补发。 | 讨论中 | 持久化补发队列TTL与防重 |
+| B036 | `src/channels/qq/qzone-ops.js` | 325 | QZone 8 个 Web CGI 操作的请求构造与响应解析。 | 讨论中 | QZone八项CGI读写操作 |
+| B036 | `src/channels/qq/qzone-parse.js` | 566 | QZone Web CGI 响应解析、凭据 Cookie/bkn 格式化与参数/结构映射纯函数。 | 讨论中 | QZone凭据计算与非标解析 |
+| B037 | `src/channels/qq/qzone-session.js` | 179 | QZone 会话凭据缓存与实例级串行限速 HTTP 传输（消除模块全局并发尾链状态）。 | 讨论中 | QZone凭据缓存与串行限速 |
+| B037 | `src/channels/qq/qzone-web.js` | 106 | QQ 空间 Web API 客户端门面。 | 讨论中 | QZone兼容客户端门面路由 |
+| B037 | `src/channels/qq/transport.js` | 363 | OneBot v11 transport：HTTP 调接口，WS（Universal）收事件，断线自动重连。 | 讨论中 | OneBot双轨传输心跳与回执 |
+| B038 | `src/channels/qq/features/actions.js` | 49 | QQ 的轻量动作：贴表情、戳一戳、输入状态、语音转 wav / 转文字。 | 讨论中 | 贴表情/戳一戳/撤回/输入/语音转码 |
+| B038 | `src/channels/qq/features/config.js` | 26 | QQ 平台读取配置的薄层：连接地址、启用状态、机器人号。 | 讨论中 | QQ端点/开关/机器人号与故障文案 |
+| B038 | `src/channels/qq/features/connection.js` | 46 | QQ 连接状态、登录信息、诊断、重连。连接本身由 transport 负责。 | 讨论中 | 登录态查询/诊断与阻塞等待重连 |
+| B038 | `src/channels/qq/features/contacts/index.js` | 328 | 内置模块：好友 / 加群申请与白名单。 | 讨论中 | 好友加群申请与白名单改配置工具 |
+| B038 | `src/channels/qq/features/diary/README.md` | 44 | 空间日记 | 讨论中 | 空间图文日记隐私边界与归档说明 |
+| B038 | `src/channels/qq/features/diary/archive.js` | 131 | 只归档已经取得的公开浏览图；不会截取桌面、私人聊天，也不会替管理员选择输出目录。 | 讨论中 | 公开浏览图按日防穿越去重归档 |
+| B038 | `src/channels/qq/features/diary/assets.js` | 94 | 预览和发布用同一份已缓存的图片；外部请求逐跳检查，接口只接受内容摘要。 | 讨论中 | 逐跳防SSRF图片下载与摘要缓存 |
+| B038 | `src/channels/qq/features/diary/diary-image.js` | 31 | 空间日记的配图：优先用今天她自己画的图，其次用今天收进表情库的表情包。 | 讨论中 | 旧版日记配图自动挑选(画作/表情) |
+| B038 | `src/channels/qq/features/diary/index.js` | 158 | 内置模块：空间日记。根据可公开的经历和当前心情写 QQ 空间说说。 | 讨论中 | 空间日记模块装配/工具/面板路由 |
+| B038 | `src/channels/qq/features/diary/media.js` | 127 | `channels/qq/features/diary` 模块源码（media.js） | 讨论中 | 图文日记草稿生成/选图纠错与署名 |
+| B039 | `src/channels/qq/features/diary/qzone-audience.js` | 4 | 兼容出口：实现在 src/core/qzone-audience.js。 | 讨论中 | 空间可见范围核心模块兼容重导出 |
+| B039 | `src/channels/qq/features/diary/qzone.js` | 376 | QQ 空间：按配置写日记、发说说和核对发布记录。 | 讨论中 | 空间说说发布/分页对账/定时配额 |
+| B039 | `src/channels/qq/features/diary/sources.js` | 177 | 图文日记只取表情、公开浏览记录和管理员明确指定的目录，不读取聊天流水或私人记忆。 | 讨论中 | 日记素材采集/链接重构/防穿越扫描 |
+| B039 | `src/channels/qq/features/dispatch.js` | 40 | 核对登录通过后的事件分发：raw → message / poke / notice / 群文件。 | 讨论中 | 核对后入站事件去重与分类分发 |
+| B039 | `src/channels/qq/features/events.js` | 67 | QQ 入站事件的二次归类：戳一戳、群文件、通知、正在输入。 | 讨论中 | 群文件/戳一戳/通知/输入态归一 |
+| B039 | `src/channels/qq/features/face-codec.js` | 12 | QQ 系统表情编解码：<face:名字> ↔ face id，以及文本到消息段。 | 讨论中 | QQ系统黄豆表情标签编解码薄层 |
+| B039 | `src/channels/qq/features/gate-status.js` | 66 | 网关状态 + 登录核对：连接状态机、核对登录号是不是机器人、核对期间先把事件攒着。 | 讨论中 | 网关连接状态机与代次登录门控 |
+| B039 | `src/channels/qq/features/group-admin/index.js` | 131 | 内置模块：群管。管理员开口时禁言、解禁、踢人、改头衔、发公告；她知道自己在每个群是什么身份。 | 讨论中 | 群禁言/踢人/名片/头衔/公告工具 |
+| B039 | `src/channels/qq/features/history.js` | 20 | QQ 历史消息：只封装 OneBot 的 get_group_msg_history / get_friend_msg_history。 | 讨论中 | OneBot群聊与私聊历史消息封装 |
+| B039 | `src/channels/qq/features/index.js` | 15 | 原生集成的 7 个 QQ 平台专属能力，保留原有 id 与业务配置键。 | 讨论中 | 7个QQ原生专属功能聚合注册表 |
+| B040 | `src/channels/qq/features/lifecycle.js` | 37 | QQ 适配器生命周期：启动/停止/看门狗/清理。 | 讨论中 | 适配器启停/错号熔断看门狗/销毁 |
+| B040 | `src/channels/qq/features/login.js` | 91 | QQ 登录核对：连上后确认是机器人号；核对期间暂存事件，通过后补处理。 | 讨论中 | 登录号核对/事件暂存与断线补漏 |
+| B040 | `src/channels/qq/features/outbound.js` | 63 | QQ 出站：发消息、发文件，以及网关没连上时的补发队列决定。 | 讨论中 | 消息文件发送与确定失败入补发队 |
+| B040 | `src/channels/qq/features/outbox-flush.js` | 33 | 补发队列：连接恢复后按 outbox 的 TTL 重发。用工厂延迟创建，避免在 ready()/channel 初始化前触发 TDZ。 | 讨论中 | 连接恢复后补发队列代次冲刷器 |
+| B040 | `src/channels/qq/features/outbox-wiring.js` | 49 | 补发队列的接线：把 outbox、网关调用与「发出了就广播 delivered」连起来，并按间隔定时重试。 | 讨论中 | 补发定时重试/气泡屏障与送达广播 |
+| B040 | `src/channels/qq/features/people.js` | 39 | QQ 的人和群：只做 OneBot action 封装，不负责消息收发或业务策略。 | 讨论中 | 群成员/群资料/陌生人信息查询 |
+| B040 | `src/channels/qq/features/profile/index.js` | 244 | 内置模块：管理员私聊时查看自己的 QQ 资料，以及按权限修改昵称、签名、头像。 | 讨论中 | 查发改QQ昵称签名头像工具集合 |
+| B040 | `src/channels/qq/features/profile/qq-profile.js` | 169 | 只读查询机器人自身的 QQ 资料；头像按需交给视觉模型描述。 | 讨论中 | 只读查自身QQ资料与视觉识头像 |
+| B040 | `src/channels/qq/features/qq-api/actions.js` | 129 | SnowLuma 的 OneBot 接口清单：qq_api 工具按这张表放行。 | 讨论中 | 110+条OneBot/SnowLuma接口白名单表 |
+| B040 | `src/channels/qq/features/qq-api/index.js` | 317 | QQ 渠道内置功能：QQ 接口。SnowLuma 能做的事太多，不一个个写工具：一张权限表（actions.js）加两个工具， | 讨论中 | 通用OneBot查调元工具与出站清洗 |
+| B041 | `src/channels/qq/features/qq-tools/index.js` | 430 | QQ 渠道内置功能：基础 QQ 工具。翻聊天记录；管理员私聊里还能让她主动给别人发消息、发文件。 | 讨论中 | 翻历史/搜流水/卡片/收发文件工具 |
+| B041 | `src/channels/qq/features/qq-tools/qq-file.js` | 54 | 读别人发来的 QQ 文件：私聊文件段自带下载地址，群文件要用 file_id 去换。只读文本类文件。 | 讨论中 | 文本文件白名单下载/解码与防注入 |
+| B041 | `src/channels/qq/features/quote.js` | 91 | 引用消息的补取：引用段只有 message_id 时，从历史里找回原文。 | 讨论中 | 引用补取/归属校验与合并转发展开 |
+| B041 | `src/channels/qq/features/qzone-social/index.js` | 52 | QQ 渠道内置功能：空间互动。逛好友动态点赞评论，回复自己说说下的新评论。 | 讨论中 | 空间互动心智接入与定时巡检路由 |
+| B041 | `src/channels/qq/features/qzone-social/social.js` | 418 | QQ 空间互动：回复自己说说下的新评论；逛好友动态，偶尔点个赞、评一句。 | 讨论中 | 空间回复评论/逛好友动态与频控 |
+| B041 | `src/channels/qq/features/stickers-qq.js` | 200 | QQ 专有表情：从机器人号「我喜欢的」导入。通用表情库不直接碰 OneBot。 | 讨论中 | QQ收藏表情导入/偷表情与市场表情 |
 | B042 | `src/mind/README.md` | 78 | 心智核心 | 未读 | - |
 | B042 | `src/mind/budget.js` | 4 | 兼容出口：实现在 src/core/tokens.js。 | 未读 | - |
 | B042 | `src/mind/clock.js` | 4 | 兼容出口：实现在 src/core/clock.js。 | 未读 | - |
