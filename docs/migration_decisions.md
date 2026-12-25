@@ -4,7 +4,7 @@
 > **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–6、49 批非业务资产与 `B061` 已定案，波次 7 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–7、49 批非业务资产与 `B061` 已定案，收官波次 8 精读完毕待拍板）。
 
 ---
 
@@ -291,3 +291,32 @@
 - 本地与云端 **生视频全套**（MiniMax Hailuo、自定义异步生视频、4 帧自检与宽松确认词门控，`B062: video/*`）。
 - 过时语音/灰产/搜歌爬虫：`edge-tts` 私有 venv、BreezeBlue 灰产登录领额度、网易云 `netease.js` 爬虫、`local_music.js` 全盘扫歌、`.no-vocals.json`、Codex 生图 OAuth、Pollinations 中文转译特判与旧 `BUILTINS`（含已搁置 `bili`）（`B056–B060`, `B063`）。
 - 旧仓工程债务：双轨重复抽帧代码、散落 `~/Kith/rvc` 与 `.Trash` 路径、同步非原子 JSON 缓存、Base64 帧驻留内存、`wav.js` 空壳、DSH `speechToText`/OneBot 专属自检、`ffmpeg -i` 靠退出码 1 测时长与空 `catch {}` 吞错（`B056–B060`, `B062–B063`）。
+
+---
+
+### 波次 7 瘦身定案（特性层 `B064–B069`，共 6 批 / 34 文件）
+
+#### 1. 保留进 v1.0（融入统一 Swift 6 原生架构最优解重实现）
+1. **云端生图防幻觉与厂商兼容细节**（`B064: imagegen.js, imagegen-providers.js, image-shape.js`）：模型无视觉/未自看时显式禁止按提示词瞎编画面细节；火山方舟 Seedream 显式 `watermark: false` 关默认水印；OpenAI 兼容端点 400 拒收 `response_format`/`image_size` 时动态剥参重试；按宽高比优先对齐厂商离散尺寸。
+2. **双路角色口吻转述与桌面即时撤回防过时告警**（`B066: her-voice.js, notice.js`）：空闲走主会话、会话正忙（如等 L2 确认防死锁）切独立短问并校验 `must` 关键词（缺失重试 1 次、再败退模板）；突发告警 8s 合批（上限 8 条），用户在桌面处理完后即时 `cancel(id)` 撤回缓冲防手机收到过时审批提醒。
+3. **本地 `mflux` 系统证书注入、国内双源回退与参考图安全降级**（`B065: local-image-presets.js, local-image.js`）：注入 `truststore` 复用 macOS 系统根证书解决代理 SSL 断连；`hf-mirror`/ModelScope 自动回退；非编辑模型收到参考图安全降级为文生图并记日志。
+4. **4 项高频刚需运维/审阅闭环**（`B068–B069: mind-self-routes.js, mind-memory-routes.js, misc-routes.js, model-routes.js`）：
+   - 模型连通性 Ping 延迟与首字测速；
+   - 人格快照双版本 Diff + 范围清理非钉选旧版 + 成长蓝点已读确认；
+   - 向量索引回填进度查询 + 单条记忆仅主人私聊锁；
+   - 人格卡分节 AI 润色预览（传入他节标题防串写，仅返预览不自动保存）。
+5. **全部 C 类 5 组实战防坑细则**（纳入后续 `docs/specs/` 工程规范）：
+   - 本地 `mflux` 必带 `--low-ram` 并**按三档硬件内存（`≤16GB` / `24–36GB` / `≥48GB`）动态计算 `--mlx-cache-limit-gb`**（严禁写死 4GB），严格串行队列（上限 4），`--prompt=${prompt}` 等号传参防选项注入，宽高对齐 32 倍数，下载设 `HF_HUB_DISABLE_XET=1` + 锁 `revision`，推理强制 `HF_HUB_OFFLINE=1`，每预设挂 `licenseUrl` 接许可弹窗；
+   - 云端生图命中违禁审核强制 `fallbackable = false` 禁走备用链，CDN 下载超时放宽至 **120s**（20MB 上限 + 真实 `image/*` 校验），**Gemini 改用 `x-goog-api-key` 头**（禁用 `?key=` Query），`resolveDrawImage` 禁接模型传入任意路径/URL；
+   - `web_read` 补齐 **GBK/GB18030 中文编码探测**与 **Apple 原生 `PDFKit`**（加体积/页数/字数软截断），逐跳重定向校验真实 IP，O(N) 线性清洗配等长 ASCII 小写与拦截 `0xD800–0xDFFF` 代理区码点，外文用**每次随机 Nonce 围栏**防 Prompt 注入并做会话限流；
+   - 运行环境盘点与防误删：macOS APFS 大小写不敏感路径护栏 + 硬封个人目录与核心数据/模型权重 + 逐段 `lstat`/`realpath` 双保险 + `rm` 前二次复核 `pyvenv.cfg` 与忙碌锁 + `mutating` 全局互斥 + `dev:ino` 硬链与嵌套路径去重 + **`scanEpoch` 版本号**防旧扫描覆盖清理后新态；
+   - 运维/REST 接口：草稿切 `baseUrl` 拉 `/models` 仅归一化端点一致才复用旧 Key，高危写操作强制 POST + 自定义头守卫 + `confirm === true`，禁删当前启用人格，头像上传按解码字节（5MB）+ 魔数双检，人格回滚同步落盘防库卡分裂。
+
+#### 2. 延后至 v1.1
+- `ComfyUI` 工作流直连、自定义 HTTP 模板生图、按需多帧 GIF 生图（`B064`）。
+- 本地多 LoRA 挂载与自定义模型路径（`B065`）。
+
+#### 3. 彻底废弃
+- Codex OAuth 非公开端点生图与明文 Token（`B064`）。
+- Gemini `?key=` URL Query 传密钥、写死 `--mlx-cache-limit-gb 4` 与 `1024` 上限、散落 `<HOME>/Kith/imagegen` / `.dsh/qwen-studio` / 系统 `tmpdir()`、5 套碎片 Python venv 拓扑（`B064–B065`, `B069`）。
+- DSH 宿主探针（`host-routes.js`）与工作区审批开关（`notice.js`）、QQ 单平台专属路由（`/onebot/*`/头衔/OrbStack）、拟人投喂/哄睡接口、手写 Node 路由胶水与空 `catch {}` 吞错（`B066`, `B068–B069`）。
