@@ -4,7 +4,7 @@
 > **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–3 与 49 批非业务资产已定案，波次 4 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–4 与 49 批非业务资产已定案，波次 5 精读完毕待拍板）。
 
 ---
 
@@ -169,3 +169,58 @@
 - 让 LLM 修改系统白名单的 `qq_whitelist` 工具（属 L3 高敏配置，`B038`）。
 - 企业微信非标自创 WS 中继模式（`B034`）、双轨重复能力常量 `CAPS + L2_CAPS`（`B031/B033/B034`）、适配器私写明文凭据文件 `clawbot-auth.json`（`B034`）。
 - D 类全部 5 项历史债务与旧仓实机协议 Bug：SnowLuma/Docker/`6081`/`ownerQQ`/`botQQ` 单号偏科与 `isLegacyDirectRecord`；全平台 Base64 媒体驻留内存与 `resolveMediaBuffer` 路径穿越漏洞；飞书先处理后 ACK/PBBP2 早退/企微 JSON 当图片/Telegram 漏 SSRF/钉钉 `isInAtList ?? true`/QQBot 丢多附件/微信虚假 `quote` 声明；WS Query 明文 Token、`24×500ms` 轮询重连、同步文件写与空 `catch {}` 吞错；纯兼容空壳与 JS 轮子（`B031–B041`）。
+
+---
+
+### 波次 4 瘦身定案（心智核心 `B042–B051`，共 10 批 / 70 文件）
+
+> **核心裁决原则**：立足 macOS 终版蓝图，彻底砍除虚拟宠物数值仿真与过度工程化，聚焦真正提升日常陪伴体感的记忆/演化硬核底座。
+
+#### 0. 🔍 原仓人格自动更新未触发 6 重代码级根因诊断与新仓根治清单
+1. **死绑虚拟身体「整夜入睡→醒来」事件且离线补算静默丢弃 `woke`，核心无轮次计数与内置调度**（`src/mind/index.js:372-386, 399-406`、`src/mind/conversation.js:209-357`、`src/mind/store.js:18-172`、`src/mind-adapter/body.js:240-260`、`src/mind/body/index.js:14, 158-213, 234`、`src/mind-adapter/lifecycle.js:137-138`）：SQLite 无轮次表；离线/Mac 合盖 `≥24h` 走 `advance()` 补算时 `wakeUp()` 返回的 `woke` 被丢弃；午睡/熬夜未入眠均跳过 `mind.sleep()`。
+   - **新仓根治**：彻底砍除虚拟作息耦合；GRDB 持久化 `turns_since_evolution` 与 `last_evolved_at`，达 `30–50` 轮且间隔 `≥24h` 即置位待复盘标记，由独立调度器在凌晨低载或空闲期强制执行，离线跨夜重启自动补跑。
+2. **证据采集搭车在记忆编码巨型 JSON 请求（`maxTokens=2500`）+ 补记队列显式跳过 + 苛刻校验静默丢弃**（`src/mind/index.js:304-308`、`src/mind/memory/encode-batch.js:65-72, 95-122, 187-191`、`src/mind/personality/index.js:158-206`）：19 项特质基线被标为“可选”挤在同一编码请求里易截断省略；连续 3 次解析失败直接推游标永久跳批；补记队列跳过 `getEncodeExtra()`/`onEncoded()`；`observe()` 强校 1-based 行号、`dir === 'out'` 与英文 `TRAIT_IDS`，稍偏即静默 `continue` 零日志。
+   - **新仓根治**：人格复盘与记忆编码彻底解耦，采用独立专用复盘 Prompt + 严格 Structured Output JSON Schema + 可重试队列 + 全链路结构化可观测日志，直接消费已落库对话切片。
+3. **五重数值门禁叠加 + 1v1 遭 `ownerInfluenceCap=0.6` 与 `pull=0.65` 双重打折 + `0.14–0.15` 宽档边界才注入 Prompt**（`src/mind/personality/nightly.js:36-64, 91-122`、`src/mind/personality/index.js:230-241`、`src/mind/personality/traits.js:198-206`、`src/mind/params.js:136-156`）：14 天 ≥3 个不同自然日同向证据 + 步进打折剩 `0.006–0.012`/步 + 走一步清空旧证据冷却 3 天 + 跨 `0.14–0.15` 宽档边界才进 Prompt + 14 天无新证据自动回落基线，1v1 需数月才可能现身。
+   - **新仓根治**：废除 19 维微步衰减、`ownerInfluenceCap` 暴力压折与 14 天回落反噬；独立复盘直接产出结构化维度增量提案（带单次幅值护栏），新演化即亮「成长印记蓝点」供审阅、锁定与整版回滚。
+4. **私聊习惯致命可见性自杀 Bug：`shareable=false` 撞上 `selfPrompt` 硬传 `shareableOnly: true`**（`src/mind/index.js:301, 306, 381-393`、`src/mind/personality/index.js:244-250`、`src/mind/personality/habits.js:154-169`）：所有 1v1 私聊习惯均标 `shareable = false`，但主人私聊调 `selfPrompt({ publicOnly: false })` 竟硬传 `shareableOnly: true`（群聊 `publicOnly: true` 又整行跳过），导致私聊习得习惯双端 100% 永不可见；叠加 2-gram `similar >= 0.5` 碎片化难激活。
+   - **新仓根治**：按 `character_id` 物理隔离，1v1 主私聊严禁误用 `shareableOnly` 过滤；习惯合并改由独立复盘 LLM 语义归并。
+5. **无共享并发锁 + `sleep.js` 末尾预算饿死 + 水位线无条件前移 + 内存态防重入丢失**（`src/mind-adapter/encoding.js:14-21`、`src/mind/memory/sleep.js:29, 262-317`、`src/mind/memory/embedding-ops.js:27-35`、`src/mind/self/index.js:206-226`、`src/mind/index.js:367-376, 383`、`src/mind-adapter/lifecycle.js:101-118`）：`encodeTick()` 与 `sleep.js` 不共享锁致并发触发 `unchanged() === false` 整批作废；`nightly()` 排在 `encode/reembed/review(≤17)/reconsolidate(≤20)/recompute(≤20)/dream` 最末位遭共用预算饿死并被吞成 `'预算用完'`，且 `sleep.lastAt = now()` 仍无条件前移永久漏失窗口；`updateStory` 另卡 7 天高分阈值；`inferTraits` 仅重试 1 次 15s 失败即永久卡 0.5；内存 `let sleeping = false` 重启丢失。
+   - **新仓根治**：所有后台整理/复盘统一经 SQLite 持久化状态机 + 单一串行 Actor 锁调度；人格演化享有**独立水位线与独立预留预算**（受 `BudgetGuard` 显式告警而非静默吞错），优先于低优批量整理。
+6. **自主改卡工具 `mind_change_self` 无反思驱动且多重硬拦截**（`src/mind-adapter/tools.js:40, 197-210`、`src/mind/self/index.js:27-37, 104-169`、`src/mind-adapter/inner.js`）：仅挂主人私聊且描述劝阻改动、无后台反思调用通路、命中正则即拒收。
+   - **新仓根治**：废弃聊天回合整卡直改工具，全部演化收口至周期独立复盘结构化提案闭环。
+
+#### 1. 保留进 v1.0（融入统一 Swift 6 + GRDB v7 原生架构最优解重实现）
+1. **彻底根治人格自动演化的全套新仓机制**（见上 §0，零虚拟作息依赖、独立复盘、独立预算与水位线）。
+2. **FSRS-4.5 遗忘曲线 + 三级清晰度渲染 + 软归档与夜间情绪淡化**（`B045: curve.js, forget.js`；`B046: render.js, recall.js`；`B047: strengthen.js`）：按留存率渲染 `clear / vague / tip`，过期事实 `0.6x` 降权保留轨迹。
+3. **相对日期自动定锚（引号内豁免）+ `toldTo` 防复读机 + 生日/相识周年提前 3 天提醒**（`B047: text.js, working.js, special.js`）。
+4. **约定（`intention`）与牵挂（`pending`）双轨语义 + 核对少量原话防脑补 + 日/周/月分层回顾直出**（`B045: encode-batch.js, followups.js`；`B046: review.js, recall.js`；`B047: special.js, working.js`）：代码层强制主客降级（他人转述降为 `hearsay`）；长时段无线索词直出月/周回顾省 Token。
+5. **显式记忆向量去重合并（sim ≥ 0.9）+ 夜间语义提炼 ≥2 自然日双日证据门槛防造谣 + 极简 1–2 跳联想扩散 + 短追问 `contextCue` 补全**（`B042: conversation.js`；`B046: links.js, recall.js, sleep.js`；`B047: working.js`）。
+6. **SQLite 损坏自愈留证 + `VACUUM INTO` 快照 + `SAVEPOINT` 嵌套事务 `onRollback` LIFO 内存撤销 + 删记忆级联清除衍生证据/墓碑防复活**（`B042: deletion-log.js`；`B044: store.js, snapshots.js`；`B045: deletion.js`；`B050: habits.js`；`B051: self/index.js`）。
+7. **角色卡冷启动维度推导 + 零 LLM `publicPersonaStyle` 对外脱敏提炼 + 仅注入跨档自然变化句**（`B050: personality/index.js`；`B051: self/public-style.js, relations/describe.js`）。
+8. **纯内存确定性多日回放测试器 `replayMind`**（`B043: replay.js`）：作为 Swift 端记忆衰减与人格演化的确定性回归测试底座。
+9. **1v1 极简关系卡直接融合进 v1.0 结构化「相处动态层」**（`B044: store-v5.js`；`B051: relations/index.js`）：将「互称 / 共同老梗 / 雷区 / 共同瞬间（手改自动锁定）」直接融入既有结构化相处动态层，零新增概念、零新增页面，与可控人格演化浑然一体。
+10. **全部 C 类 5 组记忆/存储/演化防坑细则**（纳入后续 `docs/specs/` 工程规范）：
+    - 编码防撤回偷渡（LLM 返回落库前重验 `unchanged()`）、活跃群 30min 防饿死、400 敏感拒收标 `skipped` 推游标、读写双向 `sanitizeMemoryGist`、改 `gist` 立即失效旧向量；
+    - SQLite 虚拟生成列回放过滤、损坏自愈连带移走 `-wal`/`-shm`、拦 `user_version > SCHEMA_VERSION`、`VACUUM INTO`/关库前 `TRUNCATE` checkpoint、历史分批小事务裁剪、禁 `LIKE` 查平台 ID、禁 UUID `MAX(id)` 缓存版本键；
+    - Embedding `401/402/403` 30min 冷却降级 FTS5（换 Key 即清）、4s 超时防卡首字、严格 `(model, dim)` 隔离、泛词降权 `0.25`、500 分块消 N+1、定时提醒禁截断「最近 200 条」、遗忘豁免未到期约定、提醒 `sending → sent / uncertain` 原子锁、`workingMemory` 异步验 `isCurrent()`；
+    - 派生记忆完整祖先血缘 fail-closed + 环检测、联想每跳重验可见性、高敏正则先 `NFKC + 去空白与 \p{Cf}`、20min 前后句连坐、**群聊严禁解开私聊心结**且和好继承更严作用域、无来源条目 fail-closed 至私密、`< 2` 字称呼禁全局子串替换、引号括号深度感知拆句、版本回滚前交叉过滤已删经历防复活；
+    - （v1.1 情绪/日记防坑留档）禁直灌情绪名与数值、混合情绪防抵消、反思日记禁将脑补当事实入库、预算熔断不扣冷却。
+
+#### 2. 延后至 v1.1
+- 轻量化连续情绪余韵（6–8 核心情绪/二维连续态 + 行为语气翻译器，`B048`）。
+- 凌晨反思日记 & 夜间做梦（`B045/B048/B049`）。
+- 单窗轻量 `visual_memories` 后台视觉记忆库（`B044`）。
+- 远端 Reranker 精排与私聊摘录跨群授权分享/撤回工作流（`B045–B046`）。
+- 多人群像社会认知引擎（非主人 7 级关系/`tom.knowledge`/`rivalry`/`debt`/`flirts`/30 天衰减）、McAdams 自我故事自传、分场合动态特质微提示（`B050–B051`）。
+- 非主人跨平台身份合并/解绑、共现关系星图及后台布局线程、忘掉某人 30 天回收站、旧仓数据导入器（`B042–B043`）。
+
+#### 3. 彻底放弃
+- 纯时钟时段微氛围提示（`B048: body/index.js` L429–438）。
+- 虚拟身体全套数值仿真（饥饿值/投喂/精力/Borbély 睡眠/强制入睡/午睡/倒时差 7 天补算，`B048`）。
+- 66 种情绪大辞典、成人情绪枚举与随机迁怒/疲劳拖慢回复 2.5 倍（`B048`）。
+- 全天候闲时意识流轮询 + 16 项需求缺口 + Steel TMT + Rescorla–Wagner 强化学习（`B048–B049`）。
+- 记忆再巩固故意篡改/串味（`reconsolidate`，`B046–B047`）。
+- BFI-2 19 维学术特质非线性衰减、Sternberg 爱情三角数值化、`traitSteps` 倒推覆写历史表、聊天回合 `mind_change_self` 整卡直改与 2-gram 习惯归并（`B050–B051`）。
+- 每轮回复前同步阻塞的 6 维 CPM 评价 + Levelt 计划拆分 + 主回复强套 JSON 壳 + 100+ 学术微参数表（`B042–B043`）。
+- D 类全部历史债务：反范式巨型 `episodes.json` 全表扫、`protectedText LIMIT 250` 漏检、`kv` 大 Blob 覆盖、`ORDER BY random()`、JS 内存向量轮子、短词 `LIKE` 扫表、双轨随访并存、巨型惰性闭包胶水与 600+ 行上帝文件、透传空壳与 `Math.random`/空 `catch {}` 吞错（`B042–B051`）。
