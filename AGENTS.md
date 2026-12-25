@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 1 / Step 7b 完成（SubprocessEnvironment / ProcessGroupRunner / ManagedFFmpeg 实测通过），待推进 Step 8`
+- **当前阶段**：`Phase 1 / Step 8a 完成（双轨加密密钥存储与换端点强制清密实测通过），待推进 Step 8b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
