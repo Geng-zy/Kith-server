@@ -1,0 +1,10 @@
+--swiftversion 6.3
+--indent 4
+--maxwidth 120
+--wraparguments before-first
+--wrapcollections before-first
+--trailingcommas always
+--importgrouping alpha
+--self remove
+--stripunusedargs closure-only
+--exclude .build,DerivedData

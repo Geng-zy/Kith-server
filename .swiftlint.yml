@@ -1,0 +1,54 @@
+included:
+  - Sources
+  - Tests
+  - Package.swift
+
+excluded:
+  - .build
+  - DerivedData
+
+file_length:
+  warning: 400
+  error: 500
+  ignore_comment_only_lines: true
+
+line_length:
+  warning: 120
+  error: 140
+  ignores_urls: true
+  ignores_comments: true
+
+type_body_length:
+  warning: 250
+  error: 350
+
+function_body_length:
+  warning: 60
+  error: 100
+
+cyclomatic_complexity:
+  warning: 12
+  error: 20
+
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - fatal_error_message
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - sorted_imports
+
+disabled_rules:
+  - trailing_comma
+
+custom_rules:
+  no_bare_try_optional:
+    name: "No Bare try?"
+    regex: '\btry\?'
+    message: "严禁无理由 try? 吞错；若为可预期非致命忽略，请在同行注明 // try?-ok: 语义说明"
+    severity: error
+  no_unjustified_unchecked_sendable:
+    name: "No Unjustified @unchecked Sendable"
+    regex: '@unchecked\s+Sendable'
+    message: "严禁无理由 @unchecked Sendable；须优先使用值语义、Actor 或同步原语"
+    severity: error
