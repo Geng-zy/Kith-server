@@ -287,6 +287,7 @@ struct MemoryAndPowerTests {
         #expect(s1.state == .active)
         #expect(s2.state == .active)
         #expect(s2.isHoldingAssertion == true)
+        #expect(s2.isAppNapDisabled == true)
         #expect(backend.snapshotState().createCount == 1)
         #expect(backend.snapshotState().activeIDs.count == 1)
 
@@ -296,30 +297,35 @@ struct MemoryAndPowerTests {
         let s3 = try await controller.refreshPowerState()
         #expect(s3.state == .deferredLowBattery)
         #expect(s3.isHoldingAssertion == false)
+        #expect(s3.isAppNapDisabled == false)
         #expect(backend.snapshotState().activeIDs.isEmpty)
 
         // Starting an active voice call during low battery MUST re-acquire assertion so the call never drops.
         let s4 = try await controller.begin(reason: .activeVoiceCall)
         #expect(s4.state == .active)
         #expect(s4.isHoldingAssertion == true)
+        #expect(s4.isAppNapDisabled == true)
         #expect(backend.snapshotState().activeIDs.count == 1)
 
         // Ending voice call while still on 15% battery returns to .deferredLowBattery.
         let s5 = try await controller.end(reason: .activeVoiceCall)
         #expect(s5.state == .deferredLowBattery)
         #expect(s5.isHoldingAssertion == false)
+        #expect(s5.isAppNapDisabled == false)
 
         // Plugging AC back in automatically restores assertion.
         backend.setPowerSource(PowerSourceSnapshot(isOnACPower: true, batteryPercentage: 16))
         let s6 = try await controller.refreshPowerState()
         #expect(s6.state == .active)
         #expect(s6.isHoldingAssertion == true)
+        #expect(s6.isAppNapDisabled == true)
 
         // releaseAll() is idempotent and leaves zero leaked assertions.
         let s7 = try await controller.releaseAll()
         let s8 = try await controller.releaseAll()
         #expect(s7.state == .inactive)
         #expect(s8.state == .inactive)
+        #expect(s8.isAppNapDisabled == false)
         #expect(backend.snapshotState().activeIDs.isEmpty)
         #expect(observedStates.withLock { $0.contains(.deferredLowBattery) } == true)
     }

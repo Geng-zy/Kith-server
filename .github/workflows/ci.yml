@@ -13,7 +13,7 @@ concurrency:
 jobs:
   guard-and-test:
     name: Static Guard, Lint & Xcode MLX Test Gate
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,27 +22,39 @@ jobs:
         run: |
           set -euo pipefail
           best_app=""
-          best_ver="0.0"
+          best_key="00000.00000.00000.00000"
+          best_desc=""
 
           for app in /Applications/Xcode*.app; do
             [[ -d "$app" ]] || continue
-            lower_name=$(basename "$app" | tr '[:upper:]' '[:lower:]')
-            if [[ "$lower_name" == *beta* || "$lower_name" == *rc* ]]; then
+            base=$(basename "$app")
+            lower_name=$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')
+            if [[ "$lower_name" == *beta* || "$lower_name" == *rc* || "$lower_name" == *release_candidate* ]]; then
               continue
             fi
             swift_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
-            [[ -x "$swift_bin" ]] || continue
-            ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
-            [[ -n "$ver" ]] || continue
-            major=${ver%%.*}
-            minor=${ver#*.}
-            if (( major > 6 || (major == 6 && minor >= 3) )); then
-              best_major=${best_ver%%.*}
-              best_minor=${best_ver#*.}
-              if (( major > best_major || (major == best_major && minor >= best_minor) )); then
-                best_ver="$ver"
-                best_app="$app"
-              fi
+            xcodebuild_bin="$app/Contents/Developer/usr/bin/xcodebuild"
+            [[ -x "$swift_bin" && -x "$xcodebuild_bin" ]] || continue
+
+            swift_ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            [[ -n "$swift_ver" ]] || continue
+            s_major=${swift_ver%%.*}
+            s_minor=${swift_ver#*.}
+            if (( s_major < 6 || (s_major == 6 && s_minor < 3) )); then
+              continue
+            fi
+
+            xcode_ver=$(DEVELOPER_DIR="$app/Contents/Developer" "$xcodebuild_bin" -version 2>/dev/null | sed -nE 's/^Xcode ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            x_major=${xcode_ver%%.*}
+            x_minor=${xcode_ver#*.}
+            x_major=${x_major:-0}
+            x_minor=${x_minor:-0}
+
+            sort_key=$(printf '%05d.%05d.%05d.%05d' "$s_major" "$s_minor" "$x_major" "$x_minor")
+            if [[ "$sort_key" > "$best_key" ]]; then
+              best_key="$sort_key"
+              best_app="$app"
+              best_desc="Xcode ${xcode_ver:-unknown} / Swift ${swift_ver}"
             fi
           done
 
@@ -52,7 +64,7 @@ jobs:
             exit 1
           fi
 
-          echo "Selected stable Xcode: $best_app (Swift $best_ver)"
+          echo "Selected stable Xcode: $best_app ($best_desc)"
           sudo xcode-select -s "$best_app/Contents/Developer"
           xcodebuild -version
           swift --version

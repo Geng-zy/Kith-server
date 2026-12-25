@@ -263,7 +263,7 @@ public actor KithDaemonRuntime {
                 result: .ok(.acknowledged)
             )
 
-        case .sendMessage, .cancelTask:
+        case .sendMessage, .sendWebRTCSignal, .cancelTask:
             return DaemonResponse(
                 requestID: request.id,
                 protocolVersion: .current,

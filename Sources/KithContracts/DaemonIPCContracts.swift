@@ -60,6 +60,7 @@ public enum DaemonRequestPayload: Sendable, Equatable, Codable {
     case hardwareSnapshot
     case reclaimModels(reason: String)
     case sendMessage(channelID: ChannelEntityID, text: String, attachmentRelativePaths: [String])
+    case sendWebRTCSignal(WebRTCAudioTrackSignal)
     case cancelTask(taskID: String)
     case shutdown
 
@@ -70,6 +71,7 @@ public enum DaemonRequestPayload: Sendable, Equatable, Codable {
         case .hardwareSnapshot: return "hardwareSnapshot"
         case .reclaimModels: return "reclaimModels"
         case .sendMessage: return "sendMessage"
+        case .sendWebRTCSignal: return "sendWebRTCSignal"
         case .cancelTask: return "cancelTask"
         case .shutdown: return "shutdown"
         }
@@ -195,8 +197,12 @@ public enum DaemonServerEvent: Sendable, Equatable, Codable {
     case channelEvent(ChannelEvent)
     case taskProgress(BackgroundTaskProgress)
     case storageAndMemoryChanged(memoryTier: HardwareMemoryTier, volumeStatus: ExternalVolumeStatus)
+    case webRTCSignal(WebRTCAudioTrackSignal)
     case daemonShuttingDown(pid: Int32, reason: String)
 }
+
+/// Alias preserving semantic clarity when referencing daemon server push event payloads.
+public typealias DaemonEventPayload = DaemonServerEvent
 
 /// Top-level local UDS IPC frame (4-byte big-endian length prefix + UTF-8 JSON payload).
 public enum DaemonIPCFrame: Sendable, Equatable, Codable {

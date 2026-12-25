@@ -42,10 +42,38 @@ struct ProcessAndFFmpegTests {
         #expect(throws: KithDomainError.self) {
             _ = try SubprocessEnvironment(paths: paths, extraVariables: ["uv_cache_dir": "/tmp/evil"])
         }
+        #expect(throws: KithDomainError.self) {
+            _ = try SubprocessEnvironment(paths: paths, extraVariables: ["HUGGINGFACE_HUB_CACHE": "/tmp/evil"])
+        }
+
+        // Invalid proxy or mirror schemes and control characters must be explicitly rejected.
+        #expect(throws: KithDomainError.self) {
+            _ = try SubprocessEnvironment(
+                paths: paths,
+                proxy: SubprocessProxyConfig(allProxy: "file:///etc/passwd")
+            )
+        }
+        #expect(throws: KithDomainError.self) {
+            _ = try SubprocessEnvironment(
+                paths: paths,
+                mirrors: .custom(hfEndpoints: ["ftp://invalid.mirror.example"])
+            )
+        }
+        #expect(throws: KithDomainError.self) {
+            _ = try SubprocessEnvironment(
+                paths: paths,
+                mirrors: .custom(pypiIndexURLs: ["https://mirror.example/simple\nEVIL=1"])
+            )
+        }
 
         let env = try SubprocessEnvironment(
             paths: paths,
-            proxy: SubprocessProxyConfig(httpsProxy: "http://127.0.0.1:7890", noProxy: "localhost"),
+            proxy: SubprocessProxyConfig(
+                httpsProxy: "http://127.0.0.1:7890",
+                allProxy: "socks5h://127.0.0.1:7891",
+                noProxy: "localhost"
+            ),
+            mirrors: .chinaDefault,
             extraVariables: ["HF_HUB_OFFLINE": "1"]
         )
         let runner = ProcessGroupRunner()
@@ -73,13 +101,23 @@ struct ProcessAndFFmpegTests {
         #expect(parsed["XDG_CONFIG_HOME"] == paths.sandboxConfigDir.path)
         #expect(parsed["XDG_CACHE_HOME"] == paths.xdgCacheDir.path)
         #expect(parsed["HF_HOME"] == paths.hfCacheDir.path)
+        #expect(parsed["HUGGINGFACE_HUB_CACHE"] == paths.hfCacheDir.appendingPathComponent("hub", isDirectory: true).path)
         #expect(parsed["UV_CACHE_DIR"] == paths.uvCacheDir.path)
         #expect(parsed["UV_PYTHON_INSTALL_DIR"] == paths.uvPythonInstallDir.path)
         #expect(parsed["UV_PYTHON_PREFERENCE"] == "only-managed")
         #expect(parsed["PYTHONNOUSERSITE"] == "1")
         #expect(parsed["HF_HUB_OFFLINE"] == "1")
         #expect(parsed["HTTPS_PROXY"] == "http://127.0.0.1:7890")
+        #expect(parsed["ALL_PROXY"] == "socks5h://127.0.0.1:7891")
+        #expect(parsed["all_proxy"] == "socks5h://127.0.0.1:7891")
         #expect(parsed["NO_PROXY"] == "localhost")
+        #expect(parsed["HF_ENDPOINT"] == "https://hf-mirror.com")
+        #expect(parsed["UV_INDEX_URL"] == "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple")
+        #expect(parsed["PIP_INDEX_URL"] == "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple")
+        #expect(parsed["KITH_GITHUB_MIRROR"] == "https://ghfast.top/")
+        #expect(SubprocessMirrorConfig.chinaDefault.hfEndpoints.count == 2)
+        #expect(SubprocessMirrorConfig.chinaDefault.pypiIndexURLs.count == 3)
+        #expect(SubprocessMirrorConfig.official.primaryHFEndpoint == "https://huggingface.co")
 
         // Unrelated host variables must not leak into the child process.
         #expect(parsed["SSH_AUTH_SOCK"] == nil)

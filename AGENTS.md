@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2 / Step 11a+ 补课步 A 完成（7 处审计 Bug 根治 + CI 升级 macos-26 + 静态守则加固），待验证 CI 绿灯后执行补课步 B`
+- **当前阶段**：`Phase 2 / Step 11a+ 补课步 B 完成（切 xcode-27 + WebRTC 契约 + 代理/镜像 + App Nap + SMAppService + Info.plist/自签名脚本），待验证云端 CI 绿灯后执行补课步 C`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

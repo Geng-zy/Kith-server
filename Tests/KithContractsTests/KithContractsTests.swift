@@ -210,4 +210,108 @@ struct KithContractsTests {
         #expect(domainError.diagnosticDetail == "Sentinel mismatch on mounted volume.")
         #expect(domainError.isRetryable == false)
     }
+
+    @Test("WebRTCAudioTrackSignal round-trips SDP/ICE/hangup, ignores unknown future JSON fields, and embeds in DaemonIPCFrame")
+    func webRTCSignalingRoundTripAndForwardCompatibility() throws {
+        let offer = WebRTCAudioTrackSignal(
+            sessionID: "call-001",
+            payload: .offer(
+                WebRTCSessionDescription(
+                    type: .offer,
+                    sdp: "v=0\r\no=- 123 2 IN IP4 127.0.0.1\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n",
+                    preferredAudioCodecs: ["opus", "pcm"]
+                )
+            )
+        )
+        let answer = WebRTCAudioTrackSignal(
+            sessionID: "call-001",
+            payload: .answer(
+                WebRTCSessionDescription(
+                    type: .answer,
+                    sdp: "v=0\r\no=- 456 2 IN IP4 127.0.0.1\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"
+                )
+            )
+        )
+        let ice = WebRTCAudioTrackSignal(
+            sessionID: "call-001",
+            payload: .iceCandidate(
+                WebRTCICECandidate(
+                    candidate: "candidate:1 1 UDP 2122252543 192.0.2.1 54321 typ host",
+                    sdpMid: "audio0",
+                    sdpMLineIndex: 0
+                )
+            )
+        )
+        let hangup = WebRTCAudioTrackSignal(
+            sessionID: "call-001",
+            payload: .hangup(reason: "user_ended")
+        )
+
+        let encoder = JSONEncoder()
+        let decoder = JSONDecoder()
+
+        for signal in [offer, answer, ice, hangup] {
+            let encoded = try encoder.encode(signal)
+            let decoded = try decoder.decode(WebRTCAudioTrackSignal.self, from: encoded)
+            #expect(decoded == signal)
+            #expect(decoded.schemaVersion == .v1)
+        }
+
+        // Forward compatibility: JSON containing future unknown optional fields decodes cleanly.
+        let futureOfferJSON = Data(
+            """
+            {
+              "sessionID": "call-future-9",
+              "schemaVersion": 1,
+              "futureExperimentalFlag": true,
+              "futureTelemetry": { "rttMs": 18 },
+              "payload": {
+                "offer": {
+                  "_0": {
+                    "type": "offer",
+                    "sdp": "v=0\\r\\nm=audio 9 UDP/TLS/RTP/SAVPF 111\\r\\n",
+                    "unknownCodecHint": "aac-eld"
+                  }
+                }
+              }
+            }
+            """.utf8
+        )
+        let decodedFuture = try decoder.decode(WebRTCAudioTrackSignal.self, from: futureOfferJSON)
+        #expect(decodedFuture.sessionID == "call-future-9")
+        #expect(decodedFuture.schemaVersion == .v1)
+        if case .offer(let desc) = decodedFuture.payload {
+            #expect(desc.type == .offer)
+            #expect(desc.preferredAudioCodecs == ["opus"])
+        } else {
+            Issue.record("Expected .offer payload when decoding forward-compatible JSON.")
+        }
+
+        // Unsupported future schemaVersion must fail explicitly rather than silently mis-decoding.
+        let unsupportedVersionJSON = Data(
+            """
+            {
+              "sessionID": "call-bad",
+              "schemaVersion": 99,
+              "payload": { "hangup": { "reason": null } }
+            }
+            """.utf8
+        )
+        #expect(throws: DecodingError.self) {
+            _ = try decoder.decode(WebRTCAudioTrackSignal.self, from: unsupportedVersionJSON)
+        }
+
+        // Round-trip through DaemonRequest & DaemonEventPayload / DaemonServerEvent frames.
+        let reqFrame = DaemonIPCFrame.request(
+            DaemonRequest(id: "rtc-req-1", payload: .sendWebRTCSignal(offer))
+        )
+        let eventPayload: DaemonEventPayload = .webRTCSignal(ice)
+        let evtFrame = DaemonIPCFrame.event(eventPayload)
+
+        let decodedReq = try decoder.decode(DaemonIPCFrame.self, from: try encoder.encode(reqFrame))
+        let decodedEvt = try decoder.decode(DaemonIPCFrame.self, from: try encoder.encode(evtFrame))
+        #expect(decodedReq == reqFrame)
+        #expect(decodedEvt == evtFrame)
+        #expect(DaemonRequestPayload.sendWebRTCSignal(offer).methodName == "sendWebRTCSignal")
+    }
 }
