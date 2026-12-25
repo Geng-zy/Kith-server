@@ -9,6 +9,7 @@ import os
 /// Zero TCP/UDP/HTTP listeners; uses `DaemonPIDLock` and self-pipe `poll()` for deterministic shutdown.
 public actor LocalUDSServer {
     public typealias RequestHandler = @Sendable (DaemonRequest) async -> DaemonResponse
+    public typealias PostResponseHook = @Sendable (DaemonRequest) async -> Void
 
     private final class ClientSession: Sendable {
         struct IOState: Sendable {
@@ -85,7 +86,10 @@ public actor LocalUDSServer {
     }
 
     /// Acquires `DaemonPIDLock`, binds `AF_UNIX` socket with POSIX `0600`, and begins accepting clients.
-    public func start(handler: @escaping RequestHandler) throws {
+    public func start(
+        handler: @escaping RequestHandler,
+        onAfterResponseSent: PostResponseHook? = nil
+    ) throws {
         guard !isRunning else { return }
 
         var (addr, addrLen) = try UDSSocketSupport.makeUnixAddress(for: socketURL)
@@ -171,7 +175,11 @@ public actor LocalUDSServer {
                     if clientFD >= 0 {
                         UDSSocketSupport.configureSocketOptions(fd: clientFD)
                         Task { [weak self] in
-                            await self?.attachClient(fd: clientFD, handler: handler)
+                            await self?.attachClient(
+                                fd: clientFD,
+                                handler: handler,
+                                onAfterResponseSent: onAfterResponseSent
+                            )
                         }
                     }
                 }
@@ -227,7 +235,11 @@ public actor LocalUDSServer {
 
     // MARK: - Client Lifecycle
 
-    private func attachClient(fd clientFD: Int32, handler: @escaping RequestHandler) {
+    private func attachClient(
+        fd clientFD: Int32,
+        handler: @escaping RequestHandler,
+        onAfterResponseSent: PostResponseHook?
+    ) {
         guard isRunning else {
             _ = Darwin.close(clientFD)
             return
@@ -296,7 +308,10 @@ public actor LocalUDSServer {
                                             .response(response),
                                             maxFrameBytes: maxBytes
                                         )
-                                        _ = session.writeFrame(encoded)
+                                        let wrote = session.writeFrame(encoded)
+                                        if wrote, let onAfterResponseSent {
+                                            await onAfterResponseSent(request)
+                                        }
                                     } catch {
                                         session.requestClose()
                                     }

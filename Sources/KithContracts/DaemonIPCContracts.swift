@@ -57,9 +57,23 @@ public struct BackgroundTaskProgress: Sendable, Equatable, Codable, Identifiable
 public enum DaemonRequestPayload: Sendable, Equatable, Codable {
     case ping
     case getStatus
+    case hardwareSnapshot
+    case reclaimModels(reason: String)
     case sendMessage(channelID: ChannelEntityID, text: String, attachmentRelativePaths: [String])
     case cancelTask(taskID: String)
     case shutdown
+
+    public var methodName: String {
+        switch self {
+        case .ping: return "ping"
+        case .getStatus: return "status"
+        case .hardwareSnapshot: return "hardwareSnapshot"
+        case .reclaimModels: return "reclaimModels"
+        case .sendMessage: return "sendMessage"
+        case .cancelTask: return "cancelTask"
+        case .shutdown: return "shutdown"
+        }
+    }
 }
 
 public struct DaemonRequest: Sendable, Equatable, Codable, Identifiable {
@@ -79,27 +93,78 @@ public struct DaemonRequest: Sendable, Equatable, Codable, Identifiable {
 }
 
 public struct DaemonStatusSnapshot: Sendable, Equatable, Codable {
+    public let pid: Int32
     public let uptimeSeconds: Int
     public let memoryTier: HardwareMemoryTier
     public let volumeStatus: ExternalVolumeStatus
     public let activeTaskCount: Int
+    public let keepaliveState: String
 
     public init(
+        pid: Int32 = 0,
         uptimeSeconds: Int,
         memoryTier: HardwareMemoryTier,
         volumeStatus: ExternalVolumeStatus,
-        activeTaskCount: Int
+        activeTaskCount: Int,
+        keepaliveState: String = "inactive"
     ) {
+        self.pid = pid
         self.uptimeSeconds = uptimeSeconds
         self.memoryTier = memoryTier
         self.volumeStatus = volumeStatus
         self.activeTaskCount = activeTaskCount
+        self.keepaliveState = keepaliveState
+    }
+}
+
+public struct DaemonHardwareSnapshotPayload: Sendable, Equatable, Codable {
+    public let physicalMemoryBytes: UInt64
+    public let recommendedMaxWorkingSetBytes: UInt64?
+    public let detectedTier: HardwareMemoryTier
+    public let effectiveTier: HardwareMemoryTier
+    public let manualOverride: HardwareMemoryTier?
+    public let isOverridingAboveHardware: Bool
+    public let budget: HardwareMemoryBudget
+    public let pressureLevel: String
+
+    public init(
+        physicalMemoryBytes: UInt64,
+        recommendedMaxWorkingSetBytes: UInt64?,
+        detectedTier: HardwareMemoryTier,
+        effectiveTier: HardwareMemoryTier,
+        manualOverride: HardwareMemoryTier?,
+        isOverridingAboveHardware: Bool,
+        budget: HardwareMemoryBudget,
+        pressureLevel: String
+    ) {
+        self.physicalMemoryBytes = physicalMemoryBytes
+        self.recommendedMaxWorkingSetBytes = recommendedMaxWorkingSetBytes
+        self.detectedTier = detectedTier
+        self.effectiveTier = effectiveTier
+        self.manualOverride = manualOverride
+        self.isOverridingAboveHardware = isOverridingAboveHardware
+        self.budget = budget
+        self.pressureLevel = pressureLevel
+    }
+}
+
+public struct DaemonReclaimModelsPayload: Sendable, Equatable, Codable {
+    public let reason: String
+    public let succeededHandlerIDs: [String]
+    public let failedHandlerIDs: [String]
+
+    public init(reason: String, succeededHandlerIDs: [String], failedHandlerIDs: [String]) {
+        self.reason = reason
+        self.succeededHandlerIDs = succeededHandlerIDs
+        self.failedHandlerIDs = failedHandlerIDs
     }
 }
 
 public enum DaemonResponsePayload: Sendable, Equatable, Codable {
-    case pong(timestamp: Date)
+    case pong(timestamp: Date, pid: Int32 = 0)
     case status(DaemonStatusSnapshot)
+    case hardwareSnapshot(DaemonHardwareSnapshotPayload)
+    case reclaimResult(DaemonReclaimModelsPayload)
     case delivery(DeliveryOutcome)
     case acknowledged
 }
@@ -130,6 +195,7 @@ public enum DaemonServerEvent: Sendable, Equatable, Codable {
     case channelEvent(ChannelEvent)
     case taskProgress(BackgroundTaskProgress)
     case storageAndMemoryChanged(memoryTier: HardwareMemoryTier, volumeStatus: ExternalVolumeStatus)
+    case daemonShuttingDown(pid: Int32, reason: String)
 }
 
 /// Top-level local UDS IPC frame (4-byte big-endian length prefix + UTF-8 JSON payload).
