@@ -4,7 +4,7 @@
 > **审计口径**：仅提取功能清单与实战防坑规则，**绝不照搬旧实现与 UI**，所有保留功能须重新联网查最新正式版最优解。
 >
 > - **脱敏铁律**：本文件一律仅记录旧仓内的相对路径（如 `src/xxx.js`），严禁写入任何本机绝对路径、个人隐私或硬件信息。
-> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–4 与 49 批非业务资产已定案，波次 5 精读完毕待拍板）。
+> - **状态约束**：当前为 Phase 0 / Step 2（波次 1–5、49 批非业务资产与 `B061` 已定案，波次 6 精读完毕待拍板）。
 
 ---
 
@@ -224,3 +224,33 @@
 - BFI-2 19 维学术特质非线性衰减、Sternberg 爱情三角数值化、`traitSteps` 倒推覆写历史表、聊天回合 `mind_change_self` 整卡直改与 2-gram 习惯归并（`B050–B051`）。
 - 每轮回复前同步阻塞的 6 维 CPM 评价 + Levelt 计划拆分 + 主回复强套 JSON 壳 + 100+ 学术微参数表（`B042–B043`）。
 - D 类全部历史债务：反范式巨型 `episodes.json` 全表扫、`protectedText LIMIT 250` 漏检、`kv` 大 Blob 覆盖、`ORDER BY random()`、JS 内存向量轮子、短词 `LIKE` 扫表、双轨随访并存、巨型惰性闭包胶水与 600+ 行上帝文件、透传空壳与 `Math.random`/空 `catch {}` 吞错（`B042–B051`）。
+
+---
+
+### 波次 5 瘦身定案（心智适配层 `B052–B055`，共 4 批 / 39 文件）+ `B061`（无限期搁置）
+
+#### 1. 波次 5（`B052–B055`）保留进 v1.0（融入统一 Swift 6 原生架构最优解重实现）
+1. **显式定时闹钟 / 提醒工具闭环**（`B054: reminder-tools.js, reminders.js`）：与 SQLite 定时随访引擎合一，支持 `+15m`/`30分钟后`/`明天 08:30`/`HH:mm`（已过滚次日）自然语言解析、列表查询、ID/关键词消歧取消与到点 3s 超时秒退兜底模板的口语提醒。
+2. **记忆“原话溯源核对”工具 + L0 受众隔离只读内省工具**（`B053: inspection.js`；`B055: tools.js`）：`mind_recall_more` / `mind_read_day`（单次上限 31 天 / 80 句，**主人私聊原话绝对禁止跨窗读取**）；L0 只读内省（`mind_relationship` / `mind_check_self`）按受众降权，群聊/非主人仅查当前说话人极简标签。
+3. **非主人入站规则注入硬拦截 + 出站隐私复审双向防线**（`B052: context-text.js`；`B054: privacy.js`；`B055: tools.js`）：`looksLikeRule` 拦截群友向记忆注入长期规矩；`checkOutgoingPrivacy` 仅在存在受限私密候选时触发复审（无候选零开销、8s 超时/非严格 `false` 一律 fail-closed）。
+4. **主动搭话防尴尬四件套**（`B054: outreach.js, offers.js`；`B055: self.js, turn-flow.js`）：主动发起允许 `[沉默]` 弃权（不扣日上限/不罚退避）；主人开口立即 `resolveOwnerAbsence` 消解挂起意图；`mustReplyOwner` 防主人发言被静默策略误吞；因勿扰/上限未发出的分享 `pendingShares` 暂存 48h。
+5. **跨平台新渠道首聊一次性交接 + IM 编号审批**（`B052: cross-identity.js`；`B054: permission.js`）：首次在新 IM 渠道私聊时 `takeHandoverContext` 一次性衔接过往熟人印象防重复耗 Token；IM 端 L2 审批支持 `同意 #n` / `不同意 #n`（否定词优先匹配防误批）。
+6. **全部 C 类 5 组实战防坑细则**（纳入后续 `docs/specs/` 工程规范）：
+   - Prompt Cache `carryOver` 以 `lastOutIdx` + `strippedIn` 为界防误删历史短反应；回捞按 `${at}:${dir}:${who}:${body}` 去重且 ≤ 1/3 预算；`beforeTurn` 唯一 `ticket` 守卫（3s 超时）；内部控制标签正则同步剥离未闭合截断尾部；`shouldRotate` 兼顾比例 `[0.1, 0.9]` 与 6h 长静默。
+   - 待发原子标记四步落盘（`0o600 tmp -> fsync(fd) -> rename -> fsync(parentDir)`）；`unknown/uncertain` 严禁重启补发且区分 `silent` 与失败；`resetMisses(at)` 忽略 `at < lastMissAt` 的补录旧消息；提醒限提前 ≥10s、≤365 天、单会话 ≤10 / 全局 ≤50，禁非主人跨会话设 `targetChat`。
+   - 跨会话读取原话加防注入围栏；关键词消歧多条拒盲删；审批正则否定词优先且 `msg.recovered` 禁触发审批；入站时间取 `min(receivedAt, eventAt)`；改人格卡写盘失败立即回滚 SQLite。
+   - 后台模型调用强制超时；编码单飞 `while` 等待后复检态；后台反思快照 `activityVersion` 乐观锁与前台 15s 协作让路；`BudgetGuard` 两阶段预占/按实核销；端侧轻筛选绝不偷调远程计费 API。
+   - 向量空间以 `SHA256(endpoint + '\0' + model)` 指纹隔离并验维/范数/L2 归一；模型就绪解析 `model.safetensors.index.json` 验全分片与文件名白名单；端侧加载/卸载维护 `generation` 与在途 `requests` 计数、强制 `HF_HUB_OFFLINE=1`、重负载主动让路；关机幂等 `closing` + `5s` 有界排空。
+
+#### 2. 波次 5 延后至 v1.1
+- 本地 Markdown 个人知识库工具（`knowledge_search`/`read`/`note_create`，`B055: tools.js`）。
+- 72-bit 高熵多好友自助跨平台绑定码与跨平台派生记忆递归血缘校验（`B052: cross-identity.js`）。
+- 17 场景自动思考深度矩阵（`B052: calls.js`）、群聊主动插话每小时上限、跨会话近期余光 `elsewhere`、熟人破冰与贴表情语境硬抑制（`B054–B055`）。
+
+#### 3. 波次 5 彻底废弃
+- 心智后台自发定时拉起画图/翻唱（`creativeIdea`）与聊天调用 `mind_want` 驱动内部愿望引擎（`B054–B055`）。
+- 隐藏 `<feel>…</feel>` 协议、虚拟投喂识别（`feeding.js`）、睡眠叫醒/扣体力胶水与闲时随机走神调度（`B052–B053`）。
+- D 类全部 5 项历史债务：虚拟身体/投喂/66情绪/意识流/16需求 RL 胶水、Python `mlx_lm` 与随仓 ONNX/WASM 嵌入轮子、旧版数据迁移（`migrate.js`/`importLegacySocial`）、单平台 `qq:`/`moduleId` 硬编码与默认角色名残留、全局 `freedom !== false` 越权开关与聊天直改人格卡（`B052–B055`）。
+
+#### 4. Bilibili 与抖音等第三方刷视频平台功能（含 `B061` 全套，5 文件）裁决
+- **无限期搁置（既不排入 v1.0，也不排入 v1.1 路线图）**（`B061: src/modules/bili/*`）：彻底规避第三方视频平台反爬、WBI 签名变更与风控维护负担；v1.0 短视频理解与零样本翻唱仅处理用户直接发送或拖入的本地/IM 音视频文件。

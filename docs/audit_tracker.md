@@ -73,18 +73,18 @@
 | B049 | 心智核心：身体、情绪、动机与内在状态（2/2） | 4 | 1,014 | 已定案 |
 | B050 | 心智核心：人格演化、关系图谱与自我认知（1/2） | 6 | 841 | 已定案 |
 | B051 | 心智核心：人格演化、关系图谱与自我认知（2/2） | 4 | 1,558 | 已定案 |
-| B052 | 心智适配层：上下文、工具、提醒与端侧向量（1/4） | 10 | 1,216 | 讨论中 |
-| B053 | 心智适配层：上下文、工具、提醒与端侧向量（2/4） | 10 | 1,558 | 讨论中 |
-| B054 | 心智适配层：上下文、工具、提醒与端侧向量（3/4） | 10 | 1,782 | 讨论中 |
-| B055 | 心智适配层：上下文、工具、提醒与端侧向量（4/4） | 9 | 976 | 讨论中 |
-| B056 | 语音引擎：ASR 与多轨 TTS（voice）（1/2） | 6 | 1,022 | 未读 |
-| B057 | 语音引擎：ASR 与多轨 TTS（voice）（2/2） | 5 | 665 | 未读 |
-| B058 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（1/3） | 9 | 1,667 | 未读 |
-| B059 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（2/3） | 9 | 1,313 | 未读 |
-| B060 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（3/3） | 4 | 334 | 未读 |
-| B061 | 内置模块：Bilibili 互动与相册（modules/bili） | 5 | 1,742 | 未读 |
-| B062 | 内置模块：视频生成与三级渐进视频理解 | 6 | 1,420 | 未读 |
-| B063 | 内置模块：生图/翻唱/语音/表情/输入恢复入口 | 9 | 1,299 | 未读 |
+| B052 | 心智适配层：上下文、工具、提醒与端侧向量（1/4） | 10 | 1,216 | 已定案 |
+| B053 | 心智适配层：上下文、工具、提醒与端侧向量（2/4） | 10 | 1,558 | 已定案 |
+| B054 | 心智适配层：上下文、工具、提醒与端侧向量（3/4） | 10 | 1,782 | 已定案 |
+| B055 | 心智适配层：上下文、工具、提醒与端侧向量（4/4） | 9 | 976 | 已定案 |
+| B056 | 语音引擎：ASR 与多轨 TTS（voice）（1/2） | 6 | 1,022 | 讨论中 |
+| B057 | 语音引擎：ASR 与多轨 TTS（voice）（2/2） | 5 | 665 | 讨论中 |
+| B058 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（1/3） | 9 | 1,667 | 讨论中 |
+| B059 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（2/3） | 9 | 1,313 | 讨论中 |
+| B060 | 翻唱管线：点歌/人声分离/RVC 换声与 Python 音色处理（song）（3/3） | 4 | 334 | 讨论中 |
+| B061 | 内置模块：Bilibili 互动与相册（modules/bili） | 5 | 1,742 | 已定案 |
+| B062 | 内置模块：视频生成与三级渐进视频理解 | 6 | 1,420 | 讨论中 |
+| B063 | 内置模块：生图/翻唱/语音/表情/输入恢复入口 | 9 | 1,299 | 讨论中 |
 | B064 | 特性层：云端生图与 Codex OAuth | 9 | 1,240 | 未读 |
 | B065 | 特性层：本地 MLX 生图、画作与形象管理 | 4 | 1,505 | 未读 |
 | B066 | 特性层：表情包、知识库、联网工具与通知（1/2） | 5 | 704 | 未读 |
@@ -506,98 +506,98 @@
 | B051 | `src/mind/relations/index.js` | 641 | 社会认知与关系（设计文档「社会认知与关系」）。 | 已定案 | 多维度关系心智理论与编辑衰减（1v1关系卡融入相处动态层+零LLM脱敏；多人群像归v1.1；弃直改卡） |
 | B051 | `src/mind/self/index.js` | 305 | 自我：她自己决定的变化和她的自我故事（设计文档「她自己决定的变化」「自我故事」）。 | 已定案 | 自主改自己版本回滚与自我故事（1v1关系卡融入相处动态层+零LLM脱敏；多人群像归v1.1；弃直改卡） |
 | B051 | `src/mind/self/public-style.js` | 261 | 私聊卡可以写任何内容。对外按通用结构与语感动态提炼公开风格，过滤私密关系、约定、称呼与暗号，不硬编码特定角色。 | 已定案 | 私聊卡动态脱敏提炼对外公开风格（1v1关系卡融入相处动态层+零LLM脱敏；多人群像归v1.1；弃直改卡） |
-| B052 | `src/mind-adapter/body.js` | 282 | 身体 tick：睡眠、醒来补消息、结合时段与人格口味的自主进食、温和身体情绪联动；以及睡着时谁来找过她。 | 讨论中 | 虚拟身体睡眠进食与醒来补发队列 |
-| B052 | `src/mind-adapter/calls.js` | 39 | 心智侧的模型调用包装：给心智模型调用加超时；按场景/性格算「想多深」。 | 讨论中 | 模型调用超时包装与场景思考深度 |
-| B052 | `src/mind-adapter/context-text.js` | 57 | 心智对接层里的纯文本/本地模型位置常量：不碰 SQLite、不碰 DSH。 | 讨论中 | 防规则注入正则与消息段纯文本化 |
-| B052 | `src/mind-adapter/context.js` | 212 | 每轮上下文拼装：换会话后的衔接原话，以及「此刻」给她的身体/心情/回忆/近况。 | 讨论中 | 跨会话原文衔接与每轮动态上下文 |
-| B052 | `src/mind-adapter/cross-identity.js` | 263 | 跨平台身份关联与交接服务（面向 QQ / Telegram 及后续新渠道）： | 讨论中 | 跨平台高熵绑定码与记忆继承交接 |
-| B052 | `src/mind-adapter/delivery-receipt.js` | 83 | 主动联系与约定提醒的投递回执分类（delivered / silent / not-sent / unknown）及带 fsync 的原 | 讨论中 | 投递四态分类与落盘原子待发标记 |
-| B052 | `src/mind-adapter/embedding.js` | 57 | 向量/精排后端：远端 OpenAI 兼容服务或本地 int8 模型。 | 讨论中 | 远端本地向量切换与空间指纹隔离 |
-| B052 | `src/mind-adapter/encoding.js` | 42 | 聊天停下来/换会话时，把还没记的经历记进记忆。 | 讨论中 | 记忆编码单飞锁与换会话排空调度 |
-| B052 | `src/mind-adapter/feeding.js` | 47 | `mind-adapter` 模块源码（feeding.js） | 讨论中 | 自然语言递食物与吃下动作正则 |
-| B052 | `src/mind-adapter/feel.js` | 134 | 投喂和 <feel> 感受：喂了什么、收走感受标记、写进情绪和经历。 | 讨论中 | 虚拟投喂入库去重与隐藏情绪解析 |
-| B053 | `src/mind-adapter/identity.js` | 19 | 会话与人的身份换算：把来源会话里的裸账号解释成带平台的人，以及 QQ 旧会话 ID 的投递键。 | 讨论中 | 渠道人员身份换算与QQ旧键兼容 |
-| B053 | `src/mind-adapter/index.js` | 435 | 心智核心和 Kith 之间的对接层。 | 讨论中 | 心智适配层总装配与重开视觉记忆 |
-| B053 | `src/mind-adapter/inner.js` | 157 | 内心活动：走神、想事、自己去做一件事、后台模型预算。 | 讨论中 | 闲时意识流调度协作让路预算预留 |
-| B053 | `src/mind-adapter/inspection.js` | 94 | `mind-adapter` 模块源码（inspection.js） | 讨论中 | LLM受众隔离只读内省工具集 |
-| B053 | `src/mind-adapter/install.js` | 211 | 本地小模型一键安装：共享 uv 与 Python 放在 ~/Kith/runtime，模型与 venv 留在 ~/Kith/mind，不 | 讨论中 | Python端侧模型下载量化安装 |
-| B053 | `src/mind-adapter/lifecycle.js` | 166 | 心智适配器启动/关闭：迁移旧数据、同步人格、快照、定时器、资源回收。 | 讨论中 | 适配层启停编排墓碑重放有界排空 |
-| B053 | `src/mind-adapter/local-embedding-worker.js` | 128 | bge 用 BERT 那套 WordPiece：中文基本一字一个 token，英文按词再拆子词。 @param {string} voc | 讨论中 | ONNX向量Worker与归一化 |
-| B053 | `src/mind-adapter/local-embedding.js` | 116 | 随包的 ONNX WebAssembly 在专用线程中运行，安装时无需执行第三方脚本。 | 讨论中 | 离线向量线程超时熔断与退避重启 |
-| B053 | `src/mind-adapter/local-requirements.txt` | 34 | `mind-adapter` 模块源码（local-requirements.txt） | 讨论中 | 旧Python端侧模型锁版依赖 |
-| B053 | `src/mind-adapter/local-runner.js` | 198 | 本地小模型：用 mlx-lm 自带的 OpenAI 兼容服务（`python -m mlx_lm server`）跑在本机，只给内心活动 | 讨论中 | 本地模型进程启停校验与闲置卸载 |
-| B054 | `src/mind-adapter/migrate.js` | 242 | 把 Kith 旧模块的数据搬进心智核心（只做一次）。 | 讨论中 | 旧版数据单次迁移收集与去重 |
-| B054 | `src/mind-adapter/module-api.js` | 319 | 给扩展模块用的心智接口：只能添经历、查记忆、交出想做的事，不能替她做决定。 | 讨论中 | 扩展模块受限心智与创作接口 |
-| B054 | `src/mind-adapter/offers.js` | 126 | 给心智核心注册她自己能做的事：找管理员、熟人轻量破冰分享、自己吃点东西。 | 讨论中 | 主动找主人熟人破冰与虚拟进食 |
-| B054 | `src/mind-adapter/outreach.js` | 378 | 主动联系管理员、熟人冷场轻量分享、分享排队和“上次找你还没回”的状态。 | 讨论中 | 主人熟人主动触达退避与防重发 |
-| B054 | `src/mind-adapter/people.js` | 40 | 忘掉/恢复一个人：关系、记忆和恢复区。 | 讨论中 | 人物软删30天恢复区与停记 |
-| B054 | `src/mind-adapter/perception.js` | 94 | 入站感知和她真正发出去的话。 | 讨论中 | 入站出站感知与时间钳制同步 |
-| B054 | `src/mind-adapter/permission.js` | 83 | 权限申请：她想要一项还没有的权限时，通过管理员私聊申请；也负责批准/撤销。 | 讨论中 | 私聊编号权限申请审批与撤销 |
-| B054 | `src/mind-adapter/privacy.js` | 61 | 出站隐私：别让当前收件人从她的话里知道未经允许的私事。 | 讨论中 | 非主人出站隐私泄露双层拦截 |
-| B054 | `src/mind-adapter/reminder-tools.js` | 264 | 显式定时提醒工具：set_reminder / close_reminder。 | 讨论中 | 显式定时提醒解析设限与取消 |
-| B054 | `src/mind-adapter/reminders.js` | 175 | 约定提醒：到点后像闹钟一样叫她起来，用自己的话在私聊里提醒对方。 | 讨论中 | 到点闹钟投递草稿与防重发 |
-| B055 | `src/mind-adapter/restore.js` | 40 | 恢复备份后，把恢复前删掉的记忆在新库里再删一遍。 | 讨论中 | 备份恢复后重放删除防复活 |
-| B055 | `src/mind-adapter/self.js` | 118 | 她自己改自己、从人格卡推断特质、人格卡版本同步、想管理员。 | 讨论中 | 自改回滚人格同步与思念消解 |
-| B055 | `src/mind-adapter/snapshot.js` | 38 | 心智快照与备份文件。 | 讨论中 | 每日快照与附带删除账本备份 |
-| B055 | `src/mind-adapter/social-preferences.js` | 247 | 关系上下文、群聊接话意愿、贴表情意愿、叫醒词与熟人破冰对象筛选。 | 讨论中 | 关系提示插话贴表情与熟人筛选 |
-| B055 | `src/mind-adapter/social.js` | 89 | 别的聊天里刚发生的事，以及把旧记忆模块的人物印象并进关系。 | 讨论中 | 跨会话近期余光与旧印象迁移 |
-| B055 | `src/mind-adapter/tools.js` | 244 | 她自己的心智工具：回忆、核对原话、记住、想要、改自己、跟进、约定，以及通用知识库。 | 讨论中 | LLM记忆原话核对知识库工具集 |
-| B055 | `src/mind-adapter/turn-context.js` | 77 | 回复前准备：本轮记忆工作区、群成员映射、准备竞态和结束清理。 | 讨论中 | 每轮工作区准备竞态与思考档位 |
-| B055 | `src/mind-adapter/turn-flow.js` | 66 | 群聊/私聊的接话判断、叫醒、每轮结束的身体消耗。 | 讨论中 | 接话门禁叫醒与回合精力消耗 |
-| B055 | `src/mind-adapter/turn-policy.js` | 57 | 会话策略：注意力设置、心情/身体影响、换会话判断、历史种子和最近管理员原话。 | 讨论中 | 会话轮转阈值排队与历史策略 |
-| B056 | `src/voice/asr.js` | 105 | 云端语音识别：把 QQ 语音转好的 16kHz 单声道 WAV 交给 OpenAI 兼容的 | 未读 | - |
-| B056 | `src/voice/breeze.js` | 243 | Breeze 云端账号：查余额、登录拿会话、每天领免费额度。 | 未读 | - |
-| B056 | `src/voice/doubao.js` | 188 | 火山引擎 / 豆包（Doubao）TTS v3 单向流式 HTTP 合成引擎（零运行时依赖）。 | 未读 | - |
-| B056 | `src/voice/duration.js` | 201 | 不依赖 ffmpeg 的音频时长探测：WAV / MP3 / OGG / M4A。 | 未读 | - |
-| B056 | `src/voice/edge.js` | 133 | edge-tts：私有 Python 环境（uv + 固定版本）与调用。 | 未读 | - |
-| B056 | `src/voice/fish.js` | 152 | Fish Audio HTTP TTS 合成与钱包余额查询（接入多 Key 轮询冷却池，零运行时依赖）。 | 未读 | - |
-| B057 | `src/voice/http-synth.js` | 83 | 通用 HTTP 语音后端：地址/请求头/请求体由用户自己填，这里只负责三件事 | 未读 | - |
-| B057 | `src/voice/key-pool.js` | 156 | 通用多 Key 轮询与冷却池：支持轮询调度、连续失败指数冷却退避、健康状态查询与密钥脱敏。 | 未读 | - |
-| B057 | `src/voice/rvc.js` | 37 | 语音条变声：用「翻唱」模块里导入的 RVC 音色模型，把 TTS 念出来的声音换成她的音色。 | 未读 | - |
-| B057 | `src/voice/tts.js` | 385 | 文字 → 语音文件。 | 未读 | - |
-| B057 | `src/voice/wav.js` | 4 | 兼容出口：实现在 src/core/wav.js。 | 未读 | - |
-| B058 | `src/song/fetch-file.js` | 575 | 原生 Node 24 多源断点续传下载器（替代原 src/song/fetch_file.py）。 | 未读 | - |
-| B058 | `src/song/installer.js` | 300 | 一键安装：建两套 Python 环境（Applio 推理 / audio-separator 分离）、下预训练与分离模型、备好 ffmp | 未读 | - |
-| B058 | `src/song/local_music.js` | 96 | 先在本地音乐文件夹里找原唱：找到就直接用，找不到 studio.js 再去网易云搜（面板「翻唱」页可关、可换文件夹）。 | 未读 | - |
-| B058 | `src/song/netease.js` | 110 | 网易云音乐：搜歌、拿下载地址。用网页版的 weapi 加密方式请求（和 NeteaseCloudMusicApi 一样）。 | 未读 | - |
-| B058 | `src/song/pipeline.js` | 225 | 翻唱增强流程：分离好的人声 → 去混响 → 拆成两条（主唱 / 伴唱，或男女对唱时男声 / 女声）→ 自动定调、逐段挪八度 → 换声 → | 未读 | - |
-| B058 | `src/song/pipeline/dereverb_blend.py` | 38 | 去混响后按段挑着用（2026-11-06）。 | 未读 | - |
-| B058 | `src/song/pipeline/gender_check.py` | 49 | 判断是不是男女对唱（2026-11-08）。 | 未读 | - |
-| B058 | `src/song/pipeline/key_plan.py` | 235 | 按她的音域给整首歌定调，再逐句挪八度（2026-11-07）。 | 未读 | - |
-| B058 | `src/song/pipeline/octave_splice.py` | 39 | 逐句挪八度的拼接（2026-11-07）。 | 未读 | - |
-| B059 | `src/song/pipeline/tone_match.py` | 146 | 换声后按「她本人的声音」逐首校正音色（2026-11-06）。 | 未读 | - |
-| B059 | `src/song/pipeline/voice_profile.py` | 70 | 从一个音色的数据集（她本人的干声录音）生成「音色档案」：音域 + 音色参照。 | 未读 | - |
-| B059 | `src/song/repo.js` | 6 | 装哪个版本的 Applio（RVC 推理引擎）：单一真相源位于 src/core/runtime-manifest.js， | 未读 | - |
-| B059 | `src/song/run.js` | 56 | 跑一个外部命令：带超时、可中断、把输出逐行喂给回调；失败时把最后两行塞进错误信息。 | 未读 | - |
-| B059 | `src/song/separator-env.js` | 320 | 分离器的模型与运行环境：模型清单（含 BS-RoFormer / Leap 这些可选模型）、下载（镜像 + 断点续传）、 | 未读 | - |
-| B059 | `src/song/separator/model_bs_roformer_ep_317_sdr_12.9755.yaml` | 133 | `song/separator` 模块源码（model_bs_roformer_ep_317_sdr_12.9755.yaml） | 未读 | - |
-| B059 | `src/song/separator_run.py` | 84 | 运行 audio-separator，并把「自定义人声分离模型」补进它的模型清单。 | 未读 | - |
-| B059 | `src/song/session-ops.js` | 246 | 翻唱处理管线底层原语：找歌下载、人声分离、RVC 换声、混音、裁剪与语音条变声。 | 未读 | - |
-| B059 | `src/song/session.js` | 252 | 做一首歌的会话队列与生命周期：排队（queue/current）、缓存决策、音色档案任务与失败提示节流。 | 未读 | - |
-| B060 | `src/song/song-utils.js` | 44 | 做歌用的纯函数：混音参数、纯音乐/伴唱判断、候选排序、截取窗口、把错误翻译成人话。 | 未读 | - |
-| B060 | `src/song/stack.js` | 53 | 安装清单：从 core/runtime-manifest.js 单一真相源读取翻唱与语音包规格，避免跨模块硬编码。 | 未读 | - |
-| B060 | `src/song/studio.js` | 115 | 翻唱：点歌 → 下载（网易云）→ 分离人声和伴奏 → RVC 换成她的声音 → 混音 → 截成语音条发回去。 | 未读 | - |
-| B060 | `src/song/voice-library.js` | 122 | 音色库的文件操作：列出 / 导入 / 删除音色模型、缓存清理，以及「这个 python、rubberband 在哪」。 | 未读 | - |
-| B061 | `src/modules/bili/auth.js` | 356 | Bilibili Web 扫码登录（接入 core.qr）、buvid 获取、0o600 凭据落盘与 -101 登录失效自动暂停护栏。 | 未读 | - |
-| B061 | `src/modules/bili/client.js` | 450 | Bilibili Web 公开/登录接口客户端：严格 B 站域名白名单与 SSRF 防护、短链安全展开、WBI 签名、字幕/弹幕/热评/ | 未读 | - |
-| B061 | `src/modules/bili/gallery.js` | 200 | Bilibili 截图/封面本地相册：防目录穿越校验、分页查询、容量与过期自动清理。 | 未读 | - |
-| B061 | `src/modules/bili/index.js` | 640 | 内置模块：Bilibili（扫码登录接入 core.qr、-101 暂停护栏、视频/弹幕/热评/字幕解析、video-understan | 未读 | - |
-| B061 | `src/modules/bili/share.js` | 96 | Bilibili 群聊单队列分享节流与结构化分享摘要格式化（批次号严格匹配，防止并发错位或刷屏）。 | 未读 | - |
-| B062 | `src/modules/video-understand/frames.js` | 226 | 视频字幕、音轨与关键帧提取辅助（基于本机 ffmpeg，带超时与体积/时长限制）。 | 未读 | - |
-| B062 | `src/modules/video-understand/index.js` | 47 | 内置模块：可复用视频理解（字幕直读 → 音轨 ASR → FFmpeg 抽帧 VLM）。 | 未读 | - |
-| B062 | `src/modules/video-understand/pipeline.js` | 374 | 三级渐进视频理解管线：字幕直读 → 音轨 ASR → FFmpeg 抽帧 + 独立 VLM 理解。 | 未读 | - |
-| B062 | `src/modules/video/confirm.js` | 145 | 生视频生成前用户显式确认门控：防误触发远程计费、绑定原会话与发送者、一次性消费与 TTL 自动失效。 | 未读 | - |
-| B062 | `src/modules/video/index.js` | 295 | 内置模块：生视频（支持 MiniMax Hailuo 与通用自定义异步 HTTP）。 | 未读 | - |
-| B062 | `src/modules/video/providers.js` | 333 | 多后端视频生成：MiniMax Hailuo（v1/video_generation 异步流程）与通用自定义异步 HTTP（create | 未读 | - |
-| B063 | `src/modules/image-recovery/README.md` | 3 | 图片与被拒输入上下文恢复（image-recovery） | 未读 | - |
-| B063 | `src/modules/image-recovery/index.js` | 242 | `modules/image-recovery` 模块源码（index.js） | 未读 | - |
-| B063 | `src/modules/imagegen/appearance-routes.js` | 81 | 「她的形象」面板路由：导入几张参考图、选主图、看图写外貌描述。 | 未读 | - |
-| B063 | `src/modules/imagegen/index.js` | 348 | 内置模块：生图。她能画图发到聊天里（OpenAI 兼容、ComfyUI、Codex 或内置 MLX/MFLUX 本地部署）。 | 未读 | - |
-| B063 | `src/modules/index.js` | 13 | 9 个通用原生内置能力清单（按启动顺序），由 src/host/builtin-features.js 静态装配。 | 未读 | - |
-| B063 | `src/modules/input-rejection-notice/index.js` | 48 | `modules/input-rejection-notice` 模块源码（index.js） | 未读 | - |
-| B063 | `src/modules/song/index.js` | 204 | 内置模块：翻唱。点歌 → 网易云下载 → 分离人声 → RVC 换成她的音色 → 混音 → 发语音条。 | 未读 | - |
-| B063 | `src/modules/stickers/index.js` | 152 | 内置模块：表情包。偷表情、回复时按情绪配一张、她自己整理表情库。 | 未读 | - |
-| B063 | `src/modules/voice/index.js` | 208 | 内置模块：语音。把她的话念出来发语音条（edge-tts / macOS 自带语音 / CosyVoice / GPT-SoVITS / | 未读 | - |
+| B052 | `src/mind-adapter/body.js` | 282 | 身体 tick：睡眠、醒来补消息、结合时段与人格口味的自主进食、温和身体情绪联动；以及睡着时谁来找过她。 | 已定案 | 虚拟身体睡眠进食与醒来补发队列（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/calls.js` | 39 | 心智侧的模型调用包装：给心智模型调用加超时；按场景/性格算「想多深」。 | 已定案 | 模型调用超时包装与场景思考深度（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/context-text.js` | 57 | 心智对接层里的纯文本/本地模型位置常量：不碰 SQLite、不碰 DSH。 | 已定案 | 防规则注入正则与消息段纯文本化（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/context.js` | 212 | 每轮上下文拼装：换会话后的衔接原话，以及「此刻」给她的身体/心情/回忆/近况。 | 已定案 | 跨会话原文衔接与每轮动态上下文（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/cross-identity.js` | 263 | 跨平台身份关联与交接服务（面向 QQ / Telegram 及后续新渠道）： | 已定案 | 跨平台高熵绑定码与记忆继承交接（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/delivery-receipt.js` | 83 | 主动联系与约定提醒的投递回执分类（delivered / silent / not-sent / unknown）及带 fsync 的原 | 已定案 | 投递四态分类与落盘原子待发标记（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/embedding.js` | 57 | 向量/精排后端：远端 OpenAI 兼容服务或本地 int8 模型。 | 已定案 | 远端本地向量切换与空间指纹隔离（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/encoding.js` | 42 | 聊天停下来/换会话时，把还没记的经历记进记忆。 | 已定案 | 记忆编码单飞锁与换会话排空调度（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/feeding.js` | 47 | `mind-adapter` 模块源码（feeding.js） | 已定案 | 自然语言递食物与吃下动作正则（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B052 | `src/mind-adapter/feel.js` | 134 | 投喂和 <feel> 感受：喂了什么、收走感受标记、写进情绪和经历。 | 已定案 | 虚拟投喂入库去重与隐藏情绪解析（留looksLikeRule/首聊交接/向量指纹与四步落盘；绑定码归v1.1；弃虚拟身体与<feel>） |
+| B053 | `src/mind-adapter/identity.js` | 19 | 会话与人的身份换算：把来源会话里的裸账号解释成带平台的人，以及 QQ 旧会话 ID 的投递键。 | 已定案 | 渠道人员身份换算与QQ旧键兼容（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/index.js` | 435 | 心智核心和 Kith 之间的对接层。 | 已定案 | 心智适配层总装配与重开视觉记忆（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/inner.js` | 157 | 内心活动：走神、想事、自己去做一件事、后台模型预算。 | 已定案 | 闲时意识流调度协作让路预算预留（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/inspection.js` | 94 | `mind-adapter` 模块源码（inspection.js） | 已定案 | LLM受众隔离只读内省工具集（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/install.js` | 211 | 本地小模型一键安装：共享 uv 与 Python 放在 ~/Kith/runtime，模型与 venv 留在 ~/Kith/mind，不 | 已定案 | Python端侧模型下载量化安装（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/lifecycle.js` | 166 | 心智适配器启动/关闭：迁移旧数据、同步人格、快照、定时器、资源回收。 | 已定案 | 适配层启停编排墓碑重放有界排空（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/local-embedding-worker.js` | 128 | bge 用 BERT 那套 WordPiece：中文基本一字一个 token，英文按词再拆子词。 @param {string} voc | 已定案 | ONNX向量Worker与归一化（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/local-embedding.js` | 116 | 随包的 ONNX WebAssembly 在专用线程中运行，安装时无需执行第三方脚本。 | 已定案 | 离线向量线程超时熔断与退避重启（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/local-requirements.txt` | 34 | `mind-adapter` 模块源码（local-requirements.txt） | 已定案 | 旧Python端侧模型锁版依赖（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B053 | `src/mind-adapter/local-runner.js` | 198 | 本地小模型：用 mlx-lm 自带的 OpenAI 兼容服务（`python -m mlx_lm server`）跑在本机，只给内心活动 | 已定案 | 本地模型进程启停校验与闲置卸载（留受众隔离内省/分片校验/有界排空；弃Python mlx_lm与ONNX WASM轮子） |
+| B054 | `src/mind-adapter/migrate.js` | 242 | 把 Kith 旧模块的数据搬进心智核心（只做一次）。 | 已定案 | 旧版数据单次迁移收集与去重（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/module-api.js` | 319 | 给扩展模块用的心智接口：只能添经历、查记忆、交出想做的事，不能替她做决定。 | 已定案 | 扩展模块受限心智与创作接口（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/offers.js` | 126 | 给心智核心注册她自己能做的事：找管理员、熟人轻量破冰分享、自己吃点东西。 | 已定案 | 主动找主人熟人破冰与虚拟进食（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/outreach.js` | 378 | 主动联系管理员、熟人冷场轻量分享、分享排队和“上次找你还没回”的状态。 | 已定案 | 主人熟人主动触达退避与防重发（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/people.js` | 40 | 忘掉/恢复一个人：关系、记忆和恢复区。 | 已定案 | 人物软删30天恢复区与停记（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/perception.js` | 94 | 入站感知和她真正发出去的话。 | 已定案 | 入站出站感知与时间钳制同步（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/permission.js` | 83 | 权限申请：她想要一项还没有的权限时，通过管理员私聊申请；也负责批准/撤销。 | 已定案 | 私聊编号权限申请审批与撤销（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/privacy.js` | 61 | 出站隐私：别让当前收件人从她的话里知道未经允许的私事。 | 已定案 | 非主人出站隐私泄露双层拦截（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/reminder-tools.js` | 264 | 显式定时提醒工具：set_reminder / close_reminder。 | 已定案 | 显式定时提醒解析设限与取消（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B054 | `src/mind-adapter/reminders.js` | 175 | 约定提醒：到点后像闹钟一样叫她起来，用自己的话在私聊里提醒对方。 | 已定案 | 到点闹钟投递草稿与防重发（留显式闹钟/隐私复审/防尴尬主动/编号审批；弃后台自发创作与旧迁移） |
+| B055 | `src/mind-adapter/restore.js` | 40 | 恢复备份后，把恢复前删掉的记忆在新库里再删一遍。 | 已定案 | 备份恢复后重放删除防复活（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/self.js` | 118 | 她自己改自己、从人格卡推断特质、人格卡版本同步、想管理员。 | 已定案 | 自改回滚人格同步与思念消解（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/snapshot.js` | 38 | 心智快照与备份文件。 | 已定案 | 每日快照与附带删除账本备份（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/social-preferences.js` | 247 | 关系上下文、群聊接话意愿、贴表情意愿、叫醒词与熟人破冰对象筛选。 | 已定案 | 关系提示插话贴表情与熟人筛选（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/social.js` | 89 | 别的聊天里刚发生的事，以及把旧记忆模块的人物印象并进关系。 | 已定案 | 跨会话近期余光与旧印象迁移（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/tools.js` | 244 | 她自己的心智工具：回忆、核对原话、记住、想要、改自己、跟进、约定，以及通用知识库。 | 已定案 | LLM记忆原话核对知识库工具集（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/turn-context.js` | 77 | 回复前准备：本轮记忆工作区、群成员映射、准备竞态和结束清理。 | 已定案 | 每轮工作区准备竞态与思考档位（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/turn-flow.js` | 66 | 群聊/私聊的接话判断、叫醒、每轮结束的身体消耗。 | 已定案 | 接话门禁叫醒与回合精力消耗（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B055 | `src/mind-adapter/turn-policy.js` | 57 | 会话策略：注意力设置、心情/身体影响、换会话判断、历史种子和最近管理员原话。 | 已定案 | 会话轮转阈值排队与历史策略（留原话核对/防注入/消解挂起；知识库与多人群像归v1.1；弃mind_want与直改卡） |
+| B056 | `src/voice/asr.js` | 105 | 云端语音识别：把 QQ 语音转好的 16kHz 单声道 WAV 交给 OpenAI 兼容的 | 讨论中 | 云端兼容ASR客户端与防呆 |
+| B056 | `src/voice/breeze.js` | 243 | Breeze 云端账号：查余额、登录拿会话、每天领免费额度。 | 讨论中 | Breeze登录查余额领额度 |
+| B056 | `src/voice/doubao.js` | 188 | 火山引擎 / 豆包（Doubao）TTS v3 单向流式 HTTP 合成引擎（零运行时依赖）。 | 讨论中 | 豆包v3流式TTS与资源映射 |
+| B056 | `src/voice/duration.js` | 201 | 不依赖 ffmpeg 的音频时长探测：WAV / MP3 / OGG / M4A。 | 讨论中 | 原生头时长解析与0采样校验 |
+| B056 | `src/voice/edge.js` | 133 | edge-tts：私有 Python 环境（uv + 固定版本）与调用。 | 讨论中 | edge-tts虚拟环境与调用 |
+| B056 | `src/voice/fish.js` | 152 | Fish Audio HTTP TTS 合成与钱包余额查询（接入多 Key 轮询冷却池，零运行时依赖）。 | 讨论中 | Fish多Key合成与余额查询 |
+| B057 | `src/voice/http-synth.js` | 83 | 通用 HTTP 语音后端：地址/请求头/请求体由用户自己填，这里只负责三件事 | 讨论中 | 通用HTTP模板TTS解包 |
+| B057 | `src/voice/key-pool.js` | 156 | 通用多 Key 轮询与冷却池：支持轮询调度、连续失败指数冷却退避、健康状态查询与密钥脱敏。 | 讨论中 | 多Key轮询指数冷却与脱敏池 |
+| B057 | `src/voice/rvc.js` | 37 | 语音条变声：用「翻唱」模块里导入的 RVC 音色模型，把 TTS 念出来的声音换成她的音色。 | 讨论中 | 语音条RVC变声后处理包装 |
+| B057 | `src/voice/tts.js` | 385 | 文字 → 语音文件。 | 讨论中 | 多后端TTS编排与静音兜底 |
+| B057 | `src/voice/wav.js` | 4 | 兼容出口：实现在 src/core/wav.js。 | 讨论中 | WAV工具兼容重导出空壳 |
+| B058 | `src/song/fetch-file.js` | 575 | 原生 Node 24 多源断点续传下载器（替代原 src/song/fetch_file.py）。 | 讨论中 | 多源断点续传与慢源切换下载器 |
+| B058 | `src/song/installer.js` | 300 | 一键安装：建两套 Python 环境（Applio 推理 / audio-separator 分离）、下预训练与分离模型、备好 ffmp | 讨论中 | 双环境与分离模型一键安装器 |
+| B058 | `src/song/local_music.js` | 96 | 先在本地音乐文件夹里找原唱：找到就直接用，找不到 studio.js 再去网易云搜（面板「翻唱」页可关、可换文件夹）。 | 讨论中 | 本地音乐目录歌名模糊扫描匹配 |
+| B058 | `src/song/netease.js` | 110 | 网易云音乐：搜歌、拿下载地址。用网页版的 weapi 加密方式请求（和 NeteaseCloudMusicApi 一样）。 | 讨论中 | 网易云weapi搜歌与取链爬虫 |
+| B058 | `src/song/pipeline.js` | 225 | 翻唱增强流程：分离好的人声 → 去混响 → 拆成两条（主唱 / 伴唱，或男女对唱时男声 / 女声）→ 自动定调、逐段挪八度 → 换声 → | 讨论中 | 去混响拆轨定调换声总编排 |
+| B058 | `src/song/pipeline/dereverb_blend.py` | 38 | 去混响后按段挑着用（2026-11-06）。 | 讨论中 | 频谱平坦度去混响逐帧回退 |
+| B058 | `src/song/pipeline/gender_check.py` | 49 | 判断是不是男女对唱（2026-11-08）。 | 讨论中 | RMVPE音高响度判男女对唱 |
+| B058 | `src/song/pipeline/key_plan.py` | 235 | 按她的音域给整首歌定调，再逐句挪八度（2026-11-07）。 | 讨论中 | 按音域档案定调与逐段挪八度 |
+| B058 | `src/song/pipeline/octave_splice.py` | 39 | 逐句挪八度的拼接（2026-11-07）。 | 讨论中 | 音高跳变处淡化拼接八度轨 |
+| B059 | `src/song/pipeline/tone_match.py` | 146 | 换声后按「她本人的声音」逐首校正音色（2026-11-06）。 | 讨论中 | 线性相位FIR频段音色校正 |
+| B059 | `src/song/pipeline/voice_profile.py` | 70 | 从一个音色的数据集（她本人的干声录音）生成「音色档案」：音域 + 音色参照。 | 讨论中 | 干声数据集提取音域音色档案 |
+| B059 | `src/song/repo.js` | 6 | 装哪个版本的 Applio（RVC 推理引擎）：单一真相源位于 src/core/runtime-manifest.js， | 讨论中 | Applio仓库与版本常量透传 |
+| B059 | `src/song/run.js` | 56 | 跑一个外部命令：带超时、可中断、把输出逐行喂给回调；失败时把最后两行塞进错误信息。 | 讨论中 | 子进程超时中止与尾日志封装 |
+| B059 | `src/song/separator-env.js` | 320 | 分离器的模型与运行环境：模型清单（含 BS-RoFormer / Leap 这些可选模型）、下载（镜像 + 断点续传）、 | 讨论中 | 分离模型清单校验与环境构建 |
+| B059 | `src/song/separator/model_bs_roformer_ep_317_sdr_12.9755.yaml` | 133 | `song/separator` 模块源码（model_bs_roformer_ep_317_sdr_12.9755.yaml） | 讨论中 | BS-RoFormer主模型推理配置 |
+| B059 | `src/song/separator_run.py` | 84 | 运行 audio-separator，并把「自定义人声分离模型」补进它的模型清单。 | 讨论中 | 运行时补丁注入自定义分离模型 |
+| B059 | `src/song/session-ops.js` | 246 | 翻唱处理管线底层原语：找歌下载、人声分离、RVC 换声、混音、裁剪与语音条变声。 | 讨论中 | 翻唱下载分离换声混音裁剪原语 |
+| B059 | `src/song/session.js` | 252 | 做一首歌的会话队列与生命周期：排队（queue/current）、缓存决策、音色档案任务与失败提示节流。 | 讨论中 | 翻唱串行队列缓存与取消调度 |
+| B060 | `src/song/song-utils.js` | 44 | 做歌用的纯函数：混音参数、纯音乐/伴唱判断、候选排序、截取窗口、把错误翻译成人话。 | 讨论中 | 混音参数截窗与报错翻译函数 |
+| B060 | `src/song/stack.js` | 53 | 安装清单：从 core/runtime-manifest.js 单一真相源读取翻唱与语音包规格，避免跨模块硬编码。 | 讨论中 | 翻唱依赖清单与Applio裁剪 |
+| B060 | `src/song/studio.js` | 115 | 翻唱：点歌 → 下载（网易云）→ 分离人声和伴奏 → RVC 换成她的声音 → 混音 → 截成语音条发回去。 | 讨论中 | 翻唱状态检查与对外API门面 |
+| B060 | `src/song/voice-library.js` | 122 | 音色库的文件操作：列出 / 导入 / 删除音色模型、缓存清理，以及「这个 python、rubberband 在哪」。 | 讨论中 | 音色导入配对删除与缓存清理 |
+| B061 | `src/modules/bili/auth.js` | 356 | Bilibili Web 扫码登录（接入 core.qr）、buvid 获取、0o600 凭据落盘与 -101 登录失效自动暂停护栏。 | 已定案 | 无限期搁置，不排入 v1.0/v1.1（第三方刷视频平台反爬风控负担） |
+| B061 | `src/modules/bili/client.js` | 450 | Bilibili Web 公开/登录接口客户端：严格 B 站域名白名单与 SSRF 防护、短链安全展开、WBI 签名、字幕/弹幕/热评/ | 已定案 | 无限期搁置，不排入 v1.0/v1.1（第三方刷视频平台反爬风控负担） |
+| B061 | `src/modules/bili/gallery.js` | 200 | Bilibili 截图/封面本地相册：防目录穿越校验、分页查询、容量与过期自动清理。 | 已定案 | 无限期搁置，不排入 v1.0/v1.1（第三方刷视频平台反爬风控负担） |
+| B061 | `src/modules/bili/index.js` | 640 | 内置模块：Bilibili（扫码登录接入 core.qr、-101 暂停护栏、视频/弹幕/热评/字幕解析、video-understan | 已定案 | 无限期搁置，不排入 v1.0/v1.1（第三方刷视频平台反爬风控负担） |
+| B061 | `src/modules/bili/share.js` | 96 | Bilibili 群聊单队列分享节流与结构化分享摘要格式化（批次号严格匹配，防止并发错位或刷屏）。 | 已定案 | 无限期搁置，不排入 v1.0/v1.1（第三方刷视频平台反爬风控负担） |
+| B062 | `src/modules/video-understand/frames.js` | 226 | 视频字幕、音轨与关键帧提取辅助（基于本机 ffmpeg，带超时与体积/时长限制）。 | 讨论中 | FFmpeg字幕音轨抽帧提取器 |
+| B062 | `src/modules/video-understand/index.js` | 47 | 内置模块：可复用视频理解（字幕直读 → 音轨 ASR → FFmpeg 抽帧 VLM）。 | 讨论中 | 视频理解模块注册与缓存路由 |
+| B062 | `src/modules/video-understand/pipeline.js` | 374 | 三级渐进视频理解管线：字幕直读 → 音轨 ASR → FFmpeg 抽帧 + 独立 VLM 理解。 | 讨论中 | 三级渐进视频理解管线与缓存 |
+| B062 | `src/modules/video/confirm.js` | 145 | 生视频生成前用户显式确认门控：防误触发远程计费、绑定原会话与发送者、一次性消费与 TTL 自动失效。 | 讨论中 | 生视频一次性确认门控 |
+| B062 | `src/modules/video/index.js` | 295 | 内置模块：生视频（支持 MiniMax Hailuo 与通用自定义异步 HTTP）。 | 讨论中 | 生视频模块编排交付与自检 |
+| B062 | `src/modules/video/providers.js` | 333 | 多后端视频生成：MiniMax Hailuo（v1/video_generation 异步流程）与通用自定义异步 HTTP（create | 讨论中 | MiniMax与自定义异步生视频 |
+| B063 | `src/modules/image-recovery/README.md` | 3 | 图片与被拒输入上下文恢复（image-recovery） | 讨论中 | 敏感图与被拒输入恢复说明 |
+| B063 | `src/modules/image-recovery/index.js` | 242 | `modules/image-recovery` 模块源码（index.js） | 讨论中 | 被拒图卸载与输入占位防死锁 |
+| B063 | `src/modules/imagegen/appearance-routes.js` | 81 | 「她的形象」面板路由：导入几张参考图、选主图、看图写外貌描述。 | 讨论中 | 角色参考形象与画作图库路由 |
+| B063 | `src/modules/imagegen/index.js` | 348 | 内置模块：生图。她能画图发到聊天里（OpenAI 兼容、ComfyUI、Codex 或内置 MLX/MFLUX 本地部署）。 | 讨论中 | 生图工具装配权限与防幻觉护栏 |
+| B063 | `src/modules/index.js` | 13 | 9 个通用原生内置能力清单（按启动顺序），由 src/host/builtin-features.js 静态装配。 | 讨论中 | 九个内置模块静态启动清单 |
+| B063 | `src/modules/input-rejection-notice/index.js` | 48 | `modules/input-rejection-notice` 模块源码（index.js） | 讨论中 | 连续输入被拒异步告警主人 |
+| B063 | `src/modules/song/index.js` | 204 | 内置模块：翻唱。点歌 → 网易云下载 → 分离人声 → RVC 换成她的音色 → 混音 → 发语音条。 | 讨论中 | 翻唱工具装配与失败防泄漏洗句 |
+| B063 | `src/modules/stickers/index.js` | 152 | 内置模块：表情包。偷表情、回复时按情绪配一张、她自己整理表情库。 | 讨论中 | 表情库工具权限与批量起名路由 |
+| B063 | `src/modules/voice/index.js` | 208 | 内置模块：语音。把她的话念出来发语音条（edge-tts / macOS 自带语音 / CosyVoice / GPT-SoVITS / | 讨论中 | 语音装配草稿试听与ASR自检 |
 | B064 | `src/features/codex-auth.js` | 329 | Codex（OpenAI）OAuth：起本地回调服务、换 token、刷新。纯函数在 codex-pkce.js / codex-jwt | 未读 | - |
 | B064 | `src/features/codex-image.js` | 110 | 实验性订阅接法：使用非公开端点，账号 / 工作区是否可用由服务端决定。 | 未读 | - |
 | B064 | `src/features/codex-jwt.js` | 37 | Codex（OpenAI）JWT 解包与账号信息提取：纯函数，不碰网络与文件。 | 未读 | - |
