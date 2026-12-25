@@ -12,20 +12,67 @@ concurrency:
 
 jobs:
   guard-and-test:
-    name: Static Guard & Xcode MLX Test Gate
-    runs-on: macos-15
+    name: Static Guard, Lint & Xcode MLX Test Gate
+    runs-on: macos-26
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Show Xcode & Swift versions and verify Metal Toolchain
+      - name: Auto-select latest stable Xcode (Swift >= 6.3) & verify Metal Toolchain
         run: |
+          set -euo pipefail
+          best_app=""
+          best_ver="0.0"
+
+          for app in /Applications/Xcode*.app; do
+            [[ -d "$app" ]] || continue
+            lower_name=$(basename "$app" | tr '[:upper:]' '[:lower:]')
+            if [[ "$lower_name" == *beta* || "$lower_name" == *rc* ]]; then
+              continue
+            fi
+            swift_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+            [[ -x "$swift_bin" ]] || continue
+            ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            [[ -n "$ver" ]] || continue
+            major=${ver%%.*}
+            minor=${ver#*.}
+            if (( major > 6 || (major == 6 && minor >= 3) )); then
+              best_major=${best_ver%%.*}
+              best_minor=${best_ver#*.}
+              if (( major > best_major || (major == best_major && minor >= best_minor) )); then
+                best_ver="$ver"
+                best_app="$app"
+              fi
+            fi
+          done
+
+          if [[ -z "$best_app" ]]; then
+            echo "[FAIL] No stable Xcode supporting Swift >= 6.3 found under /Applications." >&2
+            ls -la /Applications | grep -i xcode || true
+            exit 1
+          fi
+
+          echo "Selected stable Xcode: $best_app (Swift $best_ver)"
+          sudo xcode-select -s "$best_app/Contents/Developer"
           xcodebuild -version
           swift --version
           xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
 
-      - name: Run static governance & sanitization guard
+      - name: Install SwiftLint and SwiftFormat if missing
+        run: |
+          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
+          command -v swiftformat >/dev/null 2>&1 || brew install swiftformat
+          swiftlint version
+          swiftformat --version
+
+      - name: Run static governance, security & sanitization guard
         run: bash scripts/ci_guard.sh
+
+      - name: Run SwiftLint strict check
+        run: swiftlint lint --strict
+
+      - name: Run SwiftFormat lint check
+        run: swiftformat --lint .
 
       - name: Run mandatory xcodebuild MLX test gate
         run: bash scripts/xcode_test_gate.sh

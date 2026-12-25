@@ -269,4 +269,54 @@ struct LoggingAndSSRFTests {
             #expect(stripped["User-Agent"] == "Kith/1.0")
         }
     }
+
+    @Test("KithLogger recentEntries skips a power-loss truncated trailing JSONL line and returns intact entries")
+    func kithLoggerRecoversFromTruncatedTrailingLine() async throws {
+        let sandbox = try makeSandbox()
+        defer { cleanup(sandbox) }
+
+        let logsDir = sandbox.appendingPathComponent("logs", isDirectory: true)
+        let logger = KithLogger(logsDirectory: logsDir, emitToOSLog: false)
+        try await logger.log(level: .info, category: "boot", message: "first intact entry")
+        try await logger.log(level: .warning, category: "boot", message: "second intact entry")
+
+        let activeURL = await logger.activeLogFileURL
+        let handle = try FileHandle(forWritingTo: activeURL)
+        defer {
+            do { try handle.close() } catch { Issue.record("Failed closing log handle: \(error)") }
+        }
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data(#"{"timestamp":"#.utf8))
+
+        let entries = try await logger.recentEntries(limit: 10)
+        #expect(entries.count == 2)
+        #expect(entries.map(\.message) == ["first intact entry", "second intact entry"])
+    }
+
+    @Test("SystemDNSResolver resolves hosts asynchronously off cooperative threads")
+    func systemDNSResolverOffloadedAsyncResolution() async throws {
+        let resolver = SystemDNSResolver()
+        let results: [[String]] = try await withThrowingTaskGroup(of: [String].self) { group in
+            for _ in 0..<4 {
+                group.addTask {
+                    try await resolver.resolveIPAddresses(host: "localhost")
+                }
+            }
+            var collected: [[String]] = []
+            for try await ips in group {
+                collected.append(ips)
+            }
+            return collected
+        }
+        #expect(results.count == 4)
+        for loopbackIPs in results {
+            #expect(!loopbackIPs.isEmpty)
+            #expect(loopbackIPs.contains("127.0.0.1") || loopbackIPs.contains("::1"))
+        }
+
+        // Empty host deterministically fails POSIX getaddrinfo even behind TUN Fake-IP proxies.
+        await #expect(throws: KithDomainError.self) {
+            _ = try await resolver.resolveIPAddresses(host: "")
+        }
+    }
 }

@@ -44,7 +44,9 @@ public enum NLTokenizerSegmenter: Sendable {
 
     /// Builds a syntax-safe FTS5 MATCH expression by quoting every extracted token,
     /// neutralizing FTS5 operators (`AND`/`OR`/`NOT`/`NEAR`/`*`/`"`/`-`/`:`) in raw user input.
-    public static func buildSafeFTSQuery(from userQuery: String) -> String? {
+    /// Defaults to `OR` disjunction (`matchAll == false`) ranked by `bm25()` so natural conversational
+    /// queries recall relevant facts; pass `matchAll: true` for strict `AND` conjunction.
+    public static func buildSafeFTSQuery(from userQuery: String, matchAll: Bool = false) -> String? {
         let rawTokens = tokenize(userQuery)
         var seen = Set<String>()
         var quoted: [String] = []
@@ -55,7 +57,7 @@ public enum NLTokenizerSegmenter: Sendable {
         }
 
         guard !quoted.isEmpty else { return nil }
-        return quoted.joined(separator: " ")
+        return quoted.joined(separator: matchAll ? " " : " OR ")
     }
 
     /// Indexes a fact row into `memory_facts_fts` using parameterized SQL.
@@ -82,9 +84,10 @@ public enum NLTokenizerSegmenter: Sendable {
         in db: Database,
         characterID: String,
         userQuery: String,
-        limit: Int = 20
+        limit: Int = 20,
+        matchAll: Bool = false
     ) throws -> [FTSFactMatch] {
-        guard limit > 0, let matchExpr = buildSafeFTSQuery(from: userQuery) else {
+        guard limit > 0, let matchExpr = buildSafeFTSQuery(from: userQuery, matchAll: matchAll) else {
             return []
         }
 

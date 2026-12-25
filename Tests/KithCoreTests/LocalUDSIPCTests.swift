@@ -3,6 +3,7 @@
 import Foundation
 import KithContracts
 import KithCore
+import os
 import Testing
 
 /// Deterministic one-shot async gate for zero-sleep IPC shutdown tests.
@@ -152,7 +153,7 @@ struct LocalUDSIPCTests {
 
     // MARK: - 3. Real Full-Duplex LocalUDSServer <-> LocalUDSClient Integration
 
-    @Test("LocalUDSServer and LocalUDSClient enforce 0600 socket, handle 10 concurrent multiplexed requests, broadcast events, and fail pending requests cleanly on stop")
+    @Test("LocalUDSServer and LocalUDSClient enforce 0600 socket, handle 10 concurrent requests, broadcast events, and stop cleanly")
     func realFullDuplexUDSMultiplexingBroadcastAndShutdown() async throws {
         let dir = try makeShortSocketDir()
         defer { cleanup(dir) }
@@ -286,5 +287,47 @@ struct LocalUDSIPCTests {
         #expect(throws: KithDomainError.self) {
             try client.connect()
         }
+    }
+
+    @Test("LocalUDSClient send() immediately throws CancellationError without writing when Task is pre-cancelled")
+    func preCancelledSendThrowsWithoutWritingToSocket() async throws {
+        let dir = try makeShortSocketDir()
+        defer { cleanup(dir) }
+
+        let pidFile = dir.appendingPathComponent("kithd.pid")
+        let sockFile = dir.appendingPathComponent("kithd.sock")
+        let receivedIDs = OSAllocatedUnfairLock(initialState: [String]())
+
+        let server = LocalUDSServer(socketURL: sockFile, pidFileURL: pidFile)
+        try await server.start { request in
+            receivedIDs.withLock { $0.append(request.id) }
+            return DaemonResponse(requestID: request.id, result: .ok(.acknowledged))
+        }
+
+        let client = LocalUDSClient(socketURL: sockFile)
+        try client.connect()
+
+        let taskStarted = IPCAsyncGate()
+        let cancelledGate = IPCAsyncGate()
+        let cancelledTask = Task {
+            await taskStarted.open()
+            await cancelledGate.wait()
+            return try await client.send(DaemonRequest(id: "pre-cancelled-req", payload: .ping))
+        }
+        await taskStarted.wait()
+        cancelledTask.cancel()
+        await cancelledGate.open()
+
+        await #expect(throws: CancellationError.self) {
+            _ = try await cancelledTask.value
+        }
+
+        // Send a healthy follow-up request to flush the pipe and prove the cancelled request never reached server.
+        let followUp = try await client.send(DaemonRequest(id: "healthy-ping", payload: .ping))
+        #expect(followUp.requestID == "healthy-ping")
+        #expect(receivedIDs.withLock { $0 } == ["healthy-ping"])
+
+        await client.disconnect()
+        await server.stop()
     }
 }

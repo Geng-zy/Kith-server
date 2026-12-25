@@ -66,7 +66,7 @@ public struct MemoryReclaimReport: Sendable, Equatable {
 /// memory-pressure model eviction, and tier-scaled heavy-subprocess concurrency slots.
 public actor HardwareMemoryGovernor {
     private struct HeavyWaiter {
-        let waitID: UUID
+        let slotToken: UUID
         let taskID: String
         let continuation: CheckedContinuation<Void, Error>
     }
@@ -81,7 +81,7 @@ public actor HardwareMemoryGovernor {
     private var manualOverride: HardwareMemoryTier?
     private var pressureLevel: MemoryPressureLevel = .normal
     private var reclaimHandlers: [String: @Sendable (String) async throws -> Void] = [:]
-    private var activeHeavyTasks: Set<String> = []
+    private var activeHeavySlots: Set<UUID> = []
     private var waitingHeavyTasks: [HeavyWaiter] = []
 
     public init(
@@ -226,20 +226,20 @@ public actor HardwareMemoryGovernor {
         onQueued: (@Sendable () -> Void)? = nil,
         operation: @Sendable () async throws -> T
     ) async throws -> T {
-        try await acquireHeavySlot(taskID: taskID, onQueued: onQueued)
+        let slotToken = try await acquireHeavySlot(taskID: taskID, onQueued: onQueued)
         do {
             let value = try await operation()
-            releaseHeavySlot(taskID: taskID)
+            releaseHeavySlot(token: slotToken)
             return value
         } catch {
-            releaseHeavySlot(taskID: taskID)
+            releaseHeavySlot(token: slotToken)
             throw error
         }
     }
 
     /// Returns count of currently active heavy compute tasks (diagnostic / test observability).
     public func activeHeavyTaskCount() -> Int {
-        activeHeavyTasks.count
+        activeHeavySlots.count
     }
 
     /// Returns count of queued heavy compute waiters (diagnostic / test observability).
@@ -254,55 +254,56 @@ public actor HardwareMemoryGovernor {
         return max(1, HardwareMemoryBudget.defaultBudget(for: effective).maxConcurrentHeavySubprocesses)
     }
 
-    private func acquireHeavySlot(taskID: String, onQueued: (@Sendable () -> Void)?) async throws {
+    private func acquireHeavySlot(taskID: String, onQueued: (@Sendable () -> Void)?) async throws -> UUID {
         if Task.isCancelled {
             throw CancellationError()
         }
-        if activeHeavyTasks.count < currentConcurrencyLimit() {
-            activeHeavyTasks.insert(taskID)
-            return
+        let slotToken = UUID()
+        if activeHeavySlots.count < currentConcurrencyLimit() {
+            activeHeavySlots.insert(slotToken)
+            return slotToken
         }
 
-        let waitID = UUID()
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
                 if Task.isCancelled {
                     continuation.resume(throwing: CancellationError())
                     return
                 }
-                if self.activeHeavyTasks.count < self.currentConcurrencyLimit() {
-                    self.activeHeavyTasks.insert(taskID)
+                if self.activeHeavySlots.count < self.currentConcurrencyLimit() {
+                    self.activeHeavySlots.insert(slotToken)
                     continuation.resume()
                     return
                 }
                 self.waitingHeavyTasks.append(
-                    HeavyWaiter(waitID: waitID, taskID: taskID, continuation: continuation)
+                    HeavyWaiter(slotToken: slotToken, taskID: taskID, continuation: continuation)
                 )
                 onQueued?()
             }
         } onCancel: {
-            Task { await self.cancelWaitingHeavySlot(waitID: waitID) }
+            Task { await self.cancelWaitingHeavySlot(slotToken: slotToken) }
         }
+        return slotToken
     }
 
-    private func cancelWaitingHeavySlot(waitID: UUID) {
-        guard let index = waitingHeavyTasks.firstIndex(where: { $0.waitID == waitID }) else {
+    private func cancelWaitingHeavySlot(slotToken: UUID) {
+        guard let index = waitingHeavyTasks.firstIndex(where: { $0.slotToken == slotToken }) else {
             return
         }
         let waiter = waitingHeavyTasks.remove(at: index)
         waiter.continuation.resume(throwing: CancellationError())
     }
 
-    private func releaseHeavySlot(taskID: String) {
-        activeHeavyTasks.remove(taskID)
+    private func releaseHeavySlot(token: UUID) {
+        activeHeavySlots.remove(token)
         wakeEligibleHeavyWaiters()
     }
 
     private func wakeEligibleHeavyWaiters() {
         let limit = currentConcurrencyLimit()
-        while activeHeavyTasks.count < limit && !waitingHeavyTasks.isEmpty {
+        while activeHeavySlots.count < limit && !waitingHeavyTasks.isEmpty {
             let next = waitingHeavyTasks.removeFirst()
-            activeHeavyTasks.insert(next.taskID)
+            activeHeavySlots.insert(next.slotToken)
             next.continuation.resume()
         }
     }

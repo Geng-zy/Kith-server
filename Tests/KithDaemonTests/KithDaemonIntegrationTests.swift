@@ -309,4 +309,71 @@ struct KithDaemonIntegrationTests {
 
         await supervisor.stop()
     }
+
+    @Test("DaemonSupervisor resets restartAttempt to 0 after running cleanly beyond rapidCrashWindowSeconds")
+    func restartAttemptResetsAfterHealthyWindow() async throws {
+        let dir = try makeShortDaemonDir()
+        defer { cleanup(dir) }
+
+        let daemonBinary = try locateCompiledDaemonBinary()
+        let rootDir = dir.appendingPathComponent("r", isDirectory: true)
+        let sockURL = dir.appendingPathComponent("kithd.sock")
+        let pidURL = dir.appendingPathComponent("kithd.pid")
+        let paths = KithPaths(rootURL: rootDir)
+        try paths.ensureCoreDirectories()
+
+        let baseDate = Date(timeIntervalSince1970: 1_798_000_000)
+        let mockClock = OSAllocatedUnfairLock(initialState: baseDate)
+        let env = try SubprocessEnvironment(paths: paths)
+        let supervisor = DaemonSupervisor(
+            executableURL: daemonBinary,
+            arguments: ["--root", rootDir.path, "--socket", sockURL.path, "--pid", pidURL.path],
+            environment: env,
+            policy: DaemonSupervisorPolicy(
+                maxRapidCrashes: 3,
+                rapidCrashWindowSeconds: 10,
+                backoffIntervalsNanoseconds: [0]
+            ),
+            readinessMarker: KithDaemonEntry.readinessMarker,
+            nowProvider: { mockClock.withLock { $0 } }
+        )
+
+        var iterator = supervisor.states.makeAsyncIterator()
+        try await supervisor.start()
+
+        func nextRunningPID() async -> Int32 {
+            while let st = await iterator.next() {
+                if case .running(let pid) = st { return pid }
+            }
+            return 0
+        }
+
+        func nextRestartAttempt() async -> Int? {
+            while let st = await iterator.next() {
+                if case .restarting(let attempt) = st { return attempt }
+                if case .diagnosticSafeMode = st { return nil }
+            }
+            return nil
+        }
+
+        let pid1 = await nextRunningPID()
+        #expect(pid1 > 0)
+        #expect(Darwin.kill(pid1, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 1)
+
+        let pid2 = await nextRunningPID()
+        mockClock.withLock { $0 = baseDate.addingTimeInterval(2) }
+        #expect(Darwin.kill(pid2, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 2)
+
+        let pid3 = await nextRunningPID()
+        // Advance simulated clock past rapidCrashWindowSeconds (10s) -> restartAttempt MUST reset to 0 (next = 1).
+        mockClock.withLock { $0 = baseDate.addingTimeInterval(30) }
+        #expect(Darwin.kill(pid3, SIGKILL) == 0)
+        #expect(await nextRestartAttempt() == 1)
+
+        let pid4 = await nextRunningPID()
+        #expect(pid4 > 0)
+        await supervisor.stop()
+    }
 }

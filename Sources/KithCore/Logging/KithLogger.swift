@@ -116,8 +116,14 @@ public actor KithLogger {
         for fileURL in candidateURLs {
             let data = try Data(contentsOf: fileURL)
             for lineData in data.split(separator: 0x0A) where !lineData.isEmpty {
-                let entry = try decoder.decode(KithLogEntry.self, from: Data(lineData))
-                entries.append(entry)
+                do {
+                    let entry = try decoder.decode(KithLogEntry.self, from: Data(lineData))
+                    entries.append(entry)
+                } catch {
+                    // Recover from a single truncated JSONL fragment (e.g. abrupt crash/power loss)
+                    // so all intact log entries remain accessible for diagnostics.
+                    continue
+                }
             }
         }
 

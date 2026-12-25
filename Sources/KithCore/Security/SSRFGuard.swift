@@ -14,6 +14,19 @@ public struct SystemDNSResolver: HostResolver, Sendable {
     public init() {}
 
     public func resolveIPAddresses(host: String) async throws -> [String] {
+        try await withCheckedThrowingContinuation { continuation in
+            DispatchQueue.global(qos: .utility).async {
+                do {
+                    let addresses = try Self.resolveSynchronously(host: host)
+                    continuation.resume(returning: addresses)
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    private static func resolveSynchronously(host: String) throws -> [String] {
         var hints = addrinfo(
             ai_flags: 0,
             ai_family: AF_UNSPEC,

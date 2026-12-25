@@ -174,7 +174,8 @@ public final class CharacterDatabaseStore: Sendable {
             throw KithDomainError(
                 code: .storagePersistenceFailure,
                 userFacingSummaryKey: "error.memory.schema_downgrade_refused",
-                diagnosticDetail: "Refused to open newer schema user_version=\(existingVersion) with runtime schema=\(DatabaseMigrations.currentSchemaVersion)."
+                diagnosticDetail: "Refused to open newer schema user_version=\(existingVersion) "
+                    + "with runtime schema=\(DatabaseMigrations.currentSchemaVersion)."
             )
         }
 

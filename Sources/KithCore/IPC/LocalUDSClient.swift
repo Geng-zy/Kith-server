@@ -151,7 +151,15 @@ public final class LocalUDSClient: Sendable {
 
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+
                 let activeFD: Int32? = state.withLock { current in
+                    if Task.isCancelled {
+                        return -3
+                    }
                     guard current.isConnected, let fd = current.fd else {
                         return nil
                     }
@@ -162,6 +170,10 @@ public final class LocalUDSClient: Sendable {
                     return fd
                 }
 
+                if activeFD == -3 {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
                 guard let fd = activeFD else {
                     continuation.resume(throwing: clientError("Client is not connected to local UDS daemon."))
                     return

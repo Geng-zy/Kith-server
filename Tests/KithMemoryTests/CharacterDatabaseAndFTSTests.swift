@@ -267,4 +267,113 @@ struct CharacterDatabaseAndFTSTests {
         try store.save(updated)
         #expect(try store.load() == updated)
     }
+
+    // MARK: - 6. Regression: FTS5 Delete Cascade / Update Sync & Natural Long Query OR Recall
+
+    @Test("Deleting message cascades to memory_facts and triggers FTS5 cleanup with zero orphans, and UPDATE syncs FTS5")
+    func ftsTriggersKeepIndexSyncedOnUpdateAndCascadeDelete() throws {
+        let store = try CharacterDatabaseStore.openInMemory(characterID: "char-trig")
+
+        try store.writeSync { db in
+            try db.execute(
+                sql: """
+                    INSERT INTO messages (
+                        id, character_id, channel_entity_id, sender_id,
+                        is_from_owner, direction, body, created_at
+                    ) VALUES ('m-secret', 'char-trig', 'telegram:dm:1', 'owner', 1, 'in', '隐私密码在抽屉里', 100)
+                    """
+            )
+            let seg = try NLTokenizerSegmenter.indexFact(
+                in: db,
+                factID: "f-secret",
+                characterID: "char-trig",
+                rawText: "隐私密码在抽屉里"
+            )
+            try db.execute(
+                sql: """
+                    INSERT INTO memory_facts (
+                        id, character_id, layer, subject_kind, audience_scope,
+                        gist, segmented_text, source_message_id, valid_from, updated_at
+                    ) VALUES ('f-secret', 'char-trig', 'episodic', 'owner', 'private_owner',
+                              '隐私密码在抽屉里', ?, 'm-secret', 100, 100)
+                    """,
+                arguments: [seg]
+            )
+        }
+
+        let beforeUpdate = try store.readSync { db in
+            try NLTokenizerSegmenter.searchFacts(in: db, characterID: "char-trig", userQuery: "抽屉")
+        }
+        #expect(beforeUpdate.map(\.factID) == ["f-secret"])
+
+        // UPDATE segmented_text fires trg_memory_facts_au to replace FTS5 content.
+        let updatedSeg = NLTokenizerSegmenter.segment("重要文件放在保险箱")
+        try store.writeSync { db in
+            try db.execute(
+                sql: "UPDATE memory_facts SET segmented_text = ? WHERE id = 'f-secret'",
+                arguments: [updatedSeg]
+            )
+        }
+        let afterUpdateOld = try store.readSync { db in
+            try NLTokenizerSegmenter.searchFacts(in: db, characterID: "char-trig", userQuery: "抽屉")
+        }
+        let afterUpdateNew = try store.readSync { db in
+            try NLTokenizerSegmenter.searchFacts(in: db, characterID: "char-trig", userQuery: "保险箱")
+        }
+        #expect(afterUpdateOld.isEmpty)
+        #expect(afterUpdateNew.map(\.factID) == ["f-secret"])
+
+        // DELETE message cascades to memory_facts and fires trg_memory_facts_ad leaving 0 FTS5 rows.
+        try store.writeSync { db in
+            try db.execute(sql: "DELETE FROM messages WHERE id = 'm-secret'")
+        }
+        let (remainingFacts, remainingFTS, searchAfterDelete) = try store.readSync { db in
+            let facts = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM memory_facts") ?? -1
+            let fts = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM memory_facts_fts") ?? -1
+            let hits = try NLTokenizerSegmenter.searchFacts(in: db, characterID: "char-trig", userQuery: "保险箱")
+            return (facts, fts, hits)
+        }
+        #expect(remainingFacts == 0)
+        #expect(remainingFTS == 0)
+        #expect(searchAfterDelete.isEmpty)
+    }
+
+    @Test("NLTokenizerSegmenter natural long conversational query recalls Hangzhou fact via default OR + bm25")
+    func naturalLongQueryRecallsViaDefaultOR() throws {
+        let store = try CharacterDatabaseStore.openInMemory(characterID: "char-or")
+
+        try store.writeSync { db in
+            for (id, text) in [
+                ("f-hangzhou", "我下周要去杭州出差"),
+                ("f-coffee", "周末在家手冲耶加雪菲咖啡"),
+            ] {
+                let seg = try NLTokenizerSegmenter.indexFact(
+                    in: db,
+                    factID: id,
+                    characterID: "char-or",
+                    rawText: text
+                )
+                try db.execute(
+                    sql: """
+                        INSERT INTO memory_facts (
+                            id, character_id, layer, subject_kind, audience_scope,
+                            gist, segmented_text, valid_from, updated_at
+                        ) VALUES (?, 'char-or', 'episodic', 'owner', 'private_owner', ?, ?, 100, 100)
+                        """,
+                    arguments: [id, text, seg]
+                )
+            }
+        }
+
+        let orExpr = try #require(NLTokenizerSegmenter.buildSafeFTSQuery(from: "杭州 出差"))
+        let andExpr = try #require(NLTokenizerSegmenter.buildSafeFTSQuery(from: "杭州 出差", matchAll: true))
+        #expect(orExpr.contains(" OR "))
+        #expect(!andExpr.contains(" OR "))
+
+        let longQuery = "下周去杭州出差要带什么雨伞和充电器吗"
+        let hits = try store.readSync { db in
+            try NLTokenizerSegmenter.searchFacts(in: db, characterID: "char-or", userQuery: longQuery)
+        }
+        #expect(hits.first?.factID == "f-hangzhou")
+    }
 }

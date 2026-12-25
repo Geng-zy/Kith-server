@@ -59,6 +59,7 @@ public actor DaemonSupervisor {
     public nonisolated let states: AsyncStream<DaemonSupervisorState>
 
     private let stateContinuation: AsyncStream<DaemonSupervisorState>.Continuation
+    private let nowProvider: @Sendable () -> Date
     private let monitorQueue = DispatchQueue(
         label: "kith.supervisor.monitor",
         qos: .userInitiated,
@@ -78,13 +79,15 @@ public actor DaemonSupervisor {
         arguments: [String] = [],
         environment: SubprocessEnvironment,
         policy: DaemonSupervisorPolicy = .default,
-        readinessMarker: String? = nil
+        readinessMarker: String? = nil,
+        nowProvider: @escaping @Sendable () -> Date = Date.init
     ) {
         self.executableURL = executableURL.standardizedFileURL
         self.arguments = arguments
         self.environment = environment
         self.policy = policy
         self.readinessMarker = readinessMarker
+        self.nowProvider = nowProvider
         let (stream, continuation) = AsyncStream.makeStream(of: DaemonSupervisorState.self)
         self.states = stream
         self.stateContinuation = continuation
@@ -235,9 +238,12 @@ public actor DaemonSupervisor {
             return
         }
 
-        let now = Date()
+        let now = nowProvider()
         let cutoff = now.addingTimeInterval(-policy.rapidCrashWindowSeconds)
         recentCrashTimestamps.removeAll { $0 < cutoff }
+        if recentCrashTimestamps.isEmpty {
+            restartAttempt = 0
+        }
         recentCrashTimestamps.append(now)
 
         if recentCrashTimestamps.count >= policy.maxRapidCrashes {
@@ -273,9 +279,12 @@ public actor DaemonSupervisor {
         do {
             try launchChild()
         } catch {
-            let now = Date()
+            let now = nowProvider()
             let cutoff = now.addingTimeInterval(-policy.rapidCrashWindowSeconds)
             recentCrashTimestamps.removeAll { $0 < cutoff }
+            if recentCrashTimestamps.isEmpty {
+                restartAttempt = 0
+            }
             recentCrashTimestamps.append(now)
             transition(to: .diagnosticSafeMode(recentCrashCount: recentCrashTimestamps.count))
         }

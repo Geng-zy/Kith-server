@@ -335,4 +335,49 @@ struct MemoryAndPowerTests {
         let assertionID = try backend.createPreventIdleSleepAssertion(name: "Kith-server Step 9 IOKit Smoke Test")
         try backend.releaseAssertion(id: assertionID)
     }
+
+    @Test("HardwareMemoryGovernor enforces 16GB mutual exclusion when concurrent tasks share identical taskID")
+    func duplicateTaskIDStillStrictlyMutuallyExclusiveOn16GB() async throws {
+        let gov16 = HardwareMemoryGovernor(probe: MockHardwareMemoryProbe(physicalGiB: 16, metalWorkingSetGiB: 10))
+        let tracker = OSAllocatedUnfairLock(initialState: (active: 0, maxObserved: 0))
+        let firstEntered = AsyncGate()
+        let firstRelease = AsyncGate()
+        let secondQueued = AsyncGate()
+
+        let t1 = Task {
+            try await gov16.withHeavyComputeSlot(taskID: "same-task-id") {
+                tracker.withLock {
+                    $0.active += 1
+                    $0.maxObserved = max($0.maxObserved, $0.active)
+                }
+                await firstEntered.open()
+                await firstRelease.wait()
+                tracker.withLock { $0.active -= 1 }
+            }
+        }
+        await firstEntered.wait()
+
+        let t2 = Task {
+            try await gov16.withHeavyComputeSlot(
+                taskID: "same-task-id",
+                onQueued: { Task { await secondQueued.open() } }
+            ) {
+                tracker.withLock {
+                    $0.active += 1
+                    $0.maxObserved = max($0.maxObserved, $0.active)
+                }
+                tracker.withLock { $0.active -= 1 }
+            }
+        }
+
+        await secondQueued.wait()
+        #expect(await gov16.activeHeavyTaskCount() == 1)
+        #expect(await gov16.waitingHeavyTaskCount() == 1)
+
+        await firstRelease.open()
+        try await t1.value
+        try await t2.value
+        #expect(tracker.withLock { $0.maxObserved } == 1)
+        #expect(await gov16.activeHeavyTaskCount() == 0)
+    }
 }

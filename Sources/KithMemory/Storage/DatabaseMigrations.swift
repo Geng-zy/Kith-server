@@ -78,7 +78,7 @@ public enum DatabaseMigrations: Sendable {
                 WHERE source_message_id IS NOT NULL
                 """)
 
-            // 2b. NLTokenizer-backed FTS5 inverted index
+            // 2b. NLTokenizer-backed FTS5 inverted index + cascade/update sync triggers
             try db.execute(sql: """
                 CREATE VIRTUAL TABLE memory_facts_fts USING fts5(
                     fact_id UNINDEXED,
@@ -86,6 +86,22 @@ public enum DatabaseMigrations: Sendable {
                     segmented_text,
                     tokenize = 'unicode61 remove_diacritics 2'
                 )
+                """)
+            try db.execute(sql: """
+                CREATE TRIGGER trg_memory_facts_ad
+                AFTER DELETE ON memory_facts
+                BEGIN
+                    DELETE FROM memory_facts_fts WHERE fact_id = OLD.id;
+                END
+                """)
+            try db.execute(sql: """
+                CREATE TRIGGER trg_memory_facts_au
+                AFTER UPDATE OF segmented_text ON memory_facts
+                BEGIN
+                    DELETE FROM memory_facts_fts WHERE fact_id = OLD.id;
+                    INSERT INTO memory_facts_fts (fact_id, character_id, segmented_text)
+                    VALUES (NEW.id, NEW.character_id, NEW.segmented_text);
+                END
                 """)
 
             // 3. Lightweight memory entity nodes

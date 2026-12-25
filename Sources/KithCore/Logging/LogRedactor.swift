@@ -132,7 +132,8 @@ public enum LogRedactor: Sendable {
 
         // Priority 3: Generic JSON and key=value secret fields.
         Rule(
-            #"(?i)("(?:api_?key|apiKey|access_?token|accessToken|refresh_?token|token|secret|password|passwd|cookie|authorization|webhook_?secret|webhookSecret)"\s*:\s*)"[^"]*""#,
+            #"(?i)("(?:api_?key|apiKey|access_?token|accessToken|refresh_?token|"#
+                + #"token|secret|password|passwd|cookie|authorization|webhook_?secret|webhookSecret)"\s*:\s*)"[^"]*""#,
             replacement: #"$1"[REDACTED]""#
         ),
         Rule(
