@@ -102,6 +102,15 @@ Defined in `Sources/KithContracts/WebRTCSignalingContracts.swift`:
 | `LLMProvider` | `KithContracts` | Unified streaming inference boundary for cloud and local MLX models (`streamCompletion`) |
 | `AvatarRenderer` | `KithContracts` | Five-slot (`idle`/`speaking`/`listening`/`thinking`/`sleeping`) transparent desktop avatar renderer |
 
+### Memory Retrieval Provider Protocols (`KithMemory`)
+
+To preserve strict acyclic module isolation (`KithMemory` never links `KithAI`), embedding and reranking backends are injected via two pure `Sendable` protocols in `Sources/KithMemory/Retrieval/EmbeddingProviderGuard.swift`:
+
+| Protocol | Properties & Method | Runtime Guard (`EmbeddingProviderGuard`) |
+| :--- | :--- | :--- |
+| `EmbeddingProvider` | `providerID`, `endpoint`, `modelName`, `isLocal`, `embed(texts: [String]) async throws -> [[Float]]` | 4s remote hard timeout (cancels slow tasks), 30min HTTP `401`/`402`/`403` cooldown with instant reset via `invalidateCooldownOnCredentialChange(providerID:)`, smooth FTS5 fallback |
+| `RerankerProvider` | `providerID`, `isLocal`, `rerank(query: String, candidates: [String]) async throws -> [Double]` | Same 4s remote timeout & 30min auth/billing cooldown breaker; local providers bypass remote network limits |
+
 ### Tool Security Tiers (`ToolSecurityTier`)
 
 - `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).
