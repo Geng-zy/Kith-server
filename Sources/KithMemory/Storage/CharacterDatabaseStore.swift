@@ -145,6 +145,18 @@ public final class CharacterDatabaseStore: Sendable {
         try dbWriter.write(block)
     }
 
+    /// Executes non-transactional SQLite maintenance statements (such as `PRAGMA wal_checkpoint` and `VACUUM INTO`).
+    public func writeWithoutTransaction<T: Sendable>(
+        _ block: @Sendable (Database) throws -> T,
+    ) async throws -> T {
+        try await dbWriter.writeWithoutTransaction(block)
+    }
+
+    /// Releases underlying SQLite connections cleanly prior to restore or archive replacement.
+    public func close() throws {
+        try dbWriter.close()
+    }
+
     // MARK: - Pool Bootstrap, Downgrade Guard & Quarantine Helpers
 
     private static func makePoolConfiguration() -> Configuration {
