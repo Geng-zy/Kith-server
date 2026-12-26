@@ -33,6 +33,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `RegretCascadeCleaner`: single-transaction `.physicalDelete` / `.softRecall` cascade purger across `memory_facts`, `memory_facts_fts`, `sqlite-vec` embeddings, and `memory_edges` with idempotent `memory_deletions` tombstone recording, plus single-fact undo.
 - **Phase 2 (Step 13b) — `MemoryIngestor` Write Governance & Anti-Hallucination Pipeline**:
   - `MemoryIngestor`: transactional write pipeline combining sensitive/authority pre-checks, recall/incognito/tombstone `unchanged()` guard, timeline-preserving `valid_until` corrections, `sim >= 0.90` vector deduplication with `04:00` logical-day dual-day semantic promotion (`seed` exempt), and `updateFactGist` automatic embedding invalidation + FTS5 trigger sync.
+- **Phase 2 (Step 14a) — 5D Dynamic Persona Layer, Auto-Pinning & Tombstone-Filtered Snapshot Rollback**:
+  - `EvolutionModels`: `PersonaTraitDimension` (5 structured relationship/interaction dimensions), `EvolutionPacingPreset` (`off`/`slow`/`natural`/`fast`), `EvolutionApplyMode` (`autoApply`/`requireApproval`), `PersonaDynamicTrait`, `PersonaSnapshotRecord`, `EvolutionStateRecord`, `PersonaEvolutionProposal`, plus decoupled `PersonaReviewProvider` and `EvolutionBudgetChecker` protocols.
+  - `PersonaSnapshotStore`: transactional CRUD with manual-edit auto-pinning (`is_pinned = 1`), `MemoryPrivacyGuard` filtering, single-cycle amplitude cap (`<= 3` changes) + pin protection + baseline/versioned snapshots (`persona_snapshots`) + `unread_growth_dot` management, `'trait'` deletion tombstones, and tombstone-filtered one-click `rollbackToSnapshot`.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
