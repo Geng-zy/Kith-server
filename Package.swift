@@ -39,11 +39,28 @@ let package = Package(
             ],
         ),
 
+        // Layer 1b: Statically compiled C sqlite-vec v0.1.9 amalgamation (MIT/Apache-2.0, zero dylib path deps)
+        .target(
+            name: "CSQLiteVec",
+            dependencies: [],
+            path: "Sources/CSQLiteVec",
+            exclude: ["vendor/sqlite-vec.c"],
+            publicHeadersPath: "include",
+            cSettings: [
+                .define("SQLITE_CORE"),
+                .define("SQLITE_VEC_STATIC"),
+            ],
+            linkerSettings: [
+                .linkedLibrary("sqlite3"),
+            ],
+        ),
+
         // Layer 2a: Four-layer timeline memory, personality evolution, and reminders
         .target(
             name: "KithMemory",
             dependencies: [
                 "KithCore",
+                "CSQLiteVec",
                 .product(name: "GRDB", package: "GRDB.swift"),
             ],
         ),

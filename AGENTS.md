@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2 / Step 11a+ 补课收尾完成（SwiftLint/SwiftFormat 0 违规 + ci.yml 修复），待云端 CI 全绿后合入 main 并推进 Step 11b`
+- **当前阶段**：`Phase 2 / Step 11 完成（GRDB 9 表 + FTS5 触发器 + 向量引擎实机集成与非负余弦精度门禁通过），待推进 Step 12`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

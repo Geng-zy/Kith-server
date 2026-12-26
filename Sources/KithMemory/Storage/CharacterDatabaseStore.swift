@@ -35,6 +35,9 @@ public final class CharacterDatabaseStore: Sendable {
     public static func openInMemory(characterID: String = "in-memory-test") throws -> CharacterDatabaseStore {
         var config = Configuration()
         config.foreignKeysEnabled = true
+        config.prepareDatabase { db in
+            try SQLiteVecVectorBackend().prepareDatabase(db)
+        }
         let queue = try DatabaseQueue(configuration: config)
         try DatabaseMigrations.makeMigrator().migrate(queue)
         return CharacterDatabaseStore(
@@ -151,6 +154,7 @@ public final class CharacterDatabaseStore: Sendable {
         config.prepareDatabase { db in
             try db.execute(sql: "PRAGMA synchronous = NORMAL")
             try db.execute(sql: "PRAGMA foreign_keys = ON")
+            try SQLiteVecVectorBackend().prepareDatabase(db)
         }
         return config
     }

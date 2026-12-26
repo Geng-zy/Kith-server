@@ -88,7 +88,19 @@ if errors:
     for e in errors:
         print(e, file=sys.stderr)
     sys.exit(1)
-print(f"Verified {len(pins)} pins; exact MLX/GRDB lock intact: {expected}")
+
+# Also verify vendored static C sqlite-vec amalgamation exact version & zero prerelease.
+vec_header = "Sources/CSQLiteVec/include/sqlite-vec.h"
+try:
+    hdr = open(vec_header, encoding="utf-8").read()
+except OSError as exc:
+    print(f"Missing vendored sqlite-vec header {vec_header}: {exc}", file=sys.stderr)
+    sys.exit(1)
+if '#define SQLITE_VEC_VERSION "v0.1.9"' not in hdr or '#define SQLITE_VEC_SOURCE "e9f598abfa0c06b328d8fe5da9c3760cce74be10"' not in hdr:
+    print("Expected vendored sqlite-vec v0.1.9 (commit e9f598abfa0c06b328d8fe5da9c3760cce74be10).", file=sys.stderr)
+    sys.exit(1)
+
+print(f"Verified {len(pins)} pins; exact MLX/GRDB/sqlite-vec lock intact: {expected}, sqlite-vec=v0.1.9")
 PY
   then
     pass "Package.resolved zero-prerelease and exact alignment check passed."

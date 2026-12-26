@@ -44,7 +44,7 @@ To keep idle RAM low and avoid brittle runtime coupling, workloads are split cle
 
 | Execution Plane | Components | Lifecycle & Isolation |
 | :--- | :--- | :--- |
-| **Pure Swift Resident Core** | `KithDaemon`, `LocalUDSServer`, `GRDB.swift` SQLite + `NLTokenizer` FTS5, `mlx-swift` / `mlx-swift-lm` / `mlx-audio-swift`, IM transports, `AVFoundation` video fast path, `IOKit` power & `ProcessInfo` App Nap | Runs natively in `KithDaemon` with Swift 6 actor isolation; zero Python dependency for daily chat, memory, IM, or voice calls. |
+| **Pure Swift Resident Core** | `KithDaemon`, `LocalUDSServer`, `GRDB.swift` SQLite + `NLTokenizer` FTS5 + statically compiled C `sqlite-vec v0.1.9` (`CSQLiteVec`), `mlx-swift` / `mlx-swift-lm` / `mlx-audio-swift`, IM transports, `AVFoundation` video fast path, `IOKit` power & `ProcessInfo` App Nap | Runs natively in `KithDaemon` with Swift 6 actor isolation; zero Python dependency and zero external `.dylib` path coupling for daily chat, memory, IM, or voice calls. |
 | **On-Demand Python `uv` & `ffmpeg` Workers** | `mflux` local image generation, `audio-separator` + `SoulX-Singer` / `YingMusic-SVC` singing cover, `MatAnyone 2` alpha matting, managed `ffmpeg` | Launched on demand via `ProcessGroupRunner` (`posix_spawn` + `POSIX_SPAWN_SETPGROUP`) with `SubprocessEnvironment` hijacking all 10 root/cache variables into `KithPaths`. Single-task crash or cancellation terminates the entire `-pgid` group without affecting `KithDaemon`. |
 
 ---
@@ -89,6 +89,9 @@ flowchart LR
   - `messages`, `memory_facts`, `memory_entities`, `memory_edges`, `memory_deletions`, `persona_dynamic_traits`, `persona_snapshots`, `evolution_state`, `scheduled_tasks`.
   - Virtual table `memory_facts_fts` (`unicode61 remove_diacritics 2`) fed by `NLTokenizerSegmenter` (`OR`-disjunction default ranked by `bm25()`).
   - SQLite triggers `trg_memory_facts_ad` (`AFTER DELETE`) and `trg_memory_facts_au` (`AFTER UPDATE OF segmented_text`) keep `memory_facts_fts` strictly synchronized on cascade deletes and edits so deleted private messages leave zero FTS5 orphans.
+- **Vector Search Engine (`SQLiteVecVectorBackend` via `CSQLiteVec`)**:
+  - Uses statically compiled pure C `asg017/sqlite-vec v0.1.9` (`-DSQLITE_CORE -DSQLITE_VEC_STATIC`, MIT/Apache-2.0) initialized per-connection via GRDB `Configuration.prepareDatabase` (`sqlite3_vec_init`) across every reader/writer connection (avoiding macOS `libsqlite3`'s disabled `sqlite3_load_extension` / deprecated `sqlite3_auto_extension` and `.app/Contents/Frameworks` dynamic-loading friction for headless `KithDaemon` and Hardened Runtime).
+  - Computes native IEEE-754 Float32 `vec_distance_cosine` directly against `memory_facts.embedding` (zero `UINT8` quantization collapse on nonnegative embeddings), isolates incompatible models via `SHA256(endpoint + "\0" + model)` (`embedding_space_hash`), enforces `audience_scope` filtering in SQL, and inherits atomic `ON DELETE CASCADE` with zero orphan vectors.
 - **Safety Guarantees**:
   - Refuses to open databases whose `PRAGMA user_version` exceeds the runtime `DatabaseMigrations.currentSchemaVersion` without mutating the file.
   - Detects `SQLITE_CORRUPT (11)` / `SQLITE_NOTADB (26)` via `PRAGMA quick_check`, atomically quarantines the `.sqlite`, `-wal`, and `-shm` triplet as `*.broken-<unix_ts>`, and rebuilds a clean store.

@@ -32,21 +32,23 @@ Sources/KithMemory/
 
 ### 2.2 `NLTokenizer` FTS5 与向量引擎实机选型预案
 - **`NaturalLanguage.NLTokenizer` 驱动 FTS5**：写入与检索统一经 `NLTokenizer(unit: .word)` 将中英文混合文本切分为空格分隔词元写入 `segmented_text` 列，并同步至 `memory_facts_fts` 虚表（`tokenize = 'unicode61 remove_diacritics 2'`）配合 `bm25()` 排序；严禁对平台 ID 或大表正文执行无索引 `LIKE '%...%'` 全表扫。
-- **单接口向量引擎抽象（`VectorIndexBackend: Sendable`）**：
-  - **主选方案**：`sqliteai/sqlite-vector 1.2.0`（Apache-2.0，同表 `embedding BLOB` 存储）。初始化余弦索引**必须显式指定 `type=FLOAT32,distance=COSINE` 或 `qtype=INT8`**，**严禁省略 `qtype` 或误用 `UINT8`**（实查官方文档证实：省略 `qtype` 对非负向量会误选 `UINT8`，余弦召回从 99.5% 崩塌至 33.8%）；
-  - **平滑回退预案**：Step 11 实机验收若发现独立 `KithCoreDaemon` + Hardened Runtime 动态调用 `sqlite3_load_extension(vector.path)` 存在 bundle 路径或签名拦截摩擦，**立即切换至纯 C 静态编入的 `asg017/sqlite-vec 0.1.9`**（MIT/Apache-2.0，`sqlite3_auto_extension` 零外部 dylib 依赖），上层 `HybridRetriever` 零改动。
+- **单接口向量引擎抽象（`VectorIndexBackend: Sendable`）与 Step 11b 实机定型结论**：
+  - **实机验证与最终选型（已定案采用 `asg017/sqlite-vec v0.1.9` 纯 C 静态编入）**：实机核验确认两点硬摩擦——① `sqliteai/sqlite-vector 1.2.0` 的 `packages/swift/vector.swift` 硬编码 `Bundle.main.bundlePath + "/Contents/Frameworks/vector.framework/vector"` 并依赖 `sqlite3_load_extension`；② macOS 系统 `/usr/lib/libsqlite3.dylib`（`GRDB.swift 7.12.1` 默认链接）编译期已关闭 `SQLITE_OMIT_LOAD_EXTENSION`（`sqlite3_load_extension == False`），且实机调用 `sqlite3_auto_extension` 返回 `SQLITE_MISUSE (21)`（Apple 平台已弃用进程全局自动扩展）。因此依原定预案果断切换并锁定纯 C 静态合并目标 `Sources/CSQLiteVec`（`asg017/sqlite-vec v0.1.9`，MIT/Apache-2.0，`SQLITE_CORE` + `SQLITE_VEC_STATIC`），通过 GRDB `Configuration.prepareDatabase` 对每条 reader/writer 连接显式调用 `sqlite3_vec_init`，直接对同表 `memory_facts.embedding` 执行原生 IEEE-754 Float32 `vec_distance_cosine`（零 `UINT8` 量化崩塌、零外部 dylib 路径依赖、零 Hardened Runtime 摩擦、自动继承 `ON DELETE CASCADE`）。
 
 ```swift
 public protocol VectorIndexBackend: Sendable {
     var engineName: String { get }
     func prepareDatabase(_ db: Database) throws
+    func upsertEmbedding(in db: Database, factID: String, vector: [Float], spaceHash: String) throws
+    func deleteEmbedding(in db: Database, factID: String) throws
     func searchCosine(
         in db: Database,
+        characterID: String,
         queryVector: [Float],
         spaceHash: String,
         allowedScopes: [String],
         limit: Int
-    ) throws -> [(factID: String, similarity: Double)]
+    ) throws -> [VectorSearchMatch]
 }
 ```
 
