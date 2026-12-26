@@ -27,6 +27,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 2 (Step 12b) — Four-Channel Hybrid Retriever & Zero-Network Voice Prefetcher**:
   - `HybridRetriever`: four-channel parallel recall (FTS5 with `0.25` stopword downweight + Float32 `sqlite-vec` cosine + 1–2 hop privacy-safe graph + DST-safe colloquial timeline), short follow-up `contextCue` expansion, RRF fusion (`k = 60`), `0.6x` expired-fact downweighting, importance/evidence-day salience scaling, optional guarded reranking, and 500-chunk SQL privacy-checked hydration.
   - `VoicePrefetcher`: bounded in-memory hot cache, strict zero-external-network voice read path (hard-blocking any `isLocal == false` provider), and non-blocking FIFO post-turn memory write queue.
+- **Phase 2 (Step 13a) — Privacy Firewall, 2h Auto-Exit Incognito & Transactional Regret Cleanup**:
+  - `MemoryPrivacyGuard`: Unicode NFKC + `\p{Cf}` zero-width normalized sensitive blocking (API keys, private keys, passwords/OTPs, 18-digit IDs, Luhn-verified bank cards), bidirectional prompt-tag sanitization, non-owner group write & rule-injection guardrails, and cross-session `publicSummary` redaction.
+  - `IncognitoController`: per-character incognito session actor with deterministic 2-hour idle auto-exit (`.autoExitedAfterIdle`).
+  - `RegretCascadeCleaner`: single-transaction `.physicalDelete` / `.softRecall` cascade purger across `memory_facts`, `memory_facts_fts`, `sqlite-vec` embeddings, and `memory_edges` with idempotent `memory_deletions` tombstone recording, plus single-fact undo.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.

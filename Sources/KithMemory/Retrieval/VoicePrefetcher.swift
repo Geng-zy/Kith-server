@@ -10,6 +10,7 @@ public actor VoicePrefetcher {
     public let maxPendingWrites: Int
     private var hotCacheByCharacter: [String: [WarmMemoryEntry]] = [:]
     private var pendingWrites: [PostTurnMemoryRecord] = []
+    private var isDraining = false
 
     public init(maxPendingWrites: Int = 256) {
         self.maxPendingWrites = max(1, maxPendingWrites)
@@ -194,6 +195,10 @@ public actor VoicePrefetcher {
 
     @discardableResult
     public func drainPendingWrites(handler: @Sendable (PostTurnMemoryRecord) async throws -> Void) async throws -> Int {
+        guard !isDraining else { return 0 }
+        isDraining = true
+        defer { isDraining = false }
+
         var processed = 0
         while let next = pendingWrites.first {
             try await handler(next)

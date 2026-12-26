@@ -113,7 +113,8 @@ To preserve strict acyclic module isolation (`KithMemory` never links `KithAI`),
 
 Key retrieval entrypoints in `KithMemory`:
 - `HybridRetriever.retrieve(from:query:) -> HybridRetrievalResult`: four-channel parallel recall (`fts`, `vector`, `graph`, `timeline`), short follow-up `contextCue` expansion (up to 2 recent turns), RRF fusion (`k = 60`), `0.6x` expired-fact downweight, importance/evidence-day salience scaling, and 500-chunk privacy-checked SQL hydration.
-- `VoicePrefetcher`: actor exposing `warmCache(characterID:from:maxEntries:)`, zero-external-network `prefetchForVoiceTurn(...)` (hard-blocks any `isLocal == false` provider and reports `blockedRemoteProviders` + `latencyMilliseconds`), and non-blocking FIFO post-turn write queue (`enqueuePostTurnRecord` / `drainPendingWrites`).
+- `VoicePrefetcher`: actor exposing `warmCache(characterID:from:maxEntries:)`, zero-external-network `prefetchForVoiceTurn(...)` (hard-blocks any `isLocal == false` provider and reports `blockedRemoteProviders` + `latencyMilliseconds`), and reentrancy-safe non-blocking FIFO post-turn write queue (`enqueuePostTurnRecord` / `drainPendingWrites`).
+- `MemoryPrivacyGuard` / `IncognitoController` / `RegretCascadeCleaner`: NFKC + `\p{Cf}` zero-width sensitive blocking (with Luhn bank-card verification), bidirectional prompt-tag sanitization, group write-authority & rule-injection guardrails, 2-hour idle auto-exit incognito mode, and single-transaction message regret cascade cleanup (`.physicalDelete` / `.softRecall`) + `memory_deletions` tombstones.
 
 ### Tool Security Tiers (`ToolSecurityTier`)
 
