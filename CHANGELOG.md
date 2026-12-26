@@ -36,6 +36,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 2 (Step 14a) — 5D Dynamic Persona Layer, Auto-Pinning & Tombstone-Filtered Snapshot Rollback**:
   - `EvolutionModels`: `PersonaTraitDimension` (5 structured relationship/interaction dimensions), `EvolutionPacingPreset` (`off`/`slow`/`natural`/`fast`), `EvolutionApplyMode` (`autoApply`/`requireApproval`), `PersonaDynamicTrait`, `PersonaSnapshotRecord`, `EvolutionStateRecord`, `PersonaEvolutionProposal`, plus decoupled `PersonaReviewProvider` and `EvolutionBudgetChecker` protocols.
   - `PersonaSnapshotStore`: transactional CRUD with manual-edit auto-pinning (`is_pinned = 1`), `MemoryPrivacyGuard` filtering, single-cycle amplitude cap (`<= 3` changes) + pin protection + baseline/versioned snapshots (`persona_snapshots`) + `unread_growth_dot` management, `'trait'` deletion tombstones, and tombstone-filtered one-click `rollbackToSnapshot`.
+- **Phase 2 (Step 14b) — Serialized Evolution Engine & Deterministic `replayMind` Harness**:
+  - `MindMaintenanceActor`: per-character FIFO serialization (`runSerialized` with cancellation-safe queueing, non-blocking `tryRunExclusive`, `isBusy`).
+  - `PersonalityEvolutionEngine`: SQLite-persistent turn/interval/pending evolution scheduler eliminating all 6 legacy failure modes (incognito skip, restart catch-up, independent `EvolutionBudgetChecker` preserving watermarks on budget exhaustion, full 1v1 owner visibility, `.autoApply`/`.requireApproval` + `approveProposal`/`rejectProposal`).
+  - `ReplayMindHarness`: zero-`Task.sleep` deterministic multi-day replay runner verifying real WAL persistence, restart recovery, pin protection, amplitude caps, and tombstone-filtered rollback.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.

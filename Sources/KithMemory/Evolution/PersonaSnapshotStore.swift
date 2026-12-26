@@ -221,21 +221,7 @@ public enum PersonaSnapshotStore: Sendable {
         in store: CharacterDatabaseStore, characterID: String,
     ) async throws -> EvolutionStateRecord? {
         try await store.read { db in
-            guard let row = try Row.fetchOne(
-                db,
-                sql: """
-                SELECT character_id, turns_since_evolution, last_evolved_at, last_reviewed_message_id,
-                       pending_review, unread_growth_dot, updated_at
-                FROM evolution_state WHERE character_id = ?
-                """,
-                arguments: [characterID],
-            ) else { return nil }
-            return EvolutionStateRecord(
-                characterID: row["character_id"], turnsSinceEvolution: row["turns_since_evolution"],
-                lastEvolvedAt: row["last_evolved_at"], lastReviewedMessageID: row["last_reviewed_message_id"],
-                pendingReview: (row["pending_review"] as Int) == 1,
-                unreadGrowthDot: (row["unread_growth_dot"] as Int) == 1, updatedAt: row["updated_at"],
-            )
+            try PersonaSnapshotSupport.fetchEvolutionState(in: db, characterID: characterID)
         }
     }
 
