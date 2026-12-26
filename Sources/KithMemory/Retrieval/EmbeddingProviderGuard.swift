@@ -117,6 +117,15 @@ public actor EmbeddingProviderGuard {
                     try await provider.embed(texts: texts)
                 }
             }
+            guard vectors.count == texts.count,
+                  vectors.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isFinite) })
+            else {
+                return .degraded(
+                    reason: .transientFailure(
+                        "Embedding provider returned invalid shape (expected \(texts.count) finite vectors, got \(vectors.count)).",
+                    ),
+                )
+            }
             return .vectors(vectors)
         } catch {
             return .degraded(reason: handleFailure(error, providerID: provider.providerID, isLocal: provider.isLocal))
@@ -139,6 +148,13 @@ public actor EmbeddingProviderGuard {
                 try await runWithTimeout(nanoseconds: remoteTimeoutNanoseconds) {
                     try await provider.rerank(query: query, candidates: candidates)
                 }
+            }
+            guard scores.count == candidates.count, scores.allSatisfy(\.isFinite) else {
+                return .degraded(
+                    reason: .transientFailure(
+                        "Reranker provider returned invalid scores (expected \(candidates.count) finite values, got \(scores.count)).",
+                    ),
+                )
             }
             return .scores(scores)
         } catch {

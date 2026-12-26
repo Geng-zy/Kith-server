@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `TimelineParser`: deterministic Chinese colloquial relative time window resolver supporting per-character IANA time zones, `04:00` late-night logical day rollover, and noon-anchored DST-safe calendar arithmetic.
   - `EntityGraphTraverser`: 500-item chunked 1–2 hop bidirectional entity graph traversal with SQL-level `audience_scope` double-enforcement on both `memory_edges` and `memory_facts` at every hop.
   - `EmbeddingProvider` / `RerankerProvider` pure `Sendable` injection protocols and `EmbeddingProviderGuard` actor (4s remote hard timeout with cancellation, 30min HTTP `401`/`402`/`403` cooldown, credential-change cooldown reset, and `factsNeedingReindex` batch scanner).
+- **Phase 2 (Step 12b) — Four-Channel Hybrid Retriever & Zero-Network Voice Prefetcher**:
+  - `HybridRetriever`: four-channel parallel recall (FTS5 with `0.25` stopword downweight + Float32 `sqlite-vec` cosine + 1–2 hop privacy-safe graph + DST-safe colloquial timeline), short follow-up `contextCue` expansion, RRF fusion (`k = 60`), `0.6x` expired-fact downweighting, importance/evidence-day salience scaling, optional guarded reranking, and 500-chunk SQL privacy-checked hydration.
+  - `VoicePrefetcher`: bounded in-memory hot cache, strict zero-external-network voice read path (hard-blocking any `isLocal == false` provider), and non-blocking FIFO post-turn memory write queue.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.

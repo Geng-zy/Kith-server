@@ -218,7 +218,22 @@ public enum TimelineParser: Sendable {
 
     private static func parsePositiveDayCount(_ token: String) -> Int? {
         if let arabic = Int(token), arabic > 0 { return arabic }
-        let table = ["一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10]
-        return table[token]
+        let digits = ["一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9]
+        if let single = digits[token] { return single }
+        if token == "十" { return 10 }
+        guard token.contains("十") else { return nil }
+        let parts = token.components(separatedBy: "十")
+        guard parts.count == 2 else { return nil }
+        let tens: Int = if parts[0].isEmpty {
+            1
+        } else if let t = digits[parts[0]] {
+            t
+        } else {
+            0
+        }
+        guard tens > 0 else { return nil }
+        if parts[1].isEmpty { return tens * 10 }
+        guard let ones = digits[parts[1]] else { return nil }
+        return tens * 10 + ones
     }
 }

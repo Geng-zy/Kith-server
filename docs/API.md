@@ -108,8 +108,12 @@ To preserve strict acyclic module isolation (`KithMemory` never links `KithAI`),
 
 | Protocol | Properties & Method | Runtime Guard (`EmbeddingProviderGuard`) |
 | :--- | :--- | :--- |
-| `EmbeddingProvider` | `providerID`, `endpoint`, `modelName`, `isLocal`, `embed(texts: [String]) async throws -> [[Float]]` | 4s remote hard timeout (cancels slow tasks), 30min HTTP `401`/`402`/`403` cooldown with instant reset via `invalidateCooldownOnCredentialChange(providerID:)`, smooth FTS5 fallback |
-| `RerankerProvider` | `providerID`, `isLocal`, `rerank(query: String, candidates: [String]) async throws -> [Double]` | Same 4s remote timeout & 30min auth/billing cooldown breaker; local providers bypass remote network limits |
+| `EmbeddingProvider` | `providerID`, `endpoint`, `modelName`, `isLocal`, `embed(texts: [String]) async throws -> [[Float]]` | 4s remote hard timeout (cancels slow tasks), 30min HTTP `401`/`402`/`403` cooldown with instant reset via `invalidateCooldownOnCredentialChange(providerID:)`, shape/finiteness validation & smooth FTS5 fallback |
+| `RerankerProvider` | `providerID`, `isLocal`, `rerank(query: String, candidates: [String]) async throws -> [Double]` | Same 4s remote timeout, 30min auth/billing cooldown breaker & finite-score validation; local providers bypass remote network limits |
+
+Key retrieval entrypoints in `KithMemory`:
+- `HybridRetriever.retrieve(from:query:) -> HybridRetrievalResult`: four-channel parallel recall (`fts`, `vector`, `graph`, `timeline`), short follow-up `contextCue` expansion (up to 2 recent turns), RRF fusion (`k = 60`), `0.6x` expired-fact downweight, importance/evidence-day salience scaling, and 500-chunk privacy-checked SQL hydration.
+- `VoicePrefetcher`: actor exposing `warmCache(characterID:from:maxEntries:)`, zero-external-network `prefetchForVoiceTurn(...)` (hard-blocks any `isLocal == false` provider and reports `blockedRemoteProviders` + `latencyMilliseconds`), and non-blocking FIFO post-turn write queue (`enqueuePostTurnRecord` / `drainPendingWrites`).
 
 ### Tool Security Tiers (`ToolSecurityTier`)
 
