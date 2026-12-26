@@ -197,14 +197,61 @@ public enum ScheduledTaskStore: Sendable {
             .read { db in try fetchPending(in: db, characterID: characterID, channelEntityID: channelEntityID) }
     }
 
+    /// Requeues a `sending` task back to `pending` at `newFireAt` (e.g. quiet-hours deferral).
+    public static func requeueSendingTask(
+        in store: CharacterDatabaseStore, characterID: String, taskID: String,
+        newFireAt: Date, newBackoffLevel: Int? = nil, now: Date = Date(),
+    ) async throws -> ScheduledTaskRecord? {
+        try await updateTaskFireTime(
+            in: store, characterID: characterID, taskID: taskID, fromStatus: .sending,
+            newFireAt: newFireAt, newBackoffLevel: newBackoffLevel, now: now,
+        )
+    }
+
+    /// Cancels a `sending` task prior to outbound delivery (e.g. `[沉默]` abstention).
+    public static func cancelSendingTask(
+        in store: CharacterDatabaseStore, characterID: String, taskID: String, now: Date = Date(),
+    ) async throws -> Bool {
+        try await transitionSending(in: store, characterID: characterID, taskID: taskID, to: .cancelled, now: now)
+    }
+
+    /// Cancels all pending `.followup` tasks for `channelEntityID`, strictly preserving `.alarm` tasks.
+    public static func cancelPendingFollowups(
+        in store: CharacterDatabaseStore, characterID: String, channelEntityID: String, now: Date = Date(),
+    ) async throws -> Int {
+        let nowUnix = Int64(now.timeIntervalSince1970.rounded(.down))
+        return try await store.write { db in
+            try db.execute(
+                sql: """
+                UPDATE scheduled_tasks SET status = 'cancelled', updated_at = ?
+                WHERE character_id = ? AND channel_entity_id = ? AND kind = 'followup' AND status = 'pending'
+                """,
+                arguments: [nowUnix, characterID, channelEntityID],
+            )
+            return db.changesCount
+        }
+    }
+
     public static func reschedulePendingTask(
         in store: CharacterDatabaseStore, characterID: String, taskID: String,
         newFireAt: Date, newBackoffLevel: Int? = nil, now: Date = Date(),
     ) async throws -> ScheduledTaskRecord? {
+        try await updateTaskFireTime(
+            in: store, characterID: characterID, taskID: taskID, fromStatus: .pending,
+            newFireAt: newFireAt, newBackoffLevel: newBackoffLevel, now: now,
+        )
+    }
+
+    // MARK: - Internal Helpers
+
+    private static func updateTaskFireTime(
+        in store: CharacterDatabaseStore, characterID: String, taskID: String,
+        fromStatus: ScheduledTaskStatus, newFireAt: Date, newBackoffLevel: Int?, now: Date,
+    ) async throws -> ScheduledTaskRecord? {
         if let timeErr = ReminderTimeParser.validateLeadTime(fireAt: newFireAt, now: now) {
             throw KithDomainError(
                 code: .invalidContractFormat, userFacingSummaryKey: "schedule.error.invalid_time_window",
-                diagnosticDetail: "Rescheduled time out of [10s, 365d] bounds: \(timeErr).",
+                diagnosticDetail: "Scheduled time out of [10s, 365d] bounds: \(timeErr).",
             )
         }
         let fireUnix = Int64(newFireAt.timeIntervalSince1970.rounded(.down))
@@ -213,26 +260,35 @@ public enum ScheduledTaskStore: Sendable {
             try db.execute(
                 sql: """
                 UPDATE scheduled_tasks
-                SET fire_at = ?, backoff_level = COALESCE(?, backoff_level), updated_at = ?
-                WHERE id = ? AND character_id = ? AND status = 'pending'
+                SET status = 'pending', fire_at = ?, backoff_level = COALESCE(?, backoff_level), updated_at = ?
+                WHERE id = ? AND character_id = ? AND status = ?
                 """,
-                arguments: [fireUnix, newBackoffLevel.map { max(0, $0) }, nowUnix, taskID, characterID],
+                arguments: [
+                    fireUnix,
+                    newBackoffLevel.map { max(0, $0) },
+                    nowUnix,
+                    taskID,
+                    characterID,
+                    fromStatus.rawValue,
+                ],
             )
-            guard db.changesCount > 0,
-                  let row = try Row.fetchOne(
-                      db,
-                      sql: """
-                      SELECT id, character_id, channel_entity_id, kind, prompt_or_text, fallback_text,
-                             fire_at, status, backoff_level, created_by_owner, updated_at
-                      FROM scheduled_tasks WHERE id = ? AND character_id = ?
-                      """,
-                      arguments: [taskID, characterID],
-                  ) else { return nil }
-            return decodeRecord(row)
+            guard db.changesCount > 0 else { return nil }
+            return try fetchByID(in: db, characterID: characterID, taskID: taskID)
         }
     }
 
-    // MARK: - Internal Helpers
+    private static func fetchByID(in db: Database, characterID: String, taskID: String) throws -> ScheduledTaskRecord? {
+        guard let row = try Row.fetchOne(
+            db,
+            sql: """
+            SELECT id, character_id, channel_entity_id, kind, prompt_or_text, fallback_text,
+                   fire_at, status, backoff_level, created_by_owner, updated_at
+            FROM scheduled_tasks WHERE id = ? AND character_id = ?
+            """,
+            arguments: [taskID, characterID],
+        ) else { return nil }
+        return decodeRecord(row)
+    }
 
     private static func transitionSending(
         in store: CharacterDatabaseStore, characterID: String, taskID: String,
