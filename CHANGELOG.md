@@ -31,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `MemoryPrivacyGuard`: Unicode NFKC + `\p{Cf}` zero-width normalized sensitive blocking (API keys, private keys, passwords/OTPs, 18-digit IDs, Luhn-verified bank cards), bidirectional prompt-tag sanitization, non-owner group write & rule-injection guardrails, and cross-session `publicSummary` redaction.
   - `IncognitoController`: per-character incognito session actor with deterministic 2-hour idle auto-exit (`.autoExitedAfterIdle`).
   - `RegretCascadeCleaner`: single-transaction `.physicalDelete` / `.softRecall` cascade purger across `memory_facts`, `memory_facts_fts`, `sqlite-vec` embeddings, and `memory_edges` with idempotent `memory_deletions` tombstone recording, plus single-fact undo.
+- **Phase 2 (Step 13b) — `MemoryIngestor` Write Governance & Anti-Hallucination Pipeline**:
+  - `MemoryIngestor`: transactional write pipeline combining sensitive/authority pre-checks, recall/incognito/tombstone `unchanged()` guard, timeline-preserving `valid_until` corrections, `sim >= 0.90` vector deduplication with `04:00` logical-day dual-day semantic promotion (`seed` exempt), and `updateFactGist` automatic embedding invalidation + FTS5 trigger sync.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
