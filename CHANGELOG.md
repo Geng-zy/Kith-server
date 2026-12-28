@@ -59,6 +59,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 3 (Step 17c) — Prompt Cache Locking & High-Watermark Delayed Direct Compaction (`ContextCompactor`)**:
   - `ContextCompactionModels`: `StaticPromptPrefix` (immutable index-0 prefix + SHA-256 `staticPrefixHash`), tail-only `DynamicTurnSuffix`, `ContextCompactionPolicy` (`80%` watermark, 6 preserved turns, active tool protection), `CompactionCheckpoint`, and decoupled `ContextSummaryGenerator` protocol.
   - `ContextCompactor`: deterministic CJK+Latin token estimator, single-shot delayed direct compaction strictly inheriting `sessionReasoningEffort` and `StaticPromptPrefix` to preserve DeepSeek/cloud Prompt Cache hit rates, adaptive batch-halving retry on context overflow, and deterministic zero-crash fallback.
+- **Phase 3 (Step 18a) — Daily Hard Circuit-Breaker Budget Ledger & DeepSeek Off-Peak Scheduler (`KithAI/Budget`)**:
+  - `BudgetModels`: fixed-point `Int64` micro-USD currency conversion (`BudgetCurrency`, 4-decimal formatting), `BudgetModule`, `ModelPricingRate` (cached/uncached input + off-peak multiplier), `BudgetGuardConfig`, `BudgetReservation`, `BudgetUsageTotals`, `BudgetDailySnapshot`, and `BudgetAuthorizationDecision`.
+  - `BudgetGuard`: actor with atomic `0600` `fsync`/`rename` persistent ledger, automatic timezone day rollover, concurrent reservation & idempotent release, hard main-pool circuit breaker requiring explicit `unlockForToday(additionalLimitUSD:)`, and an isolated `.personaEvolution` reserve pool with `canSpendEvolutionBudget` bridge.
+  - `OffPeakScheduler`: pure-UTC deterministic scheduler for DeepSeek's 50% off-peak window (`[16:30 UTC, 00:30 UTC)` = Beijing `00:30–08:30`) that defers only `.deferrableBackground` work while never blocking `.interactive` or `.urgent` tasks.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
