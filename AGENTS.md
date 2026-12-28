@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 4 / Step 22a 完成（KithChannels 传输协议、有界 LRU 去重与重连防刷屏通过），待推进 Step 22b`
+- **当前阶段**：`Phase 4 / Step 22 完成（KithChannels 传输、去重、防刷屏、安全媒体、合并转发与 At-most-once Outbox 全部通过），待推进 Step 23a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

@@ -135,3 +135,14 @@ flowchart LR
 - **L0–L3 Tool Security Kernel, 4 Emergency Commands & Daemon Cross-Module Bridge (`KithAI/Safety` & `KithDaemon`)**:
   - `ToolArgumentValidator` enforces strongly typed JSON schemas (separating `CFBoolean` from integers, rejecting unknown keys/control chars/SSRF IP literals/`..` path traversals); `ToolSecurityKernel` enforces dual-layer `.l3ForbiddenSystem` prohibition (registration & sorted LLM schema export), mixed-group non-owner downgrade to group-safe L0, single-use expiry & `ownerAuthorizationRevision`-bound `L2ConfirmationToken` anti-replay, and per-turn 6-step / 2-repeat loop circuit breakers.
   - `EmergencyCommandRouter` intercepts exclusively 4 zero-LLM-token commands (`/无痕`, `/暂停 [分钟]`, `/恢复`, `/状态`) with non-owner group mutation blocking; `KithDaemon/Phase3BrainBridge` (`BudgetEvolutionAdapter` & `DaemonPhase3Coordinator`) wires `KithCore`, `KithMemory`, and `KithAI` at the DAG top layer with zero reverse dependencies.
+
+---
+
+## 7. Equal Multi-Channel IM Gateway (`KithChannels`)
+
+- **Transport & Inbound Hygiene (`KithChannels/Transport`, `KithChannels/Pipeline`)**:
+  - `ChannelWebSocketTransport` / `ChannelHTTPTransport` / `URLSessionChannelTransport` decouple IM adapters for 100% offline testing while enforcing `ChannelEndpointValidator` (`SSRFGuard` across `http`/`https`/`ws`/`wss`, explicit loopback-only local gateway support, strict LAN/private blocking, async redirect SSRF checks) and streaming `downloadBounded` anti-OOM limits; `ConnectionGenerationGuard` prevents stale disconnect overwrites and detects macOS sleep/wake wall-clock jumps.
+  - `InboundEventDeduplicator` provides bounded LRU dual-key (`platformMessageID` + `eventID`) TTL deduplication; `ReconnectBacklogGuard` silently drops stale (`> 5min`) and burst-overflow (`> 10` per reconnect window) backlog while preserving exact original platform timestamps for downstream `FollowupScheduler.resetMisses`.
+- **Safe Media, Forward Flattening & At-Most-Once Outbox (`KithChannels/Pipeline`)**:
+  - `ChannelMediaNormalizer` streams media directly to `0600` files inside `KithPaths.cacheDir/channel-media/<adapterID>/` (zero Base64 memory retention), sniffing real magic bytes against `ChannelAttachmentKind`, hard-blocking spoofed HTML/SVG/Mach-O/ELF/PE payloads, and reading safe UTF-8/GB18030 text attachments (rejecting NUL binaries) wrapped in untrusted delimiters.
+  - `ForwardMessageFlattener` flattens nested merged-forward trees with strict depth (`<= 4`) and node (`<= 50`) caps; `ChannelOutboxCoordinator` enforces At-most-once idempotent dispatch marking `.sending` synchronously before awaiting I/O and forbidding automatic retries after `.uncertain`.

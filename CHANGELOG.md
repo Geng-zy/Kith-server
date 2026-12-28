@@ -86,6 +86,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `ChannelTransportProtocols` & `URLSessionChannelTransport`: pure `Sendable` WebSocket/HTTP protocols (`downloadBounded` anti-OOM streaming), `ConnectionGenerationGuard` (generation anti-race & macOS sleep/wake wall-clock jump detection), and `ChannelEndpointValidator` (SSRF-enforced `http`/`https`/`ws`/`wss` with explicit loopback-only local gateway option and strict LAN/private blocking).
   - `InboundEventDeduplicator`: bounded LRU dual-key (`platformMessageID` + `eventID`) deduplication actor with deterministic TTL expiry.
   - `ReconnectBacklogGuard`: drops stale (`> 5min`) and reconnect-burst overflow (`> 10`) backlog messages while preserving exact original platform timestamps.
+- **Phase 4 (Step 22b, Step 22 Complete) — Safe Media Normalizer, Bounded Forward Flattener & At-Most-Once Outbox (`KithChannels/Pipeline`)**:
+  - `ChannelMediaNormalizer`: zero-Base64 bounded streaming media cache under `KithPaths.cacheDir/channel-media/<adapterID>/` (`0700` dir / `0600` atomic `fsync` files via `PathGuard`), magic-byte allowlist rejecting spoofed HTML/SVG/Mach-O/ELF/PE, plus safe UTF-8/GB18030 text attachment reader with NUL binary blocking and untrusted delimiters.
+  - `ForwardMessageFlattener`: platform-neutral bounded recursive flattener (`maxDepth = 4`, `maxNodes = 50`) with Chinese truncation notices.
+  - `ChannelOutboxCoordinator`: bounded FIFO At-most-once outbound coordinator marking `.sending` synchronously before I/O, deduplicating `.sent`, converting thrown transport/cancellation errors to non-retryable `.uncertain`, and blocking automatic retries on `.uncertain` or non-retryable failures.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
