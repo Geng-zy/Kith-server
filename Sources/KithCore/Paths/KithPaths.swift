@@ -65,6 +65,10 @@ public struct KithPaths: Sendable, Equatable {
         dataDir.appendingPathComponent("shared", isDirectory: true)
     }
 
+    public var stateDir: URL {
+        dataDir.appendingPathComponent("state", isDirectory: true)
+    }
+
     public var ownerCardFile: URL {
         sharedDataDir.appendingPathComponent("owner_card.json", isDirectory: false)
     }
@@ -179,6 +183,7 @@ public struct KithPaths: Sendable, Equatable {
             configDir,
             dataDir,
             sharedDataDir,
+            stateDir,
             charactersDir,
             runtimeDir,
             managedBinDir,
