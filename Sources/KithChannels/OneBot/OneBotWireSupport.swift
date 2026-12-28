@@ -290,8 +290,11 @@ struct WireID: Sendable, Encodable {
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
-        let isPureDigits = !raw.isEmpty && raw.allSatisfy(\.isASCII) && raw.allSatisfy(\.isNumber)
-        if isPureDigits, let numeric = Int64(raw) { try container.encode(numeric) } else { try container.encode(raw) }
+        if let numeric = Int64(raw), String(numeric) == raw {
+            try container.encode(numeric)
+        } else {
+            try container.encode(raw)
+        }
     }
 }
 
