@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 4 / Step 23 完成（OneBot v11/Milky 双向编解码与平等适配器全部通过），待推进 Step 24a`
+- **当前阶段**：`Phase 4 / Step 24a 完成（Telegram Bot API 强类型模型、Thread-as-Chat、1024 字 Caption 拆条与 Multipart 编解码通过），待推进 Step 24b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
