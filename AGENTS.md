@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 4 / Step 22 完成（KithChannels 传输、去重、防刷屏、安全媒体、合并转发与 At-most-once Outbox 全部通过），待推进 Step 23a`
+- **当前阶段**：`Phase 4 / Step 23a 完成（OneBot v11/Milky 强类型模型、私有表情表与双向编解码器通过），待推进 Step 23b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
