@@ -155,3 +155,18 @@ flowchart LR
 - **Cross-Channel Governance & Top-Layer Daemon Bridge (`KithChannels/Governance`, `KithDaemon`)**:
   - `ChannelCharacterRouter` binds `(platform, accountID)` strictly 1:1 to a character (allowing multiple distinct IM platforms to share one character's memory and replying back to the origin channel/adapter); `GroupAccessPolicy` enforces the 3 hard group rules (fail-closed allowlist with Telegram `#threadID` parent inheritance, default `@`/reply/name-call triggering, and owner-profile write purity); `ChannelHealthAlertMonitor` monitors connection states and pushes SSRF-guarded, `LogRedactor`-scrubbed Generic JSON / Bark outage, `.wrongAccount`, and recovery webhooks with anti-storm cooldowns.
   - `RegretRemoteSyncCoordinator` and `DaemonPhase4ChannelBridge` (`KithDaemon`) assemble `KithCore`, `KithMemory`, `KithAI`, and `KithChannels` at the top of the DAG without reverse dependencies, connecting inbound IM events through dedup/backlog guards, group policy, original-timestamp `FollowupScheduler.resetMisses`, `DaemonPhase3Coordinator`, inbound recall interruption, and unconditional local `RegretCascadeCleaner` + tombstone cleanup even when remote IM recall fails (e.g., Telegram 48h window).
+
+---
+
+## 8. Pure-Swift Real-Time Voice Core (`KithAI/Voice`)
+
+- **100% Pure-Swift MLX Audio Stack (Zero Resident Python)**:
+  - `KithAI` links all five pinned `mlx-audio-swift 0.2.2` library products (`MLXAudioCore`, `MLXAudioSTT`, `MLXAudioTTS`, `MLXAudioVAD`, `MLXAudioSTS`) alongside `mlx-swift 0.33.1`.
+  - Pure `Sendable` voice DTOs (`PCMFloatChunk`, `ASRTranscriptEvent`, `TTSAudioChunk`, `VoiceReferenceProfile`, `VoiceReferenceHealthReport`, `TTSSynthesisRequest`, `VoiceVADDecision`, `SemanticTurnDecision`, `VoiceEngineKind`, `VoiceModelHealthState`) and 5 minimal internal protocols (`StreamingASREngine`, `StreamingTTSEngine`, `VoiceActivityDetector`, `SemanticTurnDetector`, `AudioDenoiser`) decouple voice subsystems for 100% deterministic offline testing.
+- **Self-Healing Weight Quarantine & Three-Tier Memory Governance**:
+  - `VoiceModelQuarantineStore` validates every local model directory strictly inside `KithPaths.mlxModelsDir` via `PathGuard` (valid JSON-object `config.json` + at least one non-empty `.safetensors`/`.npz`/`.bin` weight with zero 0-byte truncations) and atomically renames corrupted or poisoned directories to `<name>.quarantined-<unix_ts>` without silently deleting user files.
+  - `ProductionMLXVoiceRuntimeBackend` isolates non-`Sendable` MLX `Module` handles (`Qwen3ASRModel`, `Qwen3TTSModel` + `Qwen3TTSReferenceConditioning`, `SileroVAD`, `SmartTurnModel`, `DeepFilterNetStreamer`, `MossFormer2SEModel`) inside a Swift 6 actor with zero `@unchecked Sendable`.
+  - `MLXVoiceEngineHub` enforces pre-load validation, auto-quarantines models producing non-finite (`NaN`/`Inf`) outputs, and binds to `HardwareMemoryGovernor.registerReclaimHandler` to unload all resident MLX voice models and call `MLX.Memory.clearCache()` under memory pressure.
+- **Three-Tier ASR Selection & macOS 26+ `SpeechAnalyzer` Fast Path**:
+  - `VoiceTierASRSelector` defaults `.compact16GB` to `.appleSpeechFastPath` (releasing unified memory for `Qwen3-TTS`, `keepQwen3ASRResident = false`) when `SpeechAnalyzer` is available, while `.balanced24To36GB` and `.abundant48GBPlus` keep `Qwen3-ASR` resident alongside optional `SpeechAnalyzer` preview.
+  - `AppleSpeechFastPathASR` guards `Speech.SpeechAnalyzer` + `Speech.SpeechTranscriber` behind `#if canImport(Speech)` and `if #available(macOS 26.0, *)` (0 warnings on `.macOS(.v15)`) and seamlessly replays buffered PCM to `Qwen3-ASR` whenever the fast path is unavailable or fails mid-stream.

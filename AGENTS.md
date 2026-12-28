@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 5 / Step 26a 完成（KithAI 链接 MLXAudioVAD/MLXAudioSTS 与纯 Sendable 语音契约及干声体检通过），待推进 Step 26b`
+- **当前阶段**：`Phase 5 / Step 26 完成（mlx-audio-swift 0.2.2 本地语音引擎托管、坏权重自愈隔离、三档内存回收与 SpeechAnalyzer 快路径全部通过），待推进 Step 27a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
