@@ -18,8 +18,8 @@
 | `ml-explore/mlx-swift-lm` | `3.33.0` | 端侧大语言与轻量多模态辅助模型推理 | SwiftPM | MIT | 精确对齐 `mlx-swift 0.33.1` |
 | `Neywa-Labs/mlx-audio-swift` | `v0.2.2` | 端侧语音识别（ASR）与语音合成（TTS） | SwiftPM | MIT | 精确对齐 `mlx-swift 0.33.1` |
 | `groue/GRDB.swift` | `v7.12.1` | SQLite 结构化持久化、FTS5 与顺序 Migration | SwiftPM | MIT | 全量参数化查询防 SQL 注入 |
-| `sqliteai/sqlite-vector` | `1.2.0` | 本地嵌入式向量检索扩展（主选） | SwiftPM XCFramework / 静态 C | Apache-2.0 | 余弦检索显式使用 `FLOAT32`/`INT8` |
-| `asg017/sqlite-vec` | `v0.1.9` | 本地嵌入式向量检索扩展（静态回退备选） | 静态 C 合并目标 | MIT OR Apache-2.0 | 仅当 `sqlite-vector` 动态加载遇环境摩擦时启用 |
+| `asg017/sqlite-vec` | `v0.1.9` (`e9f598ab`) | 本地嵌入式 Float32 向量余弦检索扩展（最终实机选定） | 静态 C 合并目标（`Sources/CSQLiteVec` + GRDB `prepareDatabase` 连接级 `sqlite3_vec_init`） | MIT OR Apache-2.0 | 规避 macOS 系统 `libsqlite3` 禁用 `sqlite3_load_extension` / 弃用 `sqlite3_auto_extension` 与 `.app/Contents/Frameworks` 硬编码路径摩擦 |
+| `sqliteai/sqlite-vector` | `1.2.0` | 原评估主选向量扩展（已弃用，未接入） | 未引入 | Apache-2.0 | 实测其 Swift 包硬编码 `.app/Contents/Frameworks/vector.framework` 且依赖 macOS 系统 SQLite 缺失的 `sqlite3_load_extension` |
 
 ---
 

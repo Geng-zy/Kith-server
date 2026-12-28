@@ -35,6 +35,9 @@ public final class CharacterDatabaseStore: Sendable {
     public static func openInMemory(characterID: String = "in-memory-test") throws -> CharacterDatabaseStore {
         var config = Configuration()
         config.foreignKeysEnabled = true
+        config.prepareDatabase { db in
+            try SQLiteVecVectorBackend().prepareDatabase(db)
+        }
         let queue = try DatabaseQueue(configuration: config)
         try DatabaseMigrations.makeMigrator().migrate(queue)
         return CharacterDatabaseStore(
@@ -142,6 +145,18 @@ public final class CharacterDatabaseStore: Sendable {
         try dbWriter.write(block)
     }
 
+    /// Executes non-transactional SQLite maintenance statements (such as `PRAGMA wal_checkpoint` and `VACUUM INTO`).
+    public func writeWithoutTransaction<T: Sendable>(
+        _ block: @Sendable (Database) throws -> T,
+    ) async throws -> T {
+        try await dbWriter.writeWithoutTransaction(block)
+    }
+
+    /// Releases underlying SQLite connections cleanly prior to restore or archive replacement.
+    public func close() throws {
+        try dbWriter.close()
+    }
+
     // MARK: - Pool Bootstrap, Downgrade Guard & Quarantine Helpers
 
     private static func makePoolConfiguration() -> Configuration {
@@ -151,6 +166,7 @@ public final class CharacterDatabaseStore: Sendable {
         config.prepareDatabase { db in
             try db.execute(sql: "PRAGMA synchronous = NORMAL")
             try db.execute(sql: "PRAGMA foreign_keys = ON")
+            try SQLiteVecVectorBackend().prepareDatabase(db)
         }
         return config
     }
