@@ -79,6 +79,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 3 (Step 20) — L0–L3 Minimum-Privilege Tool Security Kernel & Argument Validator (`KithAI/Safety`)**:
   - `ToolArgumentValidator`: strongly typed JSON-object schema validation (`string`, `integer`, `boolean`, `enumValues`, `url`, `relativePath`) distinguishing `CFBoolean` from integers, rejecting unknown keys/control chars/path traversals/SSRF IP literals, plus sorted-key `canonicalizeJSON`.
   - `ToolSecurityKernel`: fail-closed actor enforcing dual-layer `.l3ForbiddenSystem` block (registration & export), lexicographically sorted schema export, mixed-group non-owner downgrade to group-safe L0, single-use expiry & `ownerAuthorizationRevision`-bound `L2ConfirmationToken` anti-replay, and per-turn 6-step / 2-repeat loop circuit breakers.
+- **Phase 3 (Step 21, Phase 3 Complete) — 4 Emergency Commands & `KithDaemon` Cross-Module Bridge (`KithAI/Safety`, `KithDaemon`)**:
+  - `EmergencyCommandRouter`: strict 4-command zero-LLM-token router (`/无痕`, `/暂停 [1–10080]`, `/恢复`, `/状态`) with timed pause auto-expiry, zero-network status card formatting, legacy command rejection, and non-owner group mutation blocking.
+  - `Phase3BrainBridge`: `BudgetEvolutionAdapter` (bridging `KithMemory.EvolutionBudgetChecker` to `BudgetGuard`'s isolated evolution reserve) and `DaemonPhase3Coordinator` (wiring `IncognitoController` 2h auto-exit, `HardwareMemoryGovernor`, `BudgetGuard`, `ModelRouter`, `TurnPipeline`, and `EmergencyCommandRouter` with zero reverse DAG dependencies).
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
