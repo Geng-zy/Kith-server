@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Static governance, sanitization, dependency-lock, and anti-faking guard for Kith-server.
 
 set -euo pipefail

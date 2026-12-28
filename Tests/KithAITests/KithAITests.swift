@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 import KithAI
 import MLX

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Local persistent self-signed code signing helper for Kith-server macOS binaries/bundles.
 # Using a fixed local certificate prevents macOS TCC permissions (microphone/screen capture)
 # from resetting across repeated local builds (zero personal identifiers hardcoded).

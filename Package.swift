@@ -1,5 +1,5 @@
 // swift-tools-version: 6.3
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 import PackageDescription
 

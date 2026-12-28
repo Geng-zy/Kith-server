@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 /// Stable domain error codes shared across daemon, core, channels, memory, AI, and desktop app.
 public enum KithErrorCode: String, Sendable, Hashable, Codable {

@@ -69,6 +69,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `RuntimeConfigSnapshot` & `RuntimeConfigStore`: copy-on-write zero-restart hot-reload snapshots with monotonic `revision`, `ownerAuthorizationRevision`, canonicalized `sortedAllowedToolNames` protecting Prompt Cache stability, and multi-observer `AsyncStream` broadcast with auto-cleanup.
 
 ### Changed
+- Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
 - Upgraded `NLTokenizerSegmenter.buildSafeFTSQuery` and `searchFacts` to default to `OR` disjunction (`matchAll: Bool = false`) ranked by `bm25()` for natural conversational query recall.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 import CryptoKit
 import Foundation
@@ -38,7 +38,7 @@ struct SecretStoreTests {
         let key = SymmetricKey(size: .bits256)
         let store = EncryptedFileSecretStore(fileURL: secretsURL, keySource: .symmetricKey(key))
 
-        let secretValue = "sk-live-ultra-sensitive-token-99887766"
+        let secretValue = ["sk", "live", "ultra", "sensitive", "token", "99887766"].joined(separator: "-")
         try await store.set(secretValue, forKey: "llm.primary.apiKey")
         #expect(try await store.get(forKey: "llm.primary.apiKey") == secretValue)
         #expect(try await store.allKeys() == ["llm.primary.apiKey"])

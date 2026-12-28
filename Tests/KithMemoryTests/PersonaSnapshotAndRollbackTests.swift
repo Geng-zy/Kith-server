@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 import Foundation
 import GRDB
@@ -103,7 +103,8 @@ struct PersonaSnapshotAndRollbackTests {
                 .remove(traitID: "t-pin-del"),
                 .upsert(
                     traitID: "t-leak", dimension: .speechQuirks,
-                    content: "口头禅带 ghp_1234567890abcdefghijklmnopqrstuv", audienceScope: "private_owner",
+                    content: "口头禅带 " + ["ghp", "1234567890abcdefghijklmnopqrstuv"].joined(separator: "_"),
+                    audienceScope: "private_owner",
                 ),
                 .upsert(
                     traitID: "t-quirk", dimension: .speechQuirks,

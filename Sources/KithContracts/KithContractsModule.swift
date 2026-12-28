@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 /// Layer 0 pure value-semantics contract module metadata.
 public enum KithContractsModule: Sendable {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 /// Explicit three-state secret patch: absent key -> `.unchanged`, JSON `null` -> `.clear`, string -> `.set`.
 public enum SecretPatchValue: Sendable, Equatable, Codable {
