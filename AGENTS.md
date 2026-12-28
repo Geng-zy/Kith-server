@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2（Step 11 – Step 16）已全部完成并合入 main；待审阅确认 docs/specs/03-brain-and-safety.md 后启动 Phase 3 / Step 17`
+- **当前阶段**：`Phase 2 已合入 main；feat/phase3-brain 已产出 docs/specs/03-brain-and-safety.md，待审阅拍板后启动 Step 17`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
