@@ -67,6 +67,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `DualLocalAuxiliaryBrain`: `AppleFoundationModelsBackend` (`#if canImport(FoundationModels)` + `@available(macOS 26.0, *)`, `.macOS(.v15)` compatible) with automatic fallback to `HardwareMemoryGovernor`-gated `MLXLocalAuxiliaryBackend` (`MLX.Memory.clearCache()` on memory pressure eviction via `attachMemoryReclaim(to:)`).
   - `AuxiliaryModelRouting` & `AuxiliaryTaskDispatcher`: 4 independent background slots (`memoryExtraction`, `compactionSummary`, `personaEvolution`, `reminderSpeech`) defaulting to `.localZeroCost` with single-slot `.cloudOrCustom` overrides.
   - `RuntimeConfigSnapshot` & `RuntimeConfigStore`: copy-on-write zero-restart hot-reload snapshots with monotonic `revision`, `ownerAuthorizationRevision`, canonicalized `sortedAllowedToolNames` protecting Prompt Cache stability, and multi-observer `AsyncStream` broadcast with auto-cleanup.
+- **Phase 3 (Step 19a-1) — Dynamic Sliding Turn Debouncer & Delivery Interruption Lock (`KithAI/Orchestrator`)**:
+  - `TurnDebouncer`: deterministic virtual-clock `2.5s` sliding debouncer (`8.0s` hard cap, `12`-message burst cap, `extendForTyping`, `removeRecalledMessage`, `flushReadyBatches`, `forceFlush`, `nextDeadline`, and group `allFromOwner` purity tracking).
+  - `DeliveryLockCoordinator`: per-channel cancellation-safe FIFO `withChannelSendLock` preventing proactive/followup interleaving alongside monotonic `DeliveryEpochToken` tracking and instant `interruptDelivery` (`TurnInterruptionReason`) aborting in-flight streams and remaining outbound bubbles.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

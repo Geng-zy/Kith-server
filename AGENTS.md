@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 3 / Step 18 完成（预算熔断、错峰调度、双保险端侧辅助脑与热生效配置全部通过），待推进 Step 19a`
+- **当前阶段**：`Phase 3 / Step 19a-1 完成（MITNC-1.1 升级、假 Token 卫生、TurnDebouncer 与 DeliveryLockCoordinator 通过），待推进 Step 19a-2`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
