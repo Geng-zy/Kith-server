@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 3 / Step 19a-1 完成（MITNC-1.1 升级、假 Token 卫生、TurnDebouncer 与 DeliveryLockCoordinator 通过），待推进 Step 19a-2`
+- **当前阶段**：`Phase 3 / Step 19a 完成（防抖、投递中断锁、代码块保护拆条与 6 步出站防泄漏全部通过），待推进 Step 19b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

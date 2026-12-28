@@ -70,6 +70,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 3 (Step 19a-1) — Dynamic Sliding Turn Debouncer & Delivery Interruption Lock (`KithAI/Orchestrator`)**:
   - `TurnDebouncer`: deterministic virtual-clock `2.5s` sliding debouncer (`8.0s` hard cap, `12`-message burst cap, `extendForTyping`, `removeRecalledMessage`, `flushReadyBatches`, `forceFlush`, `nextDeadline`, and group `allFromOwner` purity tracking).
   - `DeliveryLockCoordinator`: per-channel cancellation-safe FIFO `withChannelSendLock` preventing proactive/followup interleaving alongside monotonic `DeliveryEpochToken` tracking and instant `interruptDelivery` (`TurnInterruptionReason`) aborting in-flight streams and remaining outbound bubbles.
+- **Phase 3 (Step 19a-2) — Code-Block-Safe Reply Segmenter & 6-Step Outbound Leak Firewall (`KithAI/Orchestrator`)**:
+  - `ReplySegmenter`: byte-exact placeholder protection for fenced code blocks and multi-line lists, 0ms anti-slop phrase stripping and `>= 6` abnormal repeat folding (exempting Base64, URLs, code blocks, and verbatim-repeat requests), anti-empty fallback, and tunable `.compact`/`.natural`/`.chatty` bubble splitting (`<= 5`).
+  - `OutboundLeakFirewall`: fixed-order 6-step outbound sanitization (`stripThinkingBlocks` → `stripPseudoProtocols` → `guardPromptAndAudience` → `redactSensitiveCredentials` via `LogRedactor` + NFKC/`\p{Cf}` ID/Luhn/PEM checks → UTF-16 grapheme/surrogate/code-fence-safe truncation → redacted `KithLogger` audit logging).
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
