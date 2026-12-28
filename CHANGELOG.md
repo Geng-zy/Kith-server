@@ -82,6 +82,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 3 (Step 21, Phase 3 Complete) — 4 Emergency Commands & `KithDaemon` Cross-Module Bridge (`KithAI/Safety`, `KithDaemon`)**:
   - `EmergencyCommandRouter`: strict 4-command zero-LLM-token router (`/无痕`, `/暂停 [1–10080]`, `/恢复`, `/状态`) with timed pause auto-expiry, zero-network status card formatting, legacy command rejection, and non-owner group mutation blocking.
   - `Phase3BrainBridge`: `BudgetEvolutionAdapter` (bridging `KithMemory.EvolutionBudgetChecker` to `BudgetGuard`'s isolated evolution reserve) and `DaemonPhase3Coordinator` (wiring `IncognitoController` 2h auto-exit, `HardwareMemoryGovernor`, `BudgetGuard`, `ModelRouter`, `TurnPipeline`, and `EmergencyCommandRouter` with zero reverse DAG dependencies).
+- **Phase 4 (Step 22a) — `KithChannels` Equal Transport Layer, Bounded LRU Dedup & Reconnect Backlog Guard**:
+  - `ChannelTransportProtocols` & `URLSessionChannelTransport`: pure `Sendable` WebSocket/HTTP protocols (`downloadBounded` anti-OOM streaming), `ConnectionGenerationGuard` (generation anti-race & macOS sleep/wake wall-clock jump detection), and `ChannelEndpointValidator` (SSRF-enforced `http`/`https`/`ws`/`wss` with explicit loopback-only local gateway option and strict LAN/private blocking).
+  - `InboundEventDeduplicator`: bounded LRU dual-key (`platformMessageID` + `eventID`) deduplication actor with deterministic TTL expiry.
+  - `ReconnectBacklogGuard`: drops stale (`> 5min`) and reconnect-burst overflow (`> 10`) backlog messages while preserving exact original platform timestamps.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

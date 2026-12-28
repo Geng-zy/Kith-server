@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 3 已合入 main；feat/phase4-channels 已产出 docs/specs/04-channels.md，待审阅拍板后启动 Step 22`
+- **当前阶段**：`Phase 4 / Step 22a 完成（KithChannels 传输协议、有界 LRU 去重与重连防刷屏通过），待推进 Step 22b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

@@ -141,6 +141,11 @@ Key retrieval entrypoints in `KithMemory`:
 - `ToolArgumentValidator` & `ToolSecurityKernel` (`KithAI/Safety`): strict JSON-schema argument validation (distinguishing JSON `Bool` vs `Int`, unknown-key/control-char rejection, `SSRFGuard` URL/IP literal checks, and `..`/absolute path traversal blocking) paired with fail-closed L0–L3 enforcement (dual-layer L3 registration & export block, group non-owner downgrade to group-safe L0, one-shot `ownerAuthorizationRevision`-bound `L2ConfirmationToken` anti-replay, and per-turn 6-step / 2-repeat loop circuit breakers).
 - `EmergencyCommandRouter` (`KithAI/Safety`) & `Phase3BrainBridge` (`KithDaemon`): zero-LLM-token 4-command allowlist (`/无痕`, `/暂停 [1–10080]`, `/恢复`, `/状态`) with non-owner group protection, bridged at the top of the DAG via `BudgetEvolutionAdapter` (`EvolutionBudgetChecker` → `BudgetGuard`) and `DaemonPhase3Coordinator` (wiring `IncognitoController` 2h auto-exit, `HardwareMemoryGovernor`, `BudgetGuard`, `ModelRouter`, and `TurnPipeline`).
 
+### Equal Multi-Channel IM Gateway (`KithChannels`)
+
+- `ChannelWebSocketTransport` / `ChannelHTTPTransport` / `URLSessionChannelTransport` (`KithChannels/Transport`): pure `Sendable` transport abstractions (with bounded streaming `downloadBounded` anti-OOM protection), `ConnectionGenerationGuard` (monotonic generation anti-race & macOS sleep/wake wall-clock jump detection), and `ChannelEndpointValidator` (reusing `SSRFGuard` across `http`/`https`/`ws`/`wss`, optionally permitting local loopback `127.0.0.1`/`localhost`/`::1` while always blocking LAN/private/metadata ranges).
+- `InboundEventDeduplicator` & `ReconnectBacklogGuard` (`KithChannels/Pipeline`): bounded LRU dual-key (`platformMessageID` + `eventID`) deduplicator with deterministic TTL expiry, and reconnect backlog guard dropping stale (`> 5min`) or burst-cap (`> 10` per reconnect window) messages while preserving original platform timestamps.
+
 ### Tool Security Tiers (`ToolSecurityTier`)
 
 - `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).
