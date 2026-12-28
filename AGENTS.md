@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 5 规格书（docs/specs/05-voice-mlx.md）已就位，待审阅确认后启动 Step 26a`
+- **当前阶段**：`Phase 5 / Step 26a 完成（KithAI 链接 MLXAudioVAD/MLXAudioSTS 与纯 Sendable 语音契约及干声体检通过），待推进 Step 26b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
