@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Mandatory xcodebuild test gate for MLX / Metal targets (anti-fake-green-light).
 
 set -euo pipefail

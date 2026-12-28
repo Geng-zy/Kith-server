@@ -15,4 +15,4 @@
 - [ ] 用户可见文案均已纳入 `String Catalogs (.xcstrings)`
 - [ ] 接口、配置、Schema 或依赖变更已在本 PR 同 Commit 同步更新相关文档（含 `THIRD_PARTY_NOTICES.md` 与 `AGENTS.md` 进度锚点）
 - [ ] 公开仓库脱敏自检通过：零本机绝对路径、零个人隐私、零密钥/模型权重/构建产物
-- [ ] 确认本次贡献遵循仓库 `MITNC-1.0`（`LicenseRef-MITNC-1.0`）协议，零 Anthropic / MCP 成分，零 GPL 静态链接
+- [ ] 确认本次贡献遵循仓库 `MITNC-1.1`（`LicenseRef-MITNC-1.1`）协议，零 Anthropic / MCP 成分，零 GPL 静态链接

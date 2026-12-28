@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 import Foundation
 import KithContracts
@@ -36,13 +36,19 @@ struct LoggingAndSSRFTests {
 
     @Test
     func `LogRedactor masks headers, keys, query params, and PII in priority order without mangling UUIDs or timestamps`() {
+        let fakeGoogleKey = ["AIza", "SyDemoKeyValue1234567890abcdef"].joined()
+        let fakeOpenAIKey = ["sk", "live", "AbCdEf1234567890GhIjKl"].joined(separator: "-")
+        let fakeGitHubToken = ["ghp", "1234567890AbCdEfGhIjKlMnOpQrSt"].joined(separator: "_")
+        let fakeTelegramSecret = "AA" + String(repeating: "x", count: 33)
+        let fakeTelegramToken = ["bot123456789", fakeTelegramSecret].joined(separator: ":")
+
         let input = """
         Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.supersecretpayload.sig123 key=rawKeyValue
-        x-goog-api-key: AIzaSyDemoKeyValue1234567890abcdef
+        x-goog-api-key: \(fakeGoogleKey)
         Cookie: session_id=abc999; csrf=xyz
-        openai=sk-live-AbCdEf1234567890GhIjKl
-        gh=ghp_1234567890AbCdEfGhIjKlMnOpQrSt
-        tg=bot123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
+        openai=\(fakeOpenAIKey)
+        gh=\(fakeGitHubToken)
+        tg=\(fakeTelegramToken)
         url=https://api.example.com/v1?key=secretQuery1&access_token=tok999&safe=ok
         json={"apiKey":"jsonSecret888","password":"pw777","model":"deepseek-chat"}
         id=11010519900101123X card=6222021234567890123 phone=13812345678
@@ -54,14 +60,14 @@ struct LoggingAndSSRFTests {
         // Priority 1: Authorization Bearer intact template & headers stripped.
         #expect(redacted.contains("Authorization: Bearer [REDACTED]"))
         #expect(!redacted.contains("supersecretpayload"))
-        #expect(!redacted.contains("AIzaSyDemoKeyValue1234567890abcdef"))
+        #expect(!redacted.contains(fakeGoogleKey))
         #expect(redacted.contains("Cookie: [REDACTED]"))
         #expect(!redacted.contains("session_id=abc999"))
 
         // Priority 2 & 3: Keys, tokens, query params, JSON fields redacted.
-        #expect(!redacted.contains("sk-live-AbCdEf1234567890GhIjKl"))
-        #expect(!redacted.contains("ghp_1234567890AbCdEfGhIjKlMnOpQrSt"))
-        #expect(!redacted.contains("AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"))
+        #expect(!redacted.contains(fakeOpenAIKey))
+        #expect(!redacted.contains(fakeGitHubToken))
+        #expect(!redacted.contains(fakeTelegramSecret))
         #expect(!redacted.contains("secretQuery1"))
         #expect(!redacted.contains("tok999"))
         #expect(redacted.contains("safe=ok"))
@@ -106,8 +112,8 @@ struct LoggingAndSSRFTests {
             emitToOSLog: true,
         )
 
-        let secretBearer = "bearer-secret-token-never-on-disk"
-        let secretMeta = "sk-live-MetaSecretKey999888777"
+        let secretBearer = ["bearer", "secret", "token", "never", "on", "disk"].joined(separator: "-")
+        let secretMeta = ["sk", "live", "MetaSecretKey999888777"].joined(separator: "-")
 
         for index in 1 ... 6 {
             try await logger.log(

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 /// L0–L3 tool security tier. L3 high-sensitivity system actions are strictly hidden from all LLMs.
 public enum ToolSecurityTier: String, Sendable, Hashable, Codable {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 #ifndef KITH_SQLITE_VEC_H
 #define KITH_SQLITE_VEC_H

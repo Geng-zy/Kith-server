@@ -99,4 +99,4 @@ v1.0 open-source builds are distributed without paid Apple Developer notarizatio
 
 ## License
 
-Original source code, documentation, and assets in `Kith-server` are licensed under the **MIT + NO CLAUDE License (`MITNC-1.0` / `LicenseRef-MITNC-1.0`)** — see [LICENSE](LICENSE). Third-party libraries, tools, and model weights remain governed by their respective upstream licenses listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original source code, documentation, and assets in `Kith-server` are licensed under the **MIT + No Capture License (`MITNC-1.1` / `LicenseRef-MITNC-1.1`)** — see [LICENSE](LICENSE). Third-party libraries, tools, and model weights remain governed by their respective upstream licenses listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

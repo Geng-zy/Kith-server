@@ -55,5 +55,5 @@
 
 ## 6. 开源协议说明
 
-- 本项目原创代码遵循仓库根目录 [`LICENSE`](./LICENSE) 所载的 **`MIT + NO CLAUDE License (MITNC-1.0)`**（`LicenseRef-MITNC-1.0`）。
-- 向本仓库提交 Pull Request 或代码贡献，即表示你确认对该贡献拥有合法授权，并同意按 `MITNC-1.0` 协议将其纳入本项目发布；若引入新的第三方开源组件，须同步遵守 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 的合规登记与禁止 GPL 静态链接规则。
+- 本项目原创代码遵循仓库根目录 [`LICENSE`](./LICENSE) 所载的 **`MIT + No Capture License (MITNC-1.1)`**（`LicenseRef-MITNC-1.1`）。
+- 向本仓库提交 Pull Request 或代码贡献，即表示你确认对该贡献拥有合法授权，并同意按 `MITNC-1.1` 协议将其纳入本项目发布；若引入新的第三方开源组件，须同步遵守 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 的合规登记与禁止 GPL 静态链接规则。
