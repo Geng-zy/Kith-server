@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 3 / Step 17a 完成（三协议原生流式 LLMProvider 通过），待推进 Step 17b`
+- **当前阶段**：`Phase 3 / Step 17b 完成（四角色 ModelRouter 与 ImageIO 原生视觉长图预处理通过），待推进 Step 17c`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

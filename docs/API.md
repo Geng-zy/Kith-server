@@ -129,6 +129,8 @@ Key retrieval entrypoints in `KithMemory`:
 - `OpenAICompatibleProvider`: streaming `LLMProvider` for DeepSeek / OpenRouter / OpenAI-compatible endpoints supporting `reasoning_content`/`reasoning`, incremental tool calls, cache usage (`prompt_cache_hit_tokens` / `prompt_tokens_details.cached_tokens`), single-retry HTTP 400 optional-parameter stripping, and `probeModels()`.
 - `GeminiNativeProvider`: native Gemini SSE streaming `LLMProvider` passing API keys exclusively via `x-goog-api-key` header (zero URL query keys), decoding `thought` reasoning, `functionCall`, and `cachedContentTokenCount`.
 - `OllamaProvider`: local loopback-only (`127.0.0.1`/`localhost`/`::1`) NDJSON streaming `LLMProvider` rejecting remote or LAN endpoints via `SSRFGuard` policy.
+- `ModelRouter`: four-role actor (`desktopSessionOverride` > `groupEconomy` > `primary`, plus single-shot `fallback` on pre-output retryable errors) with ephemeral desktop session isolation, single sensitive-image strip retry, and strict whole-turn text refusal isolation (`ModelRouteRefusalError(forbidMemoryIngestion: true)`).
+- `NativeVisionImagePreprocessor`: Apple `ImageIO` zero-full-decode vision preprocessor preserving in-budget images verbatim, scaling oversized images with EXIF orientation correction to `VisionPixelBudget` (`.deepSeekLowBudget` / `.standardHighBudget` / `.custom`), slicing tall screenshots (`aspect > 2.5`) with 12% overlap bands, detecting animated frames, and estimating visual tokens.
 
 ### Tool Security Tiers (`ToolSecurityTier`)
 

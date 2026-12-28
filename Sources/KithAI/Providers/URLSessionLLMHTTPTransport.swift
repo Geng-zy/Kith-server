@@ -18,7 +18,7 @@ public struct URLSessionLLMHTTPTransport: LLMHTTPTransport {
         for request: URLRequest,
     ) async throws -> (HTTPURLResponse, AsyncThrowingStream<Data, Error>) {
         try await validateEndpoint(request.url)
-        let delegate = SSRFRedirectGuardDelegate(allowLoopbackOnly: allowLoopbackOnly)
+        let delegate = SSRFRedirectGuardDelegate(allowLoopbackOnly: allowLoopbackOnly, resolver: resolver)
         let (bytes, response) = try await URLSession.shared.bytes(for: request, delegate: delegate)
         guard let http = response as? HTTPURLResponse else {
             throw LLMProviderFailure(kind: .invalidResponse, statusCode: nil, detail: "Non-HTTP response.")
@@ -49,7 +49,7 @@ public struct URLSessionLLMHTTPTransport: LLMHTTPTransport {
 
     public func data(for request: URLRequest) async throws -> (HTTPURLResponse, Data) {
         try await validateEndpoint(request.url)
-        let delegate = SSRFRedirectGuardDelegate(allowLoopbackOnly: allowLoopbackOnly)
+        let delegate = SSRFRedirectGuardDelegate(allowLoopbackOnly: allowLoopbackOnly, resolver: resolver)
         let (data, response) = try await URLSession.shared.data(for: request, delegate: delegate)
         guard let http = response as? HTTPURLResponse else {
             throw LLMProviderFailure(kind: .invalidResponse, statusCode: nil, detail: "Non-HTTP response.")
@@ -75,32 +75,35 @@ public struct URLSessionLLMHTTPTransport: LLMHTTPTransport {
 
 private final class SSRFRedirectGuardDelegate: NSObject, URLSessionTaskDelegate {
     let allowLoopbackOnly: Bool
+    let resolver: any HostResolver
 
-    init(allowLoopbackOnly: Bool) { self.allowLoopbackOnly = allowLoopbackOnly }
+    init(allowLoopbackOnly: Bool, resolver: any HostResolver) {
+        self.allowLoopbackOnly = allowLoopbackOnly
+        self.resolver = resolver
+    }
 
     func urlSession(
         _: URLSession,
         task: URLSessionTask,
         willPerformHTTPRedirection _: HTTPURLResponse,
         newRequest request: URLRequest,
-        completionHandler: @escaping (URLRequest?) -> Void,
-    ) {
+    ) async -> URLRequest? {
         guard let targetURL = request.url, let originalURL = task.originalRequest?.url else {
-            completionHandler(nil); return
+            return nil
         }
         do {
             if allowLoopbackOnly {
                 try LLMProviderSupport.validateLoopbackOnlyURL(targetURL)
             } else {
-                _ = try SSRFGuard.validateURLSyntax(targetURL)
+                _ = try await SSRFGuard.validateResolvedEndpoint(for: targetURL, resolver: resolver)
             }
         } catch {
-            completionHandler(nil); return
+            return nil
         }
         var sanitized = request
         sanitized.allHTTPHeaderFields = SSRFGuard.sanitizeHeadersForRedirect(
             from: originalURL, to: targetURL, headers: request.allHTTPHeaderFields ?? [:],
         )
-        completionHandler(sanitized)
+        return sanitized
     }
 }

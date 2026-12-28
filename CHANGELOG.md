@@ -52,6 +52,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 3 (Step 17a) — Three-Protocol Native Streaming `LLMProvider` Implementations (`KithAI`)**:
   - `LLMProviderSupport`: `LLMHTTPTransport` + `SSRFGuard`-protected `URLSessionLLMHTTPTransport`, scoped `PathGuard` image loader, mid-UTF-8 safe `IncrementalLineBuffer`, and structured `LLMProviderFailureKind` HTTP classifier.
   - `OpenAICompatibleProvider`, `GeminiNativeProvider`, and `OllamaProvider`: native Swift 6 streaming SSE/NDJSON providers covering OpenAI/DeepSeek/OpenRouter (with 400 strip-parameter single retry & `/models` probe), Google Gemini (strictly `x-goog-api-key` header, zero `?key=` query leakage), and local loopback-only Ollama.
+- **Phase 3 (Step 17b) — Redirect SSRF Hardening, Four-Role `ModelRouter` & Native `ImageIO` Vision Preprocessor**:
+  - `URLSessionLLMHTTPTransport`: upgraded redirect guard to async `willPerformHTTPRedirection` performing full DNS `SSRFGuard.validateResolvedEndpoint` on redirects alongside cross-origin `x-goog-api-key` stripping.
+  - `ModelRouter`: four-role deterministic routing (`desktopSessionOverride` / `groupEconomy` / `primary` / `fallback`), ephemeral desktop capsule isolation, sensitive-image strip retry, and whole-turn text refusal (`forbidMemoryIngestion = true`).
+  - `NativeVisionImagePreprocessor`: native `ImageIO`/`CoreGraphics` pixel-budget scaling (zero unnecessary shrink for small images), 12%-overlap tall screenshot tiling, animated GIF frame detection, corrupt-image fallback, and visual token estimation.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.
