@@ -131,6 +131,7 @@ Key retrieval entrypoints in `KithMemory`:
 - `OllamaProvider`: local loopback-only (`127.0.0.1`/`localhost`/`::1`) NDJSON streaming `LLMProvider` rejecting remote or LAN endpoints via `SSRFGuard` policy.
 - `ModelRouter`: four-role actor (`desktopSessionOverride` > `groupEconomy` > `primary`, plus single-shot `fallback` on pre-output retryable errors) with ephemeral desktop session isolation, single sensitive-image strip retry, and strict whole-turn text refusal isolation (`ModelRouteRefusalError(forbidMemoryIngestion: true)`).
 - `NativeVisionImagePreprocessor`: Apple `ImageIO` zero-full-decode vision preprocessor preserving in-budget images verbatim, scaling oversized images with EXIF orientation correction to `VisionPixelBudget` (`.deepSeekLowBudget` / `.standardHighBudget` / `.custom`), slicing tall screenshots (`aspect > 2.5`) with 12% overlap bands, detecting animated frames, and estimating visual tokens.
+- `ContextCompactor` & `ContextSummaryGenerator`: Prompt Cache prefix locking (`StaticPromptPrefix` SHA-256 `staticPrefixHash` at index 0, `DynamicTurnSuffix` strictly at tail), deterministic CJK+Latin token estimation, `80%` high-watermark delayed direct compaction (`CompactionCheckpoint` inheriting `sessionReasoningEffort` & static prefix), recent-turn & active tool-result protection, and adaptive shrink-batch fallback.
 
 ### Tool Security Tiers (`ToolSecurityTier`)
 

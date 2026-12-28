@@ -56,6 +56,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `URLSessionLLMHTTPTransport`: upgraded redirect guard to async `willPerformHTTPRedirection` performing full DNS `SSRFGuard.validateResolvedEndpoint` on redirects alongside cross-origin `x-goog-api-key` stripping.
   - `ModelRouter`: four-role deterministic routing (`desktopSessionOverride` / `groupEconomy` / `primary` / `fallback`), ephemeral desktop capsule isolation, sensitive-image strip retry, and whole-turn text refusal (`forbidMemoryIngestion = true`).
   - `NativeVisionImagePreprocessor`: native `ImageIO`/`CoreGraphics` pixel-budget scaling (zero unnecessary shrink for small images), 12%-overlap tall screenshot tiling, animated GIF frame detection, corrupt-image fallback, and visual token estimation.
+- **Phase 3 (Step 17c) — Prompt Cache Locking & High-Watermark Delayed Direct Compaction (`ContextCompactor`)**:
+  - `ContextCompactionModels`: `StaticPromptPrefix` (immutable index-0 prefix + SHA-256 `staticPrefixHash`), tail-only `DynamicTurnSuffix`, `ContextCompactionPolicy` (`80%` watermark, 6 preserved turns, active tool protection), `CompactionCheckpoint`, and decoupled `ContextSummaryGenerator` protocol.
+  - `ContextCompactor`: deterministic CJK+Latin token estimator, single-shot delayed direct compaction strictly inheriting `sessionReasoningEffort` and `StaticPromptPrefix` to preserve DeepSeek/cloud Prompt Cache hit rates, adaptive batch-halving retry on context overflow, and deterministic zero-crash fallback.
 
 ### Changed
 - Upgraded GitHub Actions CI (`.github/workflows/ci.yml`) into a dual-job pipeline: fast `ubuntu-latest` static guard + plist/shell validation + pinned stable `SwiftLint 0.65.1` / `SwiftFormat 0.64.8` checks in parallel with Apple Silicon `xcode-27` MLX/Metal `xcodebuild` gate.

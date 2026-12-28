@@ -111,3 +111,17 @@ flowchart LR
 - **Safety Guarantees**:
   - Refuses to open databases whose `PRAGMA user_version` exceeds the runtime `DatabaseMigrations.currentSchemaVersion` without mutating the file.
   - Detects `SQLITE_CORRUPT (11)` / `SQLITE_NOTADB (26)` via `PRAGMA quick_check`, atomically quarantines the `.sqlite`, `-wal`, and `-shm` triplet as `*.broken-<unix_ts>`, and rebuilds a clean store.
+
+---
+
+## 6. Inference Gateway, Native Vision & Prompt Cache Compaction (`KithAI`)
+
+- **Three-Protocol Native Streaming Providers (`KithAI/Providers`)**:
+  - `OpenAICompatibleProvider` (DeepSeek / OpenRouter / custom OpenAI-compatible SSE with `reasoning_content`/`reasoning`, incremental tool calls, cache usage, single HTTP 400 optional-parameter strip retry, and `/models` probe), `GeminiNativeProvider` (`x-goog-api-key` header only, zero `?key=` URL query keys), and `OllamaProvider` (local loopback-only `127.0.0.1`/`localhost`/`::1` NDJSON).
+  - `URLSessionLLMHTTPTransport` enforces full DNS `SSRFGuard.validateResolvedEndpoint` both pre-flight and across async `willPerformHTTPRedirection` redirects while stripping cross-origin credential headers.
+- **Four-Role Model Routing (`ModelRouter`)**:
+  - Deterministic priority `desktopSessionOverride` (ephemeral per-session capsule) > `groupEconomy` > `primary`, with single-shot pre-output `fallback` on retryable errors, single sensitive-image strip retry, and strict whole-turn text refusal isolation (`ModelRouteRefusalError(forbidMemoryIngestion: true)`).
+- **Native `ImageIO` Vision Preprocessing (`NativeVisionImagePreprocessor`)**:
+  - Zero-full-decode pixel-budget scaling (`CGImageSourceCreateThumbnailAtIndex` with EXIF transform) preserving in-budget images verbatim, slicing tall screenshots (`aspect > 2.5`) with 12% overlap bands, detecting animated frames, and estimating visual tokens.
+- **Prompt Cache Locking & Delayed Direct Compaction (`ContextCompactor`)**:
+  - Locks `StaticPromptPrefix` (SHA-256 `staticPrefixHash`) at message index 0 and places per-turn dynamic memory/time strictly at the tail; triggers single-shot `CompactionCheckpoint` compaction only at high watermark (`80%`), inheriting exact `sessionReasoningEffort` and static prefix to protect server-side Prompt Cache, preserving recent 6 turns and active tool chains, with adaptive halving shrink retry and zero-crash fallback.
