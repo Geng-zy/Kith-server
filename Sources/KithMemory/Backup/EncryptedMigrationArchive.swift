@@ -296,8 +296,15 @@ public enum EncryptedMigrationArchive: Sendable {
         let virtualPaths = KithPaths(rootURL: stagingDir)
         do {
             try virtualPaths.ensureCoreDirectories(fileManager: fileManager)
+            var declaredCharacters = Set<String>()
             for charID in manifest.characterIDs {
                 _ = try virtualPaths.characterDirectory(for: charID)
+                guard declaredCharacters.insert(charID).inserted else {
+                    throw KithDomainError(
+                        code: .invalidContractFormat, userFacingSummaryKey: "backup.error.invalid_archive",
+                        diagnosticDetail: "Duplicate characterID '\(charID)' in archive manifest.",
+                    )
+                }
             }
             var seenPaths = Set<String>()
             var stagedFiles: [(String, URL)] = []
@@ -313,6 +320,13 @@ public enum EncryptedMigrationArchive: Sendable {
                 let rawDest = try MigrationArchiveStorageSupport.resolveAllowedDestination(
                     relativePath: desc.relativePath, in: virtualPaths,
                 )
+                let parts = desc.relativePath.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+                if parts.count == 3, parts[0] == "characters", !declaredCharacters.contains(parts[1]) {
+                    throw KithDomainError(
+                        code: .invalidContractFormat, userFacingSummaryKey: "backup.error.invalid_archive",
+                        diagnosticDetail: "Archive entry '\(desc.relativePath)' references undeclared character '\(parts[1])'.",
+                    )
+                }
                 let validatedDest = try PathGuard.validateContainedURL(
                     rawDest, within: stagingDir, allowNonexistentLeaf: true,
                 )

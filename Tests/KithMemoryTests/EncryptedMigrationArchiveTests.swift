@@ -284,4 +284,52 @@ struct EncryptedMigrationArchiveTests {
         }
         #expect(factCount == 0 && ftsHits == 0 && traitCount == 0)
     }
+
+    // MARK: - 4. Undeclared Character Entry Cannot Bypass Tombstone Replay / WAL Cleanup
+
+    @Test
+    func `VerifyArchive and ImportArchive reject entries referencing a character omitted from manifest characterIDs`(
+    ) async throws {
+        let (sandbox, dstPaths) = try makeSandbox(tag: "undeclared")
+        defer { cleanup(sandbox) }
+        let now = Date(timeIntervalSince1970: 1_786_300_000)
+
+        // Build a valid SQLite payload so the rejection MUST come from manifest consistency, not SQLite corruption.
+        let donorStore = try await CharacterDatabaseStore.open(characterID: "donor", paths: dstPaths)
+        let snapURL = sandbox.appendingPathComponent("donor.sqlite")
+        try await MigrationArchiveStorageSupport.vacuumInto(store: donorStore, targetURL: snapURL)
+        try donorStore.close()
+        let sqliteBytes = try Data(contentsOf: snapURL)
+
+        let sneakyManifest = MigrationArchiveManifest(
+            createdAt: now, schemaVersion: DatabaseMigrations.currentSchemaVersion, characterIDs: [],
+            entries: [MigrationArchiveEntryDescriptor(
+                relativePath: "characters/char-undeclared/kith.sqlite",
+                byteCount: sqliteBytes.count,
+                sha256Hex: MigrationArchiveCodec.sha256Hex(sqliteBytes),
+            )],
+        )
+        let archiveURL = sandbox.appendingPathComponent("undeclared.kma")
+        try writeCustomArchive(manifest: sneakyManifest, payloads: [sqliteBytes], to: archiveURL)
+
+        do {
+            _ = try EncryptedMigrationArchive.verifyArchive(at: archiveURL, encryption: .unencrypted)
+            Issue.record("Expected verifyArchive to reject undeclared character entry")
+        } catch let err as KithDomainError {
+            #expect(err.code == .invalidContractFormat)
+        }
+
+        do {
+            _ = try await EncryptedMigrationArchive.importArchive(
+                from: archiveURL, into: dstPaths, encryption: .unencrypted, now: now,
+            )
+            Issue.record("Expected importArchive to reject undeclared character entry")
+        } catch let err as KithDomainError {
+            #expect(err.code == .invalidContractFormat)
+        }
+
+        let targetDB = try dstPaths.characterDirectory(for: "char-undeclared")
+            .appendingPathComponent(CharacterDatabaseStore.databaseFileName)
+        #expect(!FileManager.default.fileExists(atPath: targetDB.path))
+    }
 }

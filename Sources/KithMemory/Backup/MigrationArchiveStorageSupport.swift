@@ -64,7 +64,9 @@ enum MigrationArchiveStorageSupport: Sendable {
             if !closed { _ = Darwin.close(fd) }
             if !renamed { _ = Darwin.unlink(tempURL.path) }
         }
-        _ = Darwin.fchmod(fd, mode_t(0o600))
+        guard Darwin.fchmod(fd, mode_t(0o600)) == 0 else {
+            throw persistenceError("Failed to enforce 0600 permissions on temp file (errno=\(errno)).")
+        }
         try data.withUnsafeBytes { raw in
             guard let base = raw.baseAddress else { return }
             var written = 0
@@ -75,8 +77,13 @@ enum MigrationArchiveStorageSupport: Sendable {
                 }
             }
         }
-        _ = Darwin.fsync(fd)
-        _ = Darwin.close(fd)
+        guard Darwin.fsync(fd) == 0 else {
+            throw persistenceError("Failed to fsync temp file before rename (errno=\(errno)).")
+        }
+        guard Darwin.close(fd) == 0 else {
+            closed = true
+            throw persistenceError("Failed to close temp file before rename (errno=\(errno)).")
+        }
         closed = true
         guard Darwin.rename(tempURL.path, destination.path) == 0 else {
             throw persistenceError("Atomic rename failed (errno=\(errno)).")
