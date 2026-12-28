@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 2 已合入 main；feat/phase3-brain 已产出 docs/specs/03-brain-and-safety.md，待审阅拍板后启动 Step 17`
+- **当前阶段**：`Phase 3 / Step 17a 完成（三协议原生流式 LLMProvider 通过），待推进 Step 17b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

@@ -123,6 +123,13 @@ Key retrieval entrypoints in `KithMemory`:
 - `RollingSnapshotManager` / `FreshStartService`: consistent `PRAGMA wal_checkpoint(TRUNCATE)` + parameterized `VACUUM INTO ?` single-file `0600` snapshots (`PRAGMA quick_check` verified) with 7-day `.daily` pruning (`pre-restore`/`pre-fresh-start` exempt), and atomic 8-table character runtime reset preserving `memory_deletions` tombstones, profile/IM bindings, and `owner_card.json`.
 - `EncryptedMigrationArchive` (`exportArchive`, `verifyArchive`, `importArchive`): pure-Swift streaming Darwin ZLIB + AAD-bound PBKDF2-HMAC-SHA256/AES-256-GCM migration packages with `MigrationArchiveLimits` anti-Zip-Bomb enforcement, strict whitelist anti-Zip-Slip staging, zero-side-effect read-only verification, mandatory `pre-restore` safety snapshots, and post-restore `memory_deletions` tombstone replay.
 
+### Inference Providers & Streaming Transport (`KithAI`)
+
+- `LLMHTTPTransport` / `URLSessionLLMHTTPTransport`: pure `Sendable` streaming HTTP abstraction with `SSRFGuard` endpoint validation, cross-origin redirect credential stripping, `IncrementalLineBuffer` (multi-byte UTF-8 safe), and `LLMProviderSupport.classifyHTTPFailure` (distinguishing `.unsupportedParameter`, `.sensitiveImageRejected`, `.textContentRefused`, `.contextLengthExceeded`, `.rateLimited`, `.authFailed`, `.transientNetwork`).
+- `OpenAICompatibleProvider`: streaming `LLMProvider` for DeepSeek / OpenRouter / OpenAI-compatible endpoints supporting `reasoning_content`/`reasoning`, incremental tool calls, cache usage (`prompt_cache_hit_tokens` / `prompt_tokens_details.cached_tokens`), single-retry HTTP 400 optional-parameter stripping, and `probeModels()`.
+- `GeminiNativeProvider`: native Gemini SSE streaming `LLMProvider` passing API keys exclusively via `x-goog-api-key` header (zero URL query keys), decoding `thought` reasoning, `functionCall`, and `cachedContentTokenCount`.
+- `OllamaProvider`: local loopback-only (`127.0.0.1`/`localhost`/`::1`) NDJSON streaming `LLMProvider` rejecting remote or LAN endpoints via `SSRFGuard` policy.
+
 ### Tool Security Tiers (`ToolSecurityTier`)
 
 - `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).
