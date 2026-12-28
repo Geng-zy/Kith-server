@@ -87,6 +87,19 @@ public enum TelegramInboundUpdate: Sendable, Equatable {
     }
 }
 
+/// Decoded result of Telegram Bot API `getMe`.
+public struct TelegramBotProfile: Sendable, Equatable {
+    public let userID: Int64
+    public let username: String?
+    public let displayName: String?
+
+    public init(userID: Int64, username: String? = nil, displayName: String? = nil) {
+        self.userID = userID
+        self.username = username
+        self.displayName = displayName
+    }
+}
+
 /// Decoded result of Telegram Bot API `getFile`.
 public struct TelegramFileDescriptor: Sendable, Equatable {
     public let fileID: String

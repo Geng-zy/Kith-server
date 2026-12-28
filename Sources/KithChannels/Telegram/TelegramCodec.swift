@@ -84,6 +84,18 @@ public enum TelegramCodec: Sendable {
         return .success(decoded)
     }
 
+    public static func decodeGetMe(_ data: Data) throws -> Result<TelegramBotProfile, TelegramAPIErrorInfo> {
+        let envelope = try decodeAPIEnvelope(TGRawUser.self, from: data)
+        guard envelope.ok, let user = envelope.result else {
+            return .failure(makeAPIError(envelope))
+        }
+        return .success(TelegramBotProfile(
+            userID: user.id,
+            username: normalizeUsername(user.username),
+            displayName: formatUserName(user),
+        ))
+    }
+
     public static func decodeSendMessageID(_ data: Data) throws -> Result<String, TelegramAPIErrorInfo> {
         let envelope = try decodeAPIEnvelope(TGRawSentMessage.self, from: data)
         guard envelope.ok, let sent = envelope.result else {

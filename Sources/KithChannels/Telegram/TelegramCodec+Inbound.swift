@@ -199,7 +199,7 @@ extension TelegramCodec {
         return list
     }
 
-    private static func formatUserName(_ user: TGRawUser?) -> String? {
+    static func formatUserName(_ user: TGRawUser?) -> String? {
         guard let user else { return nil }
         let full = [user.firstName, user.lastName]
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
