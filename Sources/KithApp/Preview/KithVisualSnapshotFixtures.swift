@@ -36,7 +36,7 @@ enum KithVisualSnapshotFixtures {
         )
         let s3 = try KithVisualSnapshotExporter.captureWindow(
             view: makeMenuBarPreview(palette: palette),
-            size: CGSize(width: 340, height: 420),
+            size: CGSize(width: 388, height: 430),
             isDark: isDark,
             label: "03 Menu Bar 6-Item Card",
             fileName: "03_menubar_card_\(suffix).png",
@@ -70,7 +70,7 @@ enum KithVisualSnapshotFixtures {
                 KithAmbientMeshBackground(palette: palette)
                 ColdStartOnboardingView(viewModel: controller.onboardingViewModel, palette: palette)
             },
-            size: CGSize(width: 540, height: 580),
+            size: CGSize(width: 540, height: 460),
             isDark: isDark,
             label: "07 Cold-Start Onboarding",
             fileName: "07_onboarding_\(suffix).png",
@@ -80,32 +80,34 @@ enum KithVisualSnapshotFixtures {
 
     @MainActor
     private static func makeFloatingPanelPreview(palette: ResolvedThemePalette) -> some View {
-        ZStack {
+        let panelController = FloatingQuickPanelController(
+            initialState: FloatingPanelState(
+                isVisible: true,
+                isPinned: true,
+                activeCharacterID: "char-kith",
+                draftText: "晚上散步顺便买杯热燕麦拿铁？",
+            ),
+        )
+        let previews: [FloatingQuickMessagePreview] = [
+            FloatingQuickMessagePreview(
+                id: "fp1",
+                isFromOwner: true,
+                text: "下午开完会有点累，提醒我六点下楼走走。",
+            ),
+            FloatingQuickMessagePreview(
+                id: "fp2",
+                isFromOwner: false,
+                text: "记好啦！18:00 准时叫你出门透气，先喝口水歇五分钟。",
+            ),
+        ]
+        return ZStack {
             KithAmbientMeshBackground(palette: palette)
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text(L10n.text(.appName))
-                        .font(.headline)
-                        .foregroundStyle(palette.primaryText.swiftUIColor)
-                    Spacer()
-                    Label(L10n.text(.windowFloatingPin), systemImage: "pin.fill")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(palette.accent.swiftUIColor)
-                }
-                Divider()
-                Text(L10n.text(.navWorkbench))
-                    .font(.callout)
-                    .foregroundStyle(palette.secondaryText.swiftUIColor)
-                Spacer()
-                Text(L10n.text(.workbenchInputPlaceholder))
-                    .font(.callout)
-                    .foregroundStyle(palette.secondaryText.swiftUIColor)
-                    .padding(10)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .kithGlassSurface(palette: palette, role: .floatingCapsule, cornerRadius: 12)
-            }
-            .padding(16)
-            .kithGlassSurface(palette: palette, role: .popover, cornerRadius: 18)
+            FloatingQuickPanelView(
+                characterName: "Kith",
+                recentMessages: previews,
+                controller: panelController,
+                palette: palette,
+            )
             .padding(16)
         }
     }

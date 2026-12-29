@@ -17,6 +17,11 @@ struct ExportedSnapshotFrame {
     let pixelHeight: Int
 }
 
+private final class SnapshotCanvasWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
 /// Real-window visual snapshot exporter invoked only when `KITH_CAPTURE_UI_SCREENSHOTS_DIR` is explicitly set.
 enum KithVisualSnapshotExporter {
     @MainActor
@@ -89,14 +94,12 @@ enum KithVisualSnapshotExporter {
             .environment(\.locale, Locale(identifier: "zh-Hans"))
             .environment(\.kithPreferMaterialSnapshotFallback, true)
 
-        let window = NSWindow(
+        let window = SnapshotCanvasWindow(
             contentRect: rect,
-            styleMask: [.titled, .fullSizeContentView, .resizable],
+            styleMask: [.borderless],
             backing: .buffered,
             defer: false,
         )
-        window.titleVisibility = .hidden
-        window.titlebarAppearsTransparent = true
         window.appearance = appearance
         window.isOpaque = true
         window.backgroundColor = isDark
@@ -105,9 +108,12 @@ enum KithVisualSnapshotExporter {
         window.setFrameOrigin(NSPoint(x: 40, y: 40))
 
         let hosted = NSHostingView(rootView: rooted)
+        hosted.sizingOptions = []
         hosted.frame = rect
         hosted.appearance = appearance
         window.contentView = hosted
+        window.setContentSize(size)
+        NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
         hosted.layoutSubtreeIfNeeded()
         window.display()

@@ -60,6 +60,7 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case memoryTierAbundant = "memory.tier.abundant"
     case windowFloatingPin = "window.floating.pin"
     case windowFloatingUnpin = "window.floating.unpin"
+    case windowFloatingStatusReady = "window.floating.status_ready"
 
     // Graceful exit & active leases
     case exitConfirmQuitTitle = "exit.confirm.quit_title"
@@ -124,6 +125,7 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case voiceSummaryTitle = "voice.summary.title"
     case voiceSummaryTranscriptDisclosure = "voice.summary.transcript_disclosure"
     case voiceSummaryMemoryQueued = "voice.summary.memory_queued"
+    case voiceTranscriptSpeakerOwner = "voice.transcript.speaker_owner"
 
     // Gentle Brain Inspector drawer
     case brainDrawerTitle = "brain.drawer.title"
@@ -203,6 +205,11 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case onboardingStep2TCCGranted = "onboarding.step2.tcc_granted"
     case onboardingStep2TCCDenied = "onboarding.step2.tcc_denied"
     case onboardingStep2SkipFinish = "onboarding.step2.skip_finish"
+    case onboardingMirrorOfficial = "onboarding.mirror.official"
+    case onboardingMirrorChinaDefault = "onboarding.mirror.china_default"
+    case onboardingMirrorCustom = "onboarding.mirror.custom"
+    case onboardingStepBadge1 = "onboarding.step_badge.step1"
+    case onboardingStepBadge2 = "onboarding.step_badge.step2"
 }
 
 /// Centralized localization lookup bound strictly to `KithApp`'s `Bundle.module`.
@@ -213,8 +220,42 @@ public enum L10n: Sendable {
         Bundle.module
     }
 
-    public static func text(_ key: L10nKey) -> String {
-        String(localized: String.LocalizationValue(key.rawValue), bundle: .module)
+    public static func resolvedLocalizationIdentifier(preferred: String? = nil) -> String {
+        if let preferred, supportedLocalizations.contains(preferred) {
+            return preferred
+        }
+        if let envOverride = ProcessInfo.processInfo.environment["KITH_UI_LOCALE"],
+           supportedLocalizations.contains(envOverride) {
+            return envOverride
+        }
+        for language in Locale.preferredLanguages {
+            let lowered = language.lowercased()
+            if lowered.hasPrefix("zh") {
+                return "zh-Hans"
+            }
+            if lowered.hasPrefix("en") {
+                return "en"
+            }
+        }
+        return "zh-Hans"
+    }
+
+    public static func resolvedBundle(preferredLocalization: String? = nil) -> Bundle {
+        let localization = resolvedLocalizationIdentifier(preferred: preferredLocalization)
+        if let lprojPath = Bundle.module.path(forResource: localization, ofType: "lproj"),
+           let localizedBundle = Bundle(path: lprojPath) {
+            return localizedBundle
+        }
+        return Bundle.module
+    }
+
+    public static func text(_ key: L10nKey, localization: String? = nil) -> String {
+        let bundle = resolvedBundle(preferredLocalization: localization)
+        let resolved = bundle.localizedString(forKey: key.rawValue, value: nil, table: "Localizable")
+        if resolved != key.rawValue {
+            return resolved
+        }
+        return String(localized: String.LocalizationValue(key.rawValue), bundle: .module)
     }
 
     public static func localized(_ key: L10nKey) -> LocalizedStringResource {

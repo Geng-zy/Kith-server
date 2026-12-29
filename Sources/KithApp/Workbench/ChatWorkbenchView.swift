@@ -158,17 +158,7 @@ public struct ChatWorkbenchView: View {
             ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
                 switch block {
                 case let .prose(segments):
-                    ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
-                        switch segment {
-                        case let .markdown(md):
-                            Text(MessageMarkdownParser.attributedMarkdown(for: md))
-                                .foregroundStyle(textColor.swiftUIColor)
-                        case let .inlineMath(formula):
-                            Text(formula)
-                                .font(.callout.monospaced())
-                                .foregroundStyle(palette.accent.swiftUIColor)
-                        }
-                    }
+                    inlineProseText(segments, textColor: textColor)
                 case let .fencedCode(language, code):
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language ?? L10n.text(.workbenchCodeBlockLabel))
@@ -192,6 +182,24 @@ public struct ChatWorkbenchView: View {
                 }
             }
         }
+    }
+
+    private func inlineProseText(_ segments: [InlineTextSegment], textColor: SRGBColor) -> Text {
+        var combined = AttributedString()
+        for segment in segments {
+            switch segment {
+            case let .markdown(md):
+                var attr = MessageMarkdownParser.attributedMarkdown(for: md)
+                attr.foregroundColor = textColor.swiftUIColor
+                combined.append(attr)
+            case let .inlineMath(formula):
+                var attr = AttributedString(formula)
+                attr.font = SwiftUI.Font.callout.monospaced()
+                attr.foregroundColor = palette.accent.swiftUIColor
+                combined.append(attr)
+            }
+        }
+        return Text(combined)
     }
 
     private var resumeQueueStrip: some View {

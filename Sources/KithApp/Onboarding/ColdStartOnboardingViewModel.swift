@@ -21,6 +21,16 @@ public enum OnboardingModelProvider: String, CaseIterable, Sendable, Equatable, 
 
     public var id: String { rawValue }
     public var requiresAPIKey: Bool { self != .ollama }
+
+    /// Clean product display name (never exposes raw camelCase identifiers in UI controls).
+    public var displayName: String {
+        switch self {
+        case .deepseek: "DeepSeek"
+        case .openaiCompatible: "OpenAI"
+        case .gemini: "Gemini"
+        case .ollama: "Ollama"
+        }
+    }
 }
 
 /// Optional network/mirror preset selectable in Step 2.
@@ -30,6 +40,14 @@ public enum OnboardingMirrorPreset: String, CaseIterable, Sendable, Equatable, C
     case custom
 
     public var id: String { rawValue }
+
+    public var titleKey: L10nKey {
+        switch self {
+        case .official: .onboardingMirrorOfficial
+        case .chinaDefault: .onboardingMirrorChinaDefault
+        case .custom: .onboardingMirrorCustom
+        }
+    }
 }
 
 /// macOS TCC permission kinds requested strictly on demand (never bulk-prompted at launch).

@@ -124,8 +124,8 @@ public enum KithGlassRenderResolver: Sendable {
 }
 
 extension EnvironmentValues {
-    // Internal test/snapshot hook: forces `.ultraThinMaterial` fallback during in-process `cacheDisplay` capture
-    // where WindowServer out-of-process `NSGlassEffectView` layers cannot be composited without TCC.
+    /// Internal snapshot hook forcing `.ultraThinMaterial` fallback during in-process `cacheDisplay` capture
+    /// where WindowServer out-of-process `NSGlassEffectView` layers cannot be composited without TCC.
     @Entry var kithPreferMaterialSnapshotFallback: Bool = false
 }
 

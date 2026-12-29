@@ -71,6 +71,7 @@ struct VisualSnapshotCaptureTests {
         childEnv.removeValue(forKey: "LLVM_PROFILE_FILE")
         childEnv["KITH_CAPTURE_UI_SCREENSHOTS_DIR"] = outDir.path
         childEnv["KITH_SCREENSHOT_ROUND"] = roundName
+        childEnv["KITH_UI_LOCALE"] = "zh-Hans"
         proc.environment = childEnv
         try proc.run()
         proc.waitUntilExit()
@@ -79,11 +80,11 @@ struct VisualSnapshotCaptureTests {
         let expectedSpecs: [(String, Int, Int)] = [
             ("01_workbench", 2360, 1520),
             ("02_floating_panel", 760, 920),
-            ("03_menubar_card", 680, 840),
+            ("03_menubar_card", 776, 860),
             ("04_voice_hud", 800, 1040),
             ("05_memory_evolution", 1760, 1440),
             ("06_storage_diagnostics", 1760, 1520),
-            ("07_onboarding", 1080, 1160),
+            ("07_onboarding", 1080, 920),
         ]
 
         for suffix in ["light", "dark"] {

@@ -134,22 +134,42 @@ public struct MenuBarControlCardView: View {
                 footerOutreachAndQuitRow
             }
             .padding(14)
-            .frame(width: 300)
+            .frame(width: 344)
             .kithGlassSurface(palette: palette, role: .popover, cornerRadius: 18)
+            .tint(palette.accent.swiftUIColor)
         }
     }
 
     private var headerRow: some View {
         HStack(spacing: 8) {
+            Image(systemName: "sparkles")
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(palette.accent.swiftUIColor)
             Text(L10n.text(.appName))
                 .font(.headline)
                 .foregroundStyle(palette.primaryText.swiftUIColor)
+                .lineLimit(1)
             Spacer()
-            if !state.activeCharacterName.isEmpty {
-                Text(state.activeCharacterName)
+            let appTitle = L10n.text(.appName)
+            let showsCharacterName = !state.activeCharacterName.isEmpty
+                && state.activeCharacterName.caseInsensitiveCompare(appTitle) != .orderedSame
+            HStack(spacing: 5) {
+                Circle()
+                    .fill(statusDotColor)
+                    .frame(width: 7, height: 7)
+                Text(showsCharacterName ? state.activeCharacterName : L10n.text(state.healthStatus.labelKey))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(palette.secondaryText.swiftUIColor)
+                    .lineLimit(1)
             }
+        }
+    }
+
+    private var statusDotColor: Color {
+        switch state.healthStatus {
+        case .healthy: .green
+        case .degraded: .orange
+        case .offline: .red
         }
     }
 
@@ -160,22 +180,31 @@ public struct MenuBarControlCardView: View {
             HStack(spacing: 8) {
                 Image(systemName: "gauge.with.dots.needle.33percent")
                     .foregroundStyle(palette.accent.swiftUIColor)
+                    .frame(width: 18)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L10n.text(.menuBarDaemonHealth))
                         .font(.callout)
                         .foregroundStyle(palette.primaryText.swiftUIColor)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(healthSummaryText)
                         .font(.caption2)
                         .foregroundStyle(palette.secondaryText.swiftUIColor)
+                        .lineLimit(1)
                 }
-                Spacer()
+                Spacer(minLength: 6)
                 if state.hasUnreadChannelAlert {
                     HStack(spacing: 4) {
-                        Circle().fill(Color.red).frame(width: 7, height: 7)
+                        Circle().fill(Color.red).frame(width: 6, height: 6)
                         Text(L10n.text(.menuBarStatusChannelAlert))
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(Color.red)
+                            .lineLimit(1)
                     }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.red.opacity(palette.isDark ? 0.22 : 0.12), in: Capsule())
+                    .fixedSize()
                 }
             }
             .contentShape(Rectangle())
@@ -193,11 +222,14 @@ public struct MenuBarControlCardView: View {
                     ? .menuBarActionResumeOutreach : .menuBarActionPauseOutreach
                 Label(L10n.text(pauseKey), systemImage: state.isProactiveOutreachPaused ? "bell" : "bell.slash")
                     .font(.caption.weight(.medium))
+                    .lineLimit(1)
             }
             .buttonStyle(.bordered)
             Spacer()
             Button(action: onRequestQuit) {
-                Text(L10n.text(.menuBarActionQuitKith)).font(.caption.weight(.medium))
+                Text(L10n.text(.menuBarActionQuitKith))
+                    .font(.caption.weight(.medium))
+                    .lineLimit(1)
             }
             .buttonStyle(.bordered)
         }
@@ -206,11 +238,27 @@ public struct MenuBarControlCardView: View {
     private func actionButton(icon: String, title: String, badge: String?, action: MenuBarControlAction) -> some View {
         Button { onAction(action) } label: {
             HStack(spacing: 8) {
-                Image(systemName: icon).foregroundStyle(palette.accent.swiftUIColor).frame(width: 18)
-                Text(title).font(.callout).foregroundStyle(palette.primaryText.swiftUIColor)
-                Spacer()
+                Image(systemName: icon)
+                    .foregroundStyle(palette.accent.swiftUIColor)
+                    .frame(width: 18)
+                Text(title)
+                    .font(.callout)
+                    .foregroundStyle(palette.primaryText.swiftUIColor)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 6)
                 if let badge {
-                    Text(badge).font(.caption2.weight(.medium)).foregroundStyle(palette.secondaryText.swiftUIColor)
+                    Text(badge)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(palette.accent.swiftUIColor)
+                        .lineLimit(1)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(
+                            palette.accent.swiftUIColor.opacity(palette.isDark ? 0.22 : 0.12),
+                            in: Capsule(),
+                        )
+                        .fixedSize()
                 }
             }
             .contentShape(Rectangle())

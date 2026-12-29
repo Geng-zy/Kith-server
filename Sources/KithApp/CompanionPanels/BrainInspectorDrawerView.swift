@@ -164,15 +164,24 @@ public struct BrainInspectorDrawerView: View {
                         .foregroundStyle(palette.secondaryText.swiftUIColor)
                 }
 
-                memoryCluesCard
-                modelAndCacheCard
-                budgetCard
-                safetyTierCard
+                LazyVGrid(
+                    columns: [
+                        GridItem(.flexible(), spacing: 10),
+                        GridItem(.flexible(), spacing: 10),
+                    ],
+                    spacing: 10,
+                ) {
+                    memoryCluesCard
+                    modelAndCacheCard
+                    budgetCard
+                    safetyTierCard
+                }
             }
             .padding(.top, 8)
         }
         .font(.callout.weight(.semibold))
         .foregroundStyle(palette.primaryText.swiftUIColor)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -199,6 +208,7 @@ public struct BrainInspectorDrawerView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(10)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 12)
     }
@@ -220,6 +230,7 @@ public struct BrainInspectorDrawerView: View {
             ProgressView(value: snapshot.contextFillRatio)
                 .tint(palette.accent.swiftUIColor)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(10)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 12)
     }
@@ -235,6 +246,7 @@ public struct BrainInspectorDrawerView: View {
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(palette.secondaryText.swiftUIColor)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(10)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 12)
     }
@@ -248,6 +260,7 @@ public struct BrainInspectorDrawerView: View {
                 .font(.caption)
                 .foregroundStyle(palette.secondaryText.swiftUIColor)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(10)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 12)
     }

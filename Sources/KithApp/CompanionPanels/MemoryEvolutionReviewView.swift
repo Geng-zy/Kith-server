@@ -144,7 +144,9 @@ public struct MemoryEvolutionReviewView: View {
                 evolutionTimelineCard
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .tint(palette.accent.swiftUIColor)
     }
 
     private var growthDotBanner: some View {
@@ -161,6 +163,7 @@ public struct MemoryEvolutionReviewView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .kithGlassSurface(palette: palette, role: .floatingCapsule, cornerRadius: 14)
     }
@@ -203,6 +206,7 @@ public struct MemoryEvolutionReviewView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -235,6 +239,7 @@ public struct MemoryEvolutionReviewView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -278,6 +283,7 @@ public struct MemoryEvolutionReviewView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }

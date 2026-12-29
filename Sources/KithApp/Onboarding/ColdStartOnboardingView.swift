@@ -17,10 +17,7 @@ public struct ColdStartOnboardingView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(L10n.text(.onboardingTitle))
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(palette.primaryText.swiftUIColor)
-
+                headerRow
                 restoreBackupBanner
 
                 if let errorKey = viewModel.lastErrorKey {
@@ -36,9 +33,40 @@ public struct ColdStartOnboardingView: View {
                     step2Card
                 }
             }
-            .padding(18)
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(minWidth: 460, minHeight: 460)
+        .frame(minWidth: 460, minHeight: 380)
+        .tint(palette.accent.swiftUIColor)
+    }
+
+    private var headerRow: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                Circle()
+                    .fill(palette.accent.swiftUIColor.opacity(palette.isDark ? 0.28 : 0.16))
+                    .frame(width: 34, height: 34)
+                Image(systemName: "sparkles")
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(palette.accent.swiftUIColor)
+            }
+            Text(L10n.text(.onboardingTitle))
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(palette.primaryText.swiftUIColor)
+            Spacer()
+            let badgeKey: L10nKey = (viewModel.stage == .step2OptionalSetup || viewModel.stage == .completed)
+                ? .onboardingStepBadge2
+                : .onboardingStepBadge1
+            Text(L10n.text(badgeKey))
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(palette.accent.swiftUIColor)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(
+                    palette.accent.swiftUIColor.opacity(palette.isDark ? 0.22 : 0.12),
+                    in: Capsule(),
+                )
+        }
     }
 
     private var restoreBackupBanner: some View {
@@ -61,6 +89,7 @@ public struct ColdStartOnboardingView: View {
             }
             .buttonStyle(.bordered)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .kithGlassSurface(palette: palette, role: .floatingCapsule, cornerRadius: 14)
     }
@@ -78,7 +107,7 @@ public struct ColdStartOnboardingView: View {
                 ),
             ) {
                 ForEach(OnboardingModelProvider.allCases) { provider in
-                    Text(provider.rawValue).tag(provider)
+                    Text(provider.displayName).tag(provider)
                 }
             } label: {
                 Text(L10n.text(.onboardingStep1Provider))
@@ -106,6 +135,7 @@ public struct ColdStartOnboardingView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -148,7 +178,7 @@ public struct ColdStartOnboardingView: View {
                 ),
             ) {
                 ForEach(OnboardingMirrorPreset.allCases) { preset in
-                    Text(preset.rawValue).tag(preset)
+                    Text(L10n.text(preset.titleKey)).tag(preset)
                 }
             } label: {
                 Text(L10n.text(.onboardingStep2MirrorLabel))
@@ -193,6 +223,7 @@ public struct ColdStartOnboardingView: View {
                 .buttonStyle(.borderedProminent)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }

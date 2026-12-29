@@ -171,8 +171,14 @@ public struct VoiceCallHUDView: View {
 
                 if capsule.isOfflineDegraded {
                     Text(L10n.text(.voiceBadgeOfflineDegraded))
-                        .font(.caption2.weight(.medium))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(palette.accent.swiftUIColor)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(
+                            palette.accent.swiftUIColor.opacity(palette.isDark ? 0.22 : 0.12),
+                            in: Capsule(),
+                        )
                 }
 
                 HStack(spacing: 8) {
@@ -198,9 +204,14 @@ public struct VoiceCallHUDView: View {
                         Task { _ = await viewModel.hangup() }
                     } label: {
                         Text(L10n.text(.voiceControlHangup))
-                            .font(.caption)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(Color.red, in: Capsule())
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.plain)
+                    .tint(.red)
                 }
 
                 Picker(
@@ -248,6 +259,7 @@ public struct VoiceCallHUDView: View {
             .padding(14)
             .frame(width: 340)
             .kithGlassSurface(palette: palette, role: .floatingCapsule, cornerRadius: 24, isInteractive: true)
+            .tint(palette.accent.swiftUIColor)
         }
     }
 
@@ -339,19 +351,40 @@ public struct VoiceCallSummaryCardView: View {
                 DisclosureGroup(L10n.text(.voiceSummaryTranscriptDisclosure), isExpanded: $isTranscriptExpanded) {
                     VStack(alignment: .leading, spacing: 6) {
                         ForEach(summary.transcriptLines) { line in
-                            Text(line.text)
-                                .font(.caption)
-                                .foregroundStyle(
-                                    (line.isFromOwner ? palette.primaryText : palette.secondaryText).swiftUIColor,
-                                )
+                            HStack(alignment: .top, spacing: 6) {
+                                Circle()
+                                    .fill(
+                                        line.isFromOwner
+                                            ? palette.secondaryText.swiftUIColor
+                                            : palette.accent.swiftUIColor,
+                                    )
+                                    .frame(width: 6, height: 6)
+                                    .padding(.top, 4)
+                                Text(line.isFromOwner ? L10n.text(.voiceTranscriptSpeakerOwner) : summary.characterName)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(
+                                        line.isFromOwner
+                                            ? palette.primaryText.swiftUIColor
+                                            : palette.accent.swiftUIColor,
+                                    )
+                                Text(line.text)
+                                    .font(.caption)
+                                    .foregroundStyle(palette.primaryText.swiftUIColor)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
-                    .padding(.top, 4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 6)
                 }
-                .font(.caption)
+                .font(.caption.weight(.medium))
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 14)
+        .tint(palette.accent.swiftUIColor)
     }
 }

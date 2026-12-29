@@ -29,7 +29,9 @@ public struct StorageAndDiagnosticsView: View {
                 resourceMonitorCard
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .tint(palette.accent.swiftUIColor)
     }
 
     private var externalSSDOfflineBanner: some View {
@@ -39,7 +41,9 @@ public struct StorageAndDiagnosticsView: View {
             Text(L10n.text(.storageExternalSSDOfflineBanner))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(palette.primaryText.swiftUIColor)
+            Spacer(minLength: 0)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .kithGlassSurface(palette: palette, role: .floatingCapsule, cornerRadius: 14)
     }
@@ -59,6 +63,7 @@ public struct StorageAndDiagnosticsView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -88,6 +93,7 @@ public struct StorageAndDiagnosticsView: View {
                     .foregroundStyle(Color.orange)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -123,6 +129,7 @@ public struct StorageAndDiagnosticsView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -168,6 +175,7 @@ public struct StorageAndDiagnosticsView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }
@@ -199,6 +207,7 @@ public struct StorageAndDiagnosticsView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .kithGlassSurface(palette: palette, role: .card, cornerRadius: 16)
     }

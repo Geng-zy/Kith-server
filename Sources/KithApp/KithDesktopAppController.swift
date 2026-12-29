@@ -4,6 +4,7 @@ import Foundation
 import KithContracts
 import KithCore
 import Observation
+import SwiftUI
 
 /// Primary navigation sections of the native macOS desktop workbench.
 public enum DesktopNavigationSection: String, CaseIterable, Sendable, Equatable, Identifiable {
@@ -18,6 +19,14 @@ public enum DesktopNavigationSection: String, CaseIterable, Sendable, Equatable,
         case .workbench: .navWorkbench
         case .memoryAndEvolution: .navMemory
         case .storageAndDiagnostics: .navStorage
+        }
+    }
+
+    public var iconName: String {
+        switch self {
+        case .workbench: "bubble.left.and.bubble.right.fill"
+        case .memoryAndEvolution: "sparkles.rectangle.stack.fill"
+        case .storageAndDiagnostics: "externaldrive.badge.checkmark"
         }
     }
 }
@@ -74,6 +83,32 @@ public final class KithDesktopAppController {
         self.storageViewModel = storageViewModel
         self.onboardingViewModel = onboardingViewModel
         self.latestBrainSnapshot = latestBrainSnapshot
+        wireFloatingQuickPanelContent()
+    }
+
+    private func wireFloatingQuickPanelContent() {
+        floatingPanelController.setContent { [weak self] in
+            if let self {
+                let palette = themeStore.resolvedPalette
+                let previews = conversationViewModel.messages.suffix(2).map {
+                    FloatingQuickMessagePreview(id: $0.id, isFromOwner: $0.isFromOwner, text: $0.text)
+                }
+                ZStack {
+                    KithAmbientMeshBackground(palette: palette)
+                        .ignoresSafeArea()
+                    FloatingQuickPanelView(
+                        characterName: sidebarViewModel.selectedCharacter?.displayName ?? L10n.text(.appName),
+                        recentMessages: previews,
+                        controller: floatingPanelController,
+                        palette: palette,
+                        onSendDraft: { draft in
+                            self.conversationViewModel.draftText = draft
+                        },
+                    )
+                    .padding(12)
+                }
+            }
+        }
     }
 
     public var menuBarState: MenuBarControlState {
