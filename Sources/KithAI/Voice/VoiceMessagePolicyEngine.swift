@@ -222,6 +222,12 @@ public enum OutboundVoiceTargetFormat: String, Sendable, Equatable {
 /// Controlled outbound voice transcoder enforcing `PathGuard`, `ManagedFFmpeg` protocol whitelist,
 /// `ProcessGroupRunner` `-pgid` timeout reaping, and `0600` cache file permissions.
 public enum VoiceOutboundTranscoder: Sendable {
+    /// Returns the `KithPaths.cacheDir`-relative path for an outbound cached voice attachment,
+    /// matching `ChannelMediaNormalizer` and channel adapter media loaders.
+    public static func cacheRelativePath(forFileName fileName: String) -> String {
+        "voice-outbound/\(fileName)"
+    }
+
     public static func buildTranscodeArguments(
         inputWAVURL: URL,
         outputURL: URL,
@@ -307,7 +313,7 @@ public enum VoiceOutboundTranscoder: Sendable {
         let inspected = try VoiceAudioContainerInspector.inspect(encodedData)
         return ChannelAttachment(
             kind: .voice,
-            relativePath: "cache/voice-outbound/\(outputName)",
+            relativePath: cacheRelativePath(forFileName: outputName),
             mimeType: targetFormat.mimeType,
             fileName: outputName,
             byteSize: Int64(encodedData.count),
