@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 6 / Step 30a 完成（.xcstrings 中英地基、4 套浅/深预设、自由调色板与 WCAG 2.1 自动纠偏通过），待推进 Step 30b`
+- **当前阶段**：`Phase 6 / Step 30 全部完成（.xcstrings + 4 预设 + WCAG 2.1 + Liquid Glass 双轨材质 + KithApp 静态守卫通过），待推进 Step 31a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

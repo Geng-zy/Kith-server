@@ -182,3 +182,18 @@ flowchart LR
 - **7-Phase Real-Time Call State Machine & Top-Layer Daemon Voice Bridge (`VoiceCallSessionActor`, `DaemonPhase5VoiceBridge`)**:
   - `VoiceCallSessionActor` orchestrates `.idle` → `.connecting` → `.listening` ↔ `.thinking` ↔ `.speaking` (with `.muted`) → `.ended`, pushing immutable `VoiceCallCapsuleSnapshot` updates, seamlessly degrading to `DualLocalAuxiliaryBrain` on cloud outages (one-time gentle notice + auto-recovery), rolling back phases cleanly on errors, and emitting idempotent `VoiceCallSummaryCard`s on hangup.
   - `KithDaemon/Phase5VoiceBridge` (`DaemonPhase5VoiceBridge`) unites `KithCore`, `KithContracts`, `KithMemory`, `KithAI`, and `KithChannels` at the DAG top layer with zero reverse dependencies: wires `VoicePrefetcher` for strict zero-external-network call memory prefetch (`blockedRemoteProviders == true`) and non-blocking post-turn memory queueing, executes capability-checked IM voice delivery with pre-send container inspection and graceful text fallback, and exposes the versioned `WebRTCAudioTrackSignal` hook (linking `.hangup` to active call teardown).
+
+---
+
+## 9. Native Liquid Glass Desktop Design System & Static Guards (`KithApp`)
+
+- **Dual-Track Material & Accessibility Resolution (`KithGlassRenderResolver`, `KithGlassSurfaceModifier`)**:
+  - Decouples rendering policy into pure `Sendable` decisions (`KithGlassSurfaceRole`, `KithGlassMaterialMode`, `KithAmbientBackdropMode`, `KithGlassSurfaceSpec`) for 100% headless unit testing.
+  - Applies native macOS 26+ `.glassEffect(.regular.tint(...).interactive(...), in:)` and `GlassEffectContainer` (`KithGlassGroupContainer`) while smoothly falling back to `.ultraThinMaterial` + tinted edge highlights on macOS 15; forces opaque anti-bleed surfaces when `accessibilityReduceTransparency` is active or when a `.sidebar` renders in full-screen/split-view.
+  - Renders 3×3 `MeshGradient` ambient backdrops (`KithAmbientMeshBackground`) that degrade deterministically to static `LinearGradient` under Reduce Motion and solid `surfaceBackground` under Reduce Transparency.
+- **Zero-Restart Theme State & WCAG 2.1 Enforcement (`ThemeStore`, `ThemeConfiguration`, `WCAGContrastResolver`)**:
+  - `@Observable @MainActor ThemeStore` exposes live preset, appearance, and per-character accent updates plus atomic schema-validated JSON import/export (`ThemeJSONCodec`) that never mutates active state on malformed input.
+  - All 4 curated Light/Dark presets (`auroraMist`, `sakuraAmber`, `mintBreeze`, `midnightVelvet`) natively satisfy WCAG AA, and custom palettes run through minimal-shift HSL `WCAGContrastResolver` auto-correction (`>= 4.5:1` body text, `>= 3.0:1` large text/icons).
+- **`.xcstrings` Single Source of Truth & `ci_guard.sh` Enforcement**:
+  - All user-visible copy resolves through strongly typed `L10nKey` / `L10n` backed by `Sources/KithApp/Resources/Localizable.xcstrings` (`zh-Hans` + `en` 100% key parity verified against compiled `Bundle.module` `.strings` tables).
+  - `scripts/ci_guard.sh` enforces both `KithApp` source-level import isolation (forbidding `KithMemory`, `KithAI`, `KithChannels`, `KithDaemon`, `GRDB`, and `MLX*`) and zero bare string literals in SwiftUI display APIs.

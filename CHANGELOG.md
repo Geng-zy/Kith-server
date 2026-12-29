@@ -143,6 +143,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Configured `KithApp` `.process("Resources")` and added `KithAppTests` in `Package.swift` while preserving strict `KithApp` DAG isolation (`KithContracts` + `KithCore` only).
   - Added `Sources/KithApp/Resources/Localizable.xcstrings` (`zh-Hans` + `en` 100% key parity) and strongly typed `L10nKey` / `L10n` backed by `Bundle.module`.
   - Added `SRGBColor`, `WCAGContrastResolver` (standard sRGB `0.04045` linearization, alpha-over compositing, minimal-shift lightness/opacity auto-correction guaranteeing `>= 4.5:1` / `>= 3.0:1`), 4 curated Light/Dark presets (`auroraMist`, `sakuraAmber`, `mintBreeze`, `midnightVelvet`), `ThemeConfiguration`, `ResolvedThemePalette`, and bounded schema-validated `ThemeJSONCodec`.
+- **Phase 6 (Step 30b, Step 30 Complete) — Dual-Track Liquid Glass Surfaces, `ThemeStore` & `KithApp` Static Guards**:
+  - Added `KithGlassSurface.swift`: pure `Sendable` `KithGlassRenderResolver` (`KithGlassSurfaceRole`, `KithGlassMaterialMode`, `KithAmbientBackdropMode`, `KithGlassSurfaceSpec`) and thin SwiftUI components (`KithGlassSurfaceModifier` / `.kithGlassSurface`, `KithGlassGroupContainer`, `KithAmbientMeshBackground`) applying native macOS 26+ `.glassEffect` / `GlassEffectContainer`, macOS 15 `.ultraThinMaterial` fallback, full-screen sidebar anti-bleed opaque backing, and Reduce Motion / Reduce Transparency degradation.
+  - Added `@Observable @MainActor ThemeStore` with zero-restart preset/appearance/character-accent hot updates, atomic validated JSON import/export, and `EnvironmentValues` integration.
+  - Hardened `scripts/ci_guard.sh` with `KithApp` source-level forbidden-import checks (`KithMemory`/`KithAI`/`KithChannels`/`KithDaemon`/`GRDB`/`MLX*`) and a zero-hardcoded UI display string guard.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
