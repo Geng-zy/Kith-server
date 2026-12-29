@@ -291,11 +291,16 @@ public struct VoiceCallSummaryCardView: View {
     private let summary: DesktopVoiceCallSummaryCard
     private let palette: ResolvedThemePalette
 
-    @State private var isTranscriptExpanded = false
+    @State private var isTranscriptExpanded: Bool
 
-    public init(summary: DesktopVoiceCallSummaryCard, palette: ResolvedThemePalette) {
+    public init(
+        summary: DesktopVoiceCallSummaryCard,
+        palette: ResolvedThemePalette,
+        isTranscriptInitiallyExpanded: Bool = false,
+    ) {
         self.summary = summary
         self.palette = palette
+        _isTranscriptExpanded = State(initialValue: isTranscriptInitiallyExpanded)
     }
 
     public var body: some View {

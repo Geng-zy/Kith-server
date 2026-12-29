@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 6 / Step 34a 完成（60 秒 2 步冷启动向导、KithDesktopRootView 全量装配与 KithAppEntry 实装通过），待推进 Step 34b 2 轮实机深浅色视觉截图审阅闭环`
+- **当前阶段**：`Phase 6 / Step 34b 第 1 轮真机浅/深色 7 视图截图已生成（本地 ui-screenshots/round1/），待设计师视角视觉审阅与第 2 轮精修`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

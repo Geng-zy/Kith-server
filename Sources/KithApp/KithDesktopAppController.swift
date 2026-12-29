@@ -43,6 +43,7 @@ public final class KithDesktopAppController {
     public var latestBrainSnapshot: BrainInspectorSnapshot
     public var isOnboardingSheetPresented = false
     public var isFullScreenOrSplit = false
+    public var isBrainInspectorInitiallyExpanded = false
     public var isVoiceCallHUDVisible = false
     public var isIncognitoEnabled = false
     public var isProactiveOutreachPaused = false
@@ -159,7 +160,14 @@ public final class KithDesktopAppController {
                 channelKind: .desktop,
                 channelEntityID: "desktop:dm:char-kith",
                 isFromOwner: false,
-                text: "Nice pick! Remember your energy equation $E = mc^2$ before noon.",
+                text: """
+                Nice pick! Remember your energy equation $E = mc^2$ before noon:
+                ```swift
+                func brewMorningLatte(cups: Int) -> String {
+                    return "Ready: \\(cups) warm oat lattes"
+                }
+                ```
+                """,
                 timestamp: now.addingTimeInterval(15),
                 estimatedCostUSD: 0.0006,
             ),

@@ -7,6 +7,8 @@ import SwiftUI
 public struct KithDesktopRootView: View {
     private let controller: KithDesktopAppController
 
+    @Environment(\.kithPreferMaterialSnapshotFallback) private var preferMaterialFallback
+
     public init(controller: KithDesktopAppController) {
         self.controller = controller
     }
@@ -17,10 +19,21 @@ public struct KithDesktopRootView: View {
             KithAmbientMeshBackground(palette: palette)
                 .ignoresSafeArea()
 
-            NavigationSplitView {
-                sidebarView(palette: palette)
-            } detail: {
-                detailView(palette: palette)
+            if preferMaterialFallback {
+                HStack(spacing: 0) {
+                    sidebarView(palette: palette)
+                        .frame(width: 240)
+                        .frame(maxHeight: .infinity)
+                    Divider()
+                    detailView(palette: palette)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else {
+                NavigationSplitView {
+                    sidebarView(palette: palette)
+                } detail: {
+                    detailView(palette: palette)
+                }
             }
 
             if controller.isVoiceCallHUDVisible {
@@ -150,9 +163,13 @@ public struct KithDesktopRootView: View {
                         Task { _ = await controller.screenCaptureController.captureOnce(trigger: .manualButton) }
                     },
                 )
-                BrainInspectorDrawerView(snapshot: controller.latestBrainSnapshot, palette: palette)
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 12)
+                BrainInspectorDrawerView(
+                    snapshot: controller.latestBrainSnapshot,
+                    palette: palette,
+                    isInitiallyExpanded: controller.isBrainInspectorInitiallyExpanded,
+                )
+                .padding(.horizontal, 12)
+                .padding(.bottom, 12)
             }
         case .memoryAndEvolution:
             MemoryEvolutionReviewView(viewModel: controller.memoryReviewViewModel, palette: palette)

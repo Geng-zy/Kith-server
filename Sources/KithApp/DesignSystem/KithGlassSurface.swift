@@ -123,6 +123,12 @@ public enum KithGlassRenderResolver: Sendable {
     }
 }
 
+extension EnvironmentValues {
+    // Internal test/snapshot hook: forces `.ultraThinMaterial` fallback during in-process `cacheDisplay` capture
+    // where WindowServer out-of-process `NSGlassEffectView` layers cannot be composited without TCC.
+    @Entry var kithPreferMaterialSnapshotFallback: Bool = false
+}
+
 /// Unified SwiftUI surface modifier rendering native macOS 26 Liquid Glass with macOS 15 `.ultraThinMaterial` fallback.
 public struct KithGlassSurfaceModifier: ViewModifier {
     private let palette: ResolvedThemePalette
@@ -132,6 +138,7 @@ public struct KithGlassSurfaceModifier: ViewModifier {
     private let isInteractive: Bool
 
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.kithPreferMaterialSnapshotFallback) private var preferMaterialFallback
 
     public init(
         palette: ResolvedThemePalette,
@@ -155,6 +162,7 @@ public struct KithGlassSurfaceModifier: ViewModifier {
             isFullScreenOrSplit: isFullScreenOrSplit,
             reduceTransparency: reduceTransparency,
             isInteractive: isInteractive,
+            supportsLiquidGlass: KithGlassRenderResolver.runtimeSupportsLiquidGlass && !preferMaterialFallback,
         )
         let shape = RoundedRectangle(cornerRadius: spec.cornerRadius, style: .continuous)
 

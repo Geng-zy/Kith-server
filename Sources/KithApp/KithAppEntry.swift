@@ -1,11 +1,25 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
+import Foundation
 import KithContracts
 import KithCore
 import SwiftUI
 
-/// Native macOS Liquid Glass desktop application entry point (strictly isolated from daemon business layers).
+/// Process bootstrap allowing real-window visual snapshot export when explicitly requested via env var.
 @main
+public enum KithAppBootstrap {
+    @MainActor
+    public static func main() {
+        let env = ProcessInfo.processInfo.environment
+        if let outDir = env["KITH_CAPTURE_UI_SCREENSHOTS_DIR"], !outDir.isEmpty {
+            let round = env["KITH_SCREENSHOT_ROUND"] ?? "round1"
+            KithVisualSnapshotExporter.runAndExit(outputDirectory: outDir, roundName: round)
+        }
+        KithAppEntry.main()
+    }
+}
+
+/// Native macOS Liquid Glass desktop application entry point (strictly isolated from daemon business layers).
 public struct KithAppEntry: App {
     public static let mainWindowID = "main-workbench"
 
