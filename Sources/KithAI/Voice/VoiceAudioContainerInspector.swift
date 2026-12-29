@@ -40,6 +40,12 @@ public enum VoiceAudioContainerInspector: Sendable {
     private static let mpeg2SampleRates = [22050, 24000, 16000]
     private static let mpeg25SampleRates = [11025, 12000, 8000]
 
+    /// Reads raw bytes from `url` and validates container headers, non-silence, and duration.
+    public static func inspectFile(at url: URL) throws -> InspectedAudioContainer {
+        let data = try Data(contentsOf: url)
+        return try inspect(data)
+    }
+
     /// Inspects raw audio bytes, rejecting empty payloads, disguised HTTP 200 HTML, and all-zero silent WAVs.
     public static func inspect(_ data: Data, contentType: String? = nil) throws -> InspectedAudioContainer {
         guard !data.isEmpty else {
