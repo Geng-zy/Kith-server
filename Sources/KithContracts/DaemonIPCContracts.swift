@@ -58,6 +58,8 @@ public enum DaemonRequestPayload: Sendable, Equatable, Codable {
     case ping
     case getStatus
     case hardwareSnapshot
+    case getActiveLeases
+    case applyRuntimeConfig(RuntimeConfigPatch)
     case reclaimModels(reason: String)
     case sendMessage(channelID: ChannelEntityID, text: String, attachmentRelativePaths: [String])
     case sendWebRTCSignal(WebRTCAudioTrackSignal)
@@ -69,6 +71,8 @@ public enum DaemonRequestPayload: Sendable, Equatable, Codable {
         case .ping: "ping"
         case .getStatus: "status"
         case .hardwareSnapshot: "hardwareSnapshot"
+        case .getActiveLeases: "getActiveLeases"
+        case .applyRuntimeConfig: "applyRuntimeConfig"
         case .reclaimModels: "reclaimModels"
         case .sendMessage: "sendMessage"
         case .sendWebRTCSignal: "sendWebRTCSignal"
@@ -166,6 +170,8 @@ public enum DaemonResponsePayload: Sendable, Equatable, Codable {
     case pong(timestamp: Date, pid: Int32 = 0)
     case status(DaemonStatusSnapshot)
     case hardwareSnapshot(DaemonHardwareSnapshotPayload)
+    case activeLeases(ActiveLeaseSummary)
+    case runtimeConfigApplied(RuntimeConfigAppliedSnapshot)
     case reclaimResult(DaemonReclaimModelsPayload)
     case delivery(DeliveryOutcome)
     case acknowledged
@@ -197,6 +203,7 @@ public enum DaemonServerEvent: Sendable, Equatable, Codable {
     case channelEvent(ChannelEvent)
     case taskProgress(BackgroundTaskProgress)
     case storageAndMemoryChanged(memoryTier: HardwareMemoryTier, volumeStatus: ExternalVolumeStatus)
+    case runtimeConfigUpdated(RuntimeConfigAppliedSnapshot)
     case webRTCSignal(WebRTCAudioTrackSignal)
     case daemonShuttingDown(pid: Int32, reason: String)
 }
