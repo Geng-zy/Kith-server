@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 0–5（Step 0 – Step 29）已全部完成并合入 main；准备起草 Phase 6（Step 30 – Step 34）Liquid Glass 原生桌面端规格书`
+- **当前阶段**：`Phase 6 细化技术规格书（docs/specs/06-desktop-liquid-glass.md）已起草，待审阅确认后启动 Step 30a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
