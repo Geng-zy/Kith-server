@@ -246,6 +246,66 @@ struct DesktopControlRPCTests {
         await clientB.disconnect()
         await runtime.stop(reason: "test_done")
     }
+
+    @Test
+    func `Onboarding Step 1 three-state secret patch applies live over local UDS with zero restart`() async throws {
+        let shortID = String(UUID().uuidString.prefix(8))
+        let rootDir = URL(fileURLWithPath: "/tmp/kith-onb-\(shortID)", isDirectory: true)
+        try FileManager.default.createDirectory(at: rootDir, withIntermediateDirectories: true)
+        defer {
+            do { try FileManager.default.removeItem(at: rootDir) } catch { /* best-effort cleanup */ }
+        }
+
+        let config = KithDaemonConfiguration(
+            paths: KithPaths(rootURL: rootDir),
+            socketURL: rootDir.appendingPathComponent("d.sock"),
+            pidFileURL: rootDir.appendingPathComponent("d.pid"),
+            enableUnattendedKeepalive: false,
+        )
+        let runtime = KithDaemonRuntime(
+            configuration: config,
+            memoryProbe: FixedMemoryProbe(bytes: 32 * 1024 * 1024 * 1024),
+            sleepBackend: NoopSleepBackend(),
+            emitToOSLog: false,
+        )
+        try await runtime.start()
+
+        let client = LocalUDSClient(socketURL: config.socketURL)
+        try client.connect()
+
+        let syntheticKey = ["onb", "key", "demo", "7744"].joined(separator: "_")
+        let patch = RuntimeConfigPatch(
+            expectedRevision: 0,
+            providerCredentialPatch: ProviderCredentialPatch(
+                providerID: "deepseek",
+                endpointURL: "https://api.deepseek.example/v1",
+                endpointDidChange: true,
+                secretPatch: .replace(syntheticKey),
+            ),
+        )
+        let response = try await client.send(DaemonRequest(id: "onb-1", payload: .applyRuntimeConfig(patch)))
+        guard case let .ok(.runtimeConfigApplied(snapshot)) = response.result else {
+            Issue.record("Expected runtimeConfigApplied for onboarding patch, got \(response.result)")
+            await client.disconnect()
+            await runtime.stop(reason: "test_failed")
+            return
+        }
+        #expect(snapshot.revision == 1)
+        #expect(!snapshot.requiredRestart)
+        #expect(snapshot.changedFields == ["providerCredentialPatch"])
+
+        // Confirm daemon stayed alive without restart on same socket
+        let ping = try await client.send(DaemonRequest(id: "onb-ping", payload: .ping))
+        guard case .ok(.pong) = ping.result else {
+            Issue.record("Expected pong confirming zero-restart daemon uptime")
+            await client.disconnect()
+            await runtime.stop(reason: "test_failed")
+            return
+        }
+
+        await client.disconnect()
+        await runtime.stop(reason: "test_done")
+    }
 }
 
 private actor HotConfigReentrancyGate {

@@ -177,6 +177,32 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case storageCredentialsIssueDetected = "storage.credentials.issue_detected"
     case storageCredentialsResetAction = "storage.credentials.reset_action"
     case storageCredentialsResetDone = "storage.credentials.reset_done"
+
+    // 60-second 2-step cold-start onboarding
+    case onboardingTitle = "onboarding.title"
+    case onboardingRestoreTitle = "onboarding.restore.title"
+    case onboardingRestoreSubtitle = "onboarding.restore.subtitle"
+    case onboardingRestoreAction = "onboarding.restore.action"
+    case onboardingStep1Title = "onboarding.step1.title"
+    case onboardingStep1Provider = "onboarding.step1.provider"
+    case onboardingStep1APIKeyPlaceholder = "onboarding.step1.api_key_placeholder"
+    case onboardingStep1EndpointPlaceholder = "onboarding.step1.endpoint_placeholder"
+    case onboardingStep1UnlockAction = "onboarding.step1.unlock_action"
+    case onboardingStep1APIKeyRequired = "onboarding.step1.api_key_required"
+    case onboardingStep2Title = "onboarding.step2.title"
+    case onboardingStep2BotIDPlaceholder = "onboarding.step2.bot_id_placeholder"
+    case onboardingStep2OwnerIDPlaceholder = "onboarding.step2.owner_id_placeholder"
+    case onboardingBotEqualsOwnerError = "onboarding.step2.bot_equals_owner"
+    case onboardingStep2ExistingIMReady = "onboarding.step2.existing_im_ready"
+    case onboardingStep2BindIMAction = "onboarding.step2.bind_im_action"
+    case onboardingStep2MirrorLabel = "onboarding.step2.mirror_label"
+    case onboardingStep2TCCTitle = "onboarding.step2.tcc_title"
+    case onboardingStep2TCCMic = "onboarding.step2.tcc_mic"
+    case onboardingStep2TCCScreen = "onboarding.step2.tcc_screen"
+    case onboardingStep2TCCRequest = "onboarding.step2.tcc_request"
+    case onboardingStep2TCCGranted = "onboarding.step2.tcc_granted"
+    case onboardingStep2TCCDenied = "onboarding.step2.tcc_denied"
+    case onboardingStep2SkipFinish = "onboarding.step2.skip_finish"
 }
 
 /// Centralized localization lookup bound strictly to `KithApp`'s `Bundle.module`.
