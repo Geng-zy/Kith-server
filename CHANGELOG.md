@@ -150,6 +150,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 6 (Step 31a) — Active-Lease & Zero-Restart Hot-Config UDS Contracts + Non-Activating Floating Quick Panel**:
   - Added `DesktopControlContracts.swift` (`ActiveLeaseSummary`, explicit three-state `SecretPatchState`, `ProviderCredentialPatch` blocking endpoint switch with `.unchanged`, `RuntimeConfigPatch`, `RuntimeConfigAppliedSnapshot`) and wired `.getActiveLeases`, `.applyRuntimeConfig`, and `.runtimeConfigUpdated` across `DaemonIPCContracts.swift` and `KithDaemonRuntime.swift` (`requiredRestart == false`, optimistic revision checking).
   - Added `FloatingQuickPanelController.swift`: headless-testable `FloatingPanelState` / `FloatingPanelStateMachine` (auto-hide on unpinned resign-key, stay open when pinned, draft preservation), `KithFirstMouseHostingView` (`acceptsFirstMouse == true`), and lazy `.nonactivatingPanel` `NSPanel` decoupled from `AppActivationCoordinator` `.accessory`/`.regular` state.
+- **Phase 6 (Step 31b, Step 31 Complete) — Hot-Config Reentrancy Fix, 6-Item Menu Bar Card & Graceful Exit Coordinator**:
+  - Fixed actor cross-`await` reentrancy in `KithDaemonRuntime.handleApplyRuntimeConfig` with an `isApplyingRuntimeConfig` single-flight guard (`defer` release) rejecting concurrent same-revision patches with `error.config.revision_conflict`, verified via deterministic async-gate UDS regression test.
+  - Added `GracefulExitCoordinator` & `GracefulExitConfirmationView` (single-flight active-lease check before quit/restart with wait/abort/cancel choices and double-click protection).
+  - Added `MenuBarControlCardView`, `MenuBarControlState`, and strictly 6-action `MenuBarControlAction` backed by 22 new `zh-Hans`/`en` keys in `Localizable.xcstrings` and `L10n.swift`.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

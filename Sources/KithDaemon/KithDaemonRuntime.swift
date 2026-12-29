@@ -45,6 +45,7 @@ public actor KithDaemonRuntime {
     private let onRuntimeConfigApplied: (@Sendable (RuntimeConfigPatch, RuntimeConfigAppliedSnapshot) async throws
         -> Void)?
     private var configRevision: UInt64 = 0
+    private var isApplyingRuntimeConfig = false
     private var startedAt: Date?
     private var isRunning = false
     private var isStopped = false
@@ -299,30 +300,38 @@ public actor KithDaemonRuntime {
     }
 
     private func handleApplyRuntimeConfig(requestID: String, patch: RuntimeConfigPatch) async -> DaemonResponse {
+        guard !isApplyingRuntimeConfig else {
+            return errorResponse(
+                requestID: requestID,
+                code: .invalidContractFormat,
+                summaryKey: "error.config.revision_conflict",
+                detail: "Another runtime config update is already in progress.",
+                isRetryable: true,
+            )
+        }
+        isApplyingRuntimeConfig = true
+        defer { isApplyingRuntimeConfig = false }
+
         do {
             try patch.validate()
         } catch let domainError as KithDomainError {
             return DaemonResponse(requestID: requestID, result: .error(domainError))
         } catch {
-            return DaemonResponse(
+            return errorResponse(
                 requestID: requestID,
-                result: .error(KithDomainError(
-                    code: .invalidContractFormat,
-                    userFacingSummaryKey: "error.config.invalid_patch",
-                    diagnosticDetail: "Runtime config patch validation failed: \(error)",
-                )),
+                code: .invalidContractFormat,
+                summaryKey: "error.config.invalid_patch",
+                detail: "Runtime config patch validation failed: \(error)",
             )
         }
 
         guard patch.expectedRevision == configRevision else {
-            return DaemonResponse(
+            return errorResponse(
                 requestID: requestID,
-                result: .error(KithDomainError(
-                    code: .invalidContractFormat,
-                    userFacingSummaryKey: "error.config.revision_conflict",
-                    diagnosticDetail: "Expected config revision \(patch.expectedRevision) != current \(configRevision).",
-                    isRetryable: true,
-                )),
+                code: .invalidContractFormat,
+                summaryKey: "error.config.revision_conflict",
+                detail: "Expected config revision \(patch.expectedRevision) != current \(configRevision).",
+                isRetryable: true,
             )
         }
 
@@ -340,21 +349,17 @@ public actor KithDaemonRuntime {
             } catch let domainError as KithDomainError {
                 return DaemonResponse(requestID: requestID, result: .error(domainError))
             } catch {
-                return DaemonResponse(
+                return errorResponse(
                     requestID: requestID,
-                    result: .error(KithDomainError(
-                        code: .storagePersistenceFailure,
-                        userFacingSummaryKey: "error.config.apply_failed",
-                        diagnosticDetail: "Failed to apply runtime config patch: \(error)",
-                        isRetryable: true,
-                    )),
+                    code: .storagePersistenceFailure,
+                    summaryKey: "error.config.apply_failed",
+                    detail: "Failed to apply runtime config patch: \(error)",
+                    isRetryable: true,
                 )
             }
         }
 
-        if let tierOverride = patch.memoryTierOverride {
-            _ = await memoryGovernor.setManualOverride(tierOverride)
-        }
+        if let tierOverride = patch.memoryTierOverride { _ = await memoryGovernor.setManualOverride(tierOverride) }
         configRevision = nextRevision
         if isRunning {
             do {
@@ -364,6 +369,24 @@ public actor KithDaemonRuntime {
             }
         }
         return DaemonResponse(requestID: requestID, result: .ok(.runtimeConfigApplied(snapshot)))
+    }
+
+    private func errorResponse(
+        requestID: String,
+        code: KithErrorCode,
+        summaryKey: String,
+        detail: String,
+        isRetryable: Bool = false,
+    ) -> DaemonResponse {
+        DaemonResponse(
+            requestID: requestID,
+            result: .error(KithDomainError(
+                code: code,
+                userFacingSummaryKey: summaryKey,
+                diagnosticDetail: detail,
+                isRetryable: isRetryable,
+            )),
+        )
     }
 
     private func logBestEffort(

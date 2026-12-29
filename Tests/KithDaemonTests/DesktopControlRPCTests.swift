@@ -173,4 +173,126 @@ struct DesktopControlRPCTests {
         await client.disconnect()
         await runtime.stop(reason: "test_done")
     }
+
+    @Test
+    func `KithDaemonRuntime rejects concurrent same-revision applyRuntimeConfig during async suspension`() async throws {
+        let shortID = String(UUID().uuidString.prefix(8))
+        let rootDir = URL(fileURLWithPath: "/tmp/kith-reent-\(shortID)", isDirectory: true)
+        try FileManager.default.createDirectory(at: rootDir, withIntermediateDirectories: true)
+        defer {
+            do {
+                try FileManager.default.removeItem(at: rootDir)
+            } catch {
+                // Best-effort temp cleanup.
+            }
+        }
+
+        let gate = HotConfigReentrancyGate()
+        let config = KithDaemonConfiguration(
+            paths: KithPaths(rootURL: rootDir),
+            socketURL: rootDir.appendingPathComponent("d.sock"),
+            pidFileURL: rootDir.appendingPathComponent("d.pid"),
+            enableUnattendedKeepalive: false,
+        )
+        let runtime = KithDaemonRuntime(
+            configuration: config,
+            memoryProbe: FixedMemoryProbe(bytes: 32 * 1024 * 1024 * 1024),
+            sleepBackend: NoopSleepBackend(),
+            emitToOSLog: false,
+            onRuntimeConfigApplied: { _, _ in
+                await gate.enterAndWaitForRelease()
+            },
+        )
+
+        try await runtime.start()
+        let clientA = LocalUDSClient(socketURL: config.socketURL)
+        let clientB = LocalUDSClient(socketURL: config.socketURL)
+        try clientA.connect()
+        try clientB.connect()
+
+        let patchA = RuntimeConfigPatch(expectedRevision: 0, quietHoursEnabled: true)
+        let patchB = RuntimeConfigPatch(expectedRevision: 0, quietHoursEnabled: false)
+
+        async let firstCall = clientA.send(DaemonRequest(id: "reent-1", payload: .applyRuntimeConfig(patchA)))
+        await gate.waitUntilFirstEntered()
+
+        // While firstCall is suspended inside onRuntimeConfigApplied, fire second concurrent request
+        let secondResp = try await clientB.send(DaemonRequest(id: "reent-2", payload: .applyRuntimeConfig(patchB)))
+        guard case let .error(conflictError) = secondResp.result else {
+            Issue.record("Expected revision_conflict error for concurrent applyRuntimeConfig, got \(secondResp.result)")
+            await gate.releaseFirst()
+            _ = try await firstCall
+            await clientA.disconnect()
+            await clientB.disconnect()
+            await runtime.stop(reason: "test_failed")
+            return
+        }
+        #expect(conflictError.code == .invalidContractFormat)
+        #expect(conflictError.userFacingSummaryKey == "error.config.revision_conflict")
+
+        await gate.releaseFirst()
+        let firstResp = try await firstCall
+        guard case let .ok(.runtimeConfigApplied(snapshot)) = firstResp.result else {
+            Issue.record("Expected first applyRuntimeConfig to succeed, got \(firstResp.result)")
+            await clientA.disconnect()
+            await clientB.disconnect()
+            await runtime.stop(reason: "test_failed")
+            return
+        }
+        #expect(snapshot.revision == 1)
+        #expect(await gate.invocationCount() == 1)
+
+        await clientA.disconnect()
+        await clientB.disconnect()
+        await runtime.stop(reason: "test_done")
+    }
+}
+
+private actor HotConfigReentrancyGate {
+    private var invocations = 0
+    private var entered = false
+    private var enteredWaiter: CheckedContinuation<Void, Never>?
+    private var releaseWaiter: CheckedContinuation<Void, Never>?
+    private var released = false
+
+    func enterAndWaitForRelease() async {
+        invocations += 1
+        entered = true
+        if let waiter = enteredWaiter {
+            enteredWaiter = nil
+            waiter.resume()
+        }
+        if !released {
+            await withCheckedContinuation { continuation in
+                if released {
+                    continuation.resume()
+                } else {
+                    releaseWaiter = continuation
+                }
+            }
+        }
+    }
+
+    func waitUntilFirstEntered() async {
+        if entered { return }
+        await withCheckedContinuation { continuation in
+            if entered {
+                continuation.resume()
+            } else {
+                enteredWaiter = continuation
+            }
+        }
+    }
+
+    func releaseFirst() {
+        released = true
+        if let waiter = releaseWaiter {
+            releaseWaiter = nil
+            waiter.resume()
+        }
+    }
+
+    func invocationCount() -> Int {
+        invocations
+    }
 }
