@@ -106,6 +106,9 @@ let package = Package(
                 "KithContracts",
                 "KithCore",
             ],
+            resources: [
+                .process("Resources"),
+            ],
         ),
 
         // Stratified Test Targets
@@ -138,6 +141,14 @@ let package = Package(
         .testTarget(
             name: "KithDaemonTests",
             dependencies: ["KithDaemon"],
+        ),
+        .testTarget(
+            name: "KithAppTests",
+            dependencies: [
+                "KithApp",
+                "KithContracts",
+                "KithCore",
+            ],
         ),
     ],
     swiftLanguageModes: [.v6],

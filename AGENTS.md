@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 6 细化技术规格书（docs/specs/06-desktop-liquid-glass.md）已起草，待审阅确认后启动 Step 30a`
+- **当前阶段**：`Phase 6 / Step 30a 完成（.xcstrings 中英地基、4 套浅/深预设、自由调色板与 WCAG 2.1 自动纠偏通过），待推进 Step 30b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

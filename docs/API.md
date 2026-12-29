@@ -166,6 +166,12 @@ Key retrieval entrypoints in `KithMemory`:
 - `ChannelCharacterRouter`, `GroupAccessPolicy` & `ChannelHealthAlertMonitor` (`KithChannels/Governance`): strict 1:1 `(platform, accountID) -> characterID` routing with multi-platform sharing & atomic adapter removal; fail-closed 3-rule group policy (allowlist with Telegram parent-group topic inheritance, `@`/reply/name-call trigger gate, and owner-profile write purity); and SSRF-guarded, `LogRedactor`-scrubbed 24h outage/wrong-account/recovery webhook alerting (`genericJSON` & `bark`) with cooldown anti-storm protection.
 - `RegretRemoteSyncCoordinator` & `DaemonPhase4ChannelBridge` (`KithDaemon`): top-layer DAG bridge connecting equal `ChannelAdapter`s (`OneBotChannelAdapter`, `TelegramChannelAdapter`) with `ChannelCharacterRouter`, `GroupAccessPolicy`, `ChannelHealthAlertMonitor`, `FollowupScheduler.resetMisses` (original platform timestamp), `DaemonPhase3Coordinator`, inbound recall hooks (`TurnDebouncer` + `TurnPipeline.handleUserRecall`), and unconditional local `RegretCascadeCleaner` + tombstones on both remote-sent and degraded (`48h` / permission-denied) regret requests.
 
+### Native Desktop Design System & Localization (`KithApp`)
+
+- `L10nKey` & `L10n` (`Sources/KithApp/DesignSystem/L10n.swift`, `Sources/KithApp/Resources/Localizable.xcstrings`): strongly typed `Sendable` localization keys bound exclusively to `KithApp`'s `Bundle.module` with 100% key parity across `zh-Hans` and `en`, plus compiled `.strings` table inspection helpers (`localizationTableURL(for:)`, `loadLocalizedTable(for:)`).
+- `SRGBColor`, `WCAGLevel`, `WCAGContrastResolution`, & `WCAGContrastResolver` (`Sources/KithApp/DesignSystem/ThemeModels.swift`): finite `[0, 1]` sRGB color value with standard WCAG 2.1 linearization (`0.04045`), alpha-over compositing contrast ratio, and minimal-shift HSL lightness/opacity auto-correction guaranteeing `>= 4.5:1` (`.bodyText`) and `>= 3.0:1` (`.largeTextOrIcon`).
+- `ThemePresetID`, `ThemeConfiguration`, `ResolvedThemePalette`, & `ThemeJSONCodec` (`Sources/KithApp/DesignSystem/ThemePresets.swift`, `ThemeConfiguration.swift`): 4 curated Light/Dark high-chroma presets (`.auroraMist`, `.sakuraAmber`, `.mintBreeze`, `.midnightVelvet`) with 9-anchor 3×3 `MeshGradient` palettes natively passing WCAG AA, free-form hue/saturation/glass/character-accent overrides, and bounded schema-validated JSON import/export (`schemaVersion == 1`).
+
 ### Tool Security Tiers (`ToolSecurityTier`)
 
 - `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).

@@ -139,6 +139,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 5 (Step 29b, Phase 5 Complete) — Top-Layer Cross-Module Voice Bridge (`KithDaemon`)**:
   - Added `VoiceAudioContainerInspector.inspectFile(at:)` convenience for pre-send cached audio container validation.
   - Added `DaemonPhase5VoiceBridge` & `Phase5VoiceBridgeModels`: connects real `CharacterDatabaseStore` + `VoicePrefetcher` (zero-external-network hot-path telemetry + non-blocking post-turn memory queue) with `VoiceCallSessionActor`, executes `ChannelCaps.supportsVoiceMessage`-gated async IM voice delivery with `PathGuard` + container inspection + graceful plain-text fallback, and wires the reserved `WebRTCAudioTrackSignal` hook (`.offer`/`.answer`/`.iceCandidate`/`.hangup` closing active calls).
+- **Phase 6 (Step 30a) — `KithApp` String Catalogs, 4 High-Chroma Presets, Custom Palette & WCAG 2.1 Auto-Correction**:
+  - Configured `KithApp` `.process("Resources")` and added `KithAppTests` in `Package.swift` while preserving strict `KithApp` DAG isolation (`KithContracts` + `KithCore` only).
+  - Added `Sources/KithApp/Resources/Localizable.xcstrings` (`zh-Hans` + `en` 100% key parity) and strongly typed `L10nKey` / `L10n` backed by `Bundle.module`.
+  - Added `SRGBColor`, `WCAGContrastResolver` (standard sRGB `0.04045` linearization, alpha-over compositing, minimal-shift lightness/opacity auto-correction guaranteeing `>= 4.5:1` / `>= 3.0:1`), 4 curated Light/Dark presets (`auroraMist`, `sakuraAmber`, `mintBreeze`, `midnightVelvet`), `ThemeConfiguration`, `ResolvedThemePalette`, and bounded schema-validated `ThemeJSONCodec`.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
