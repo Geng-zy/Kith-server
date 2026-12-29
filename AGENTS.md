@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 0–6（Step 0 – Step 34）已全部完成并合入 main；准备起草 Phase 7（Step 35 – Step 39）桌面透明小人与按需 uv 多模态三件套规格书`
+- **当前阶段**：`Phase 7 细化技术规格书（docs/specs/07-avatar-and-multimodal.md）已起草，待审阅确认后启动 Step 35a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
