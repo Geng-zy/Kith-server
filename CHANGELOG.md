@@ -166,6 +166,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Added `CompanionPanelContracts.swift` (`DesktopVoiceCapsuleState`, `DesktopVoiceCallSummaryCard`, `BrainMemoryClueCard`, `BrainInspectorSnapshot`) keeping `KithApp` strictly decoupled from `KithAI`.
   - Added `VoiceCallHUDView.swift` (`VoiceCallHUDViewModel` with clean error rollback across mute/PTT/TTS hot-switch/split-mic/3-tier barge-in & idempotent hangup archiving, Liquid Glass floating capsule HUD, and expandable transcript `VoiceCallSummaryCardView`).
   - Added `BrainInspectorDrawerView.swift` (`BrainInspectorSanitizer` stripping raw JSON payloads and scrubbing secrets via `LogRedactor`, paired with a default-collapsed 4-card gentle drawer and 37 new `zh-Hans`/`en` `.xcstrings` keys).
+- **Phase 6 (Step 33b, Step 33 Complete) — Memory/Evolution Review & Unified Storage/Diagnostics Center**:
+  - Added `CompanionManagementContracts.swift` (`DesktopMemoryEntry`, `DesktopDynamicTraitItem`, `DesktopPersonaSnapshotItem`, `ManagedStorageItem`, `ResourceWorkerItem`, `RollingSnapshotSummary`, `CredentialDiagnosticIssue`, `CredentialResetReceipt`).
+  - Added `MemoryEvolutionReviewView.swift` (memory search/edit/tombstone-delete, auto-pinning on owner manual dynamic-trait edits, growth-dot read confirmation, and baseline-preserving full-version snapshot rollback).
+  - Added `StorageAndDiagnosticsViewModel.swift` & `StorageAndDiagnosticsView.swift` (3-tier above-hardware override warning, external SSD `.offlineReadOnly` download block, busy-in-use asset deletion guard, validated zero-restart hot config patches, 7-day rolling snapshots, plain-language resource monitor, `.broken-*` credential self-healing reset, and 31 new `zh-Hans`/`en` `.xcstrings` keys).
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

@@ -142,6 +142,41 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case brainSafetyL1 = "brain.safety.l1"
     case brainSafetyL2 = "brain.safety.l2"
     case brainSafetyL3 = "brain.safety.l3"
+
+    // Memory Archive & Personality Evolution Review
+    case memorySearchPlaceholder = "memory.search.placeholder"
+    case memoryOwnerPrivateLock = "memory.owner_private_lock"
+    case memoryActionDelete = "memory.action.delete"
+    case evolutionGrowthDotBanner = "evolution.growth_dot.banner"
+    case evolutionGrowthDotMarkRead = "evolution.growth_dot.mark_read"
+    case evolutionTraitsTitle = "evolution.traits.title"
+    case evolutionTraitPinned = "evolution.trait.pinned"
+    case evolutionTraitPin = "evolution.trait.pin"
+    case evolutionTraitUnpin = "evolution.trait.unpin"
+    case evolutionSnapshotsTitle = "evolution.snapshots.title"
+    case evolutionSnapshotCurrent = "evolution.snapshot.current"
+    case evolutionSnapshotBaseline = "evolution.snapshot.baseline"
+    case evolutionSnapshotRollback = "evolution.snapshot.rollback"
+
+    // Storage Center, External SSD, Resources & Credential Self-Healing
+    case storageMemoryTierTitle = "storage.memory_tier.title"
+    case storageMemoryTierAboveHardwareWarning = "storage.memory_tier.above_hardware_warning"
+    case storageExternalSSDOfflineBanner = "storage.external_ssd.offline_banner"
+    case storageAssetsTitle = "storage.assets.title"
+    case storageBusyCannotDelete = "storage.assets.busy_cannot_delete"
+    case storageAssetsDelete = "storage.assets.delete"
+    case storageAssetsInUse = "storage.assets.in_use"
+    case storageOffPeakToggle = "storage.offpeak.toggle"
+    case storageBackupTitle = "storage.backup.title"
+    case storageBackupExportArchive = "storage.backup.export_archive"
+    case storageBackupRestoreSnapshot = "storage.backup.restore_snapshot"
+    case storageDiagnosticsExport = "storage.diagnostics.export"
+    case storageResourcesTitle = "storage.resources.title"
+    case storageResourcesReclaimModels = "storage.resources.reclaim_models"
+    case storageCredentialsTitle = "storage.credentials.title"
+    case storageCredentialsIssueDetected = "storage.credentials.issue_detected"
+    case storageCredentialsResetAction = "storage.credentials.reset_action"
+    case storageCredentialsResetDone = "storage.credentials.reset_done"
 }
 
 /// Centralized localization lookup bound strictly to `KithApp`'s `Bundle.module`.
