@@ -254,9 +254,10 @@ else
   fail "Detected empty catch, SQL DML interpolation, or shell -c injection pattern in Sources/."
 fi
 
-echo "=== 6. DAG Boundary Check (KithApp Isolation) ==="
+echo "=== 6. DAG Boundary Check (KithApp Manifest & Source Isolation) ==="
 if python3 - <<'PY'
-import re, sys
+import glob, re, sys
+
 text = open("Package.swift", encoding="utf-8").read()
 m = re.search(r'\.executableTarget\s*\(\s*name:\s*"KithApp"[\s\S]*?dependencies:\s*\[([\s\S]*?)\]', text)
 if not m:
@@ -268,12 +269,102 @@ found = [f for f in forbidden if f in deps]
 if found:
     print(f"KithApp violates DAG isolation by linking: {found}", file=sys.stderr)
     sys.exit(1)
-print("KithApp DAG isolation verified (only KithContracts / KithCore).")
+
+def strip_comments(src: str) -> str:
+    out = []
+    i = 0
+    n = len(src)
+    while i < n:
+        if src[i:i+2] == '//':
+            while i < n and src[i] != '\n':
+                i += 1
+            continue
+        if src[i:i+2] == '/*':
+            depth = 1
+            i += 2
+            while i < n and depth > 0:
+                if src[i:i+2] == '/*':
+                    depth += 1
+                    i += 2
+                elif src[i:i+2] == '*/':
+                    depth -= 1
+                    i += 2
+                else:
+                    if src[i] == '\n':
+                        out.append('\n')
+                    i += 1
+            continue
+        out.append(src[i])
+        i += 1
+    return ''.join(out)
+
+forbidden_import_re = re.compile(
+    r'^\s*(?:@\w+\s+)*import\s+(?:(?:typealias|struct|class|enum|protocol|let|var|func)\s+)?(KithMemory|KithAI|KithChannels|KithDaemon|GRDB|MLX\w*)\b',
+    re.MULTILINE,
+)
+import_errors = []
+for path in sorted(glob.glob("Sources/KithApp/**/*.swift", recursive=True)):
+    cleaned = strip_comments(open(path, encoding="utf-8").read())
+    for match in forbidden_import_re.finditer(cleaned):
+        line_no = cleaned.count('\n', 0, match.start()) + 1
+        import_errors.append(f"[KITHAPP_IMPORT] {path}:{line_no}: forbidden import '{match.group(1)}' in KithApp.")
+
+if import_errors:
+    for err in import_errors:
+        print(err, file=sys.stderr)
+    sys.exit(1)
+
+print("KithApp DAG isolation verified (manifest & source imports: only KithContracts / KithCore).")
 PY
 then
   pass "KithApp DAG boundary check passed."
 else
   fail "KithApp DAG boundary check failed."
+fi
+
+echo "=== 7. KithApp Zero-Hardcoded UI Display String Guard ==="
+if python3 - <<'PY'
+import glob, re, sys
+
+ui_literal_re = re.compile(
+    r'(?:\b(?:Text|Button|Label|Toggle|Section|Picker)\s*\(\s*"|\.(?:navigationTitle|help)\s*\(\s*")'
+)
+
+errors = []
+for path in sorted(glob.glob("Sources/KithApp/**/*.swift", recursive=True)):
+    raw_lines = open(path, encoding="utf-8").read().splitlines()
+    in_block_comment = False
+    for idx, line in enumerate(raw_lines, start=1):
+        stripped = line.strip()
+        if in_block_comment:
+            if '*/' in stripped:
+                in_block_comment = False
+            continue
+        if stripped.startswith('/*'):
+            if '*/' not in stripped:
+                in_block_comment = True
+            continue
+        if stripped.startswith('//'):
+            continue
+        if 'l10n-ok:' in line:
+            continue
+        code_part = line.split('//', 1)[0]
+        if ui_literal_re.search(code_part):
+            errors.append(
+                f"[HARDCODED_UI_STRING] {path}:{idx}: bare string literal in SwiftUI display API; use L10n.text/localized (or // l10n-ok:)."
+            )
+
+if errors:
+    for err in errors:
+        print(err, file=sys.stderr)
+    sys.exit(1)
+
+print("Verified 0 hardcoded UI display string literals in Sources/KithApp/.")
+PY
+then
+  pass "KithApp zero-hardcoded UI string guard passed."
+else
+  fail "KithApp zero-hardcoded UI string guard failed."
 fi
 
 if (( failures > 0 )); then

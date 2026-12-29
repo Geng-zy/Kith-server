@@ -41,6 +41,11 @@ public actor KithDaemonRuntime {
     public let processRunner: ProcessGroupRunner
     public let server: LocalUDSServer
 
+    private let activeLeasesProvider: @Sendable () async -> ActiveLeaseSummary
+    private let onRuntimeConfigApplied: (@Sendable (RuntimeConfigPatch, RuntimeConfigAppliedSnapshot) async throws
+        -> Void)?
+    private var configRevision: UInt64 = 0
+    private var isApplyingRuntimeConfig = false
     private var startedAt: Date?
     private var isRunning = false
     private var isStopped = false
@@ -51,8 +56,13 @@ public actor KithDaemonRuntime {
         memoryProbe: any HardwareMemoryProbe = SystemHardwareMemoryProbe(),
         sleepBackend: any SleepAssertionBackend = IOKitSleepAssertionBackend(),
         emitToOSLog: Bool = true,
+        activeLeasesProvider: @escaping @Sendable () async -> ActiveLeaseSummary = { .empty() },
+        onRuntimeConfigApplied: (@Sendable (RuntimeConfigPatch, RuntimeConfigAppliedSnapshot) async throws -> Void)? =
+            nil,
     ) {
         self.configuration = configuration
+        self.activeLeasesProvider = activeLeasesProvider
+        self.onRuntimeConfigApplied = onRuntimeConfigApplied
         let logger = KithLogger(
             logsDirectory: configuration.paths.logsDir,
             fileName: "kith-daemon.jsonl",
@@ -243,6 +253,17 @@ public actor KithDaemonRuntime {
                 result: .ok(.hardwareSnapshot(payload)),
             )
 
+        case .getActiveLeases:
+            let summary = await activeLeasesProvider()
+            return DaemonResponse(
+                requestID: request.id,
+                protocolVersion: .current,
+                result: .ok(.activeLeases(summary)),
+            )
+
+        case let .applyRuntimeConfig(patch):
+            return await handleApplyRuntimeConfig(requestID: request.id, patch: patch)
+
         case let .reclaimModels(reason):
             let report = await memoryGovernor.reclaimAllModels(reason: reason)
             let payload = DaemonReclaimModelsPayload(
@@ -276,6 +297,96 @@ public actor KithDaemonRuntime {
                 ),
             )
         }
+    }
+
+    private func handleApplyRuntimeConfig(requestID: String, patch: RuntimeConfigPatch) async -> DaemonResponse {
+        guard !isApplyingRuntimeConfig else {
+            return errorResponse(
+                requestID: requestID,
+                code: .invalidContractFormat,
+                summaryKey: "error.config.revision_conflict",
+                detail: "Another runtime config update is already in progress.",
+                isRetryable: true,
+            )
+        }
+        isApplyingRuntimeConfig = true
+        defer { isApplyingRuntimeConfig = false }
+
+        do {
+            try patch.validate()
+        } catch let domainError as KithDomainError {
+            return DaemonResponse(requestID: requestID, result: .error(domainError))
+        } catch {
+            return errorResponse(
+                requestID: requestID,
+                code: .invalidContractFormat,
+                summaryKey: "error.config.invalid_patch",
+                detail: "Runtime config patch validation failed: \(error)",
+            )
+        }
+
+        guard patch.expectedRevision == configRevision else {
+            return errorResponse(
+                requestID: requestID,
+                code: .invalidContractFormat,
+                summaryKey: "error.config.revision_conflict",
+                detail: "Expected config revision \(patch.expectedRevision) != current \(configRevision).",
+                isRetryable: true,
+            )
+        }
+
+        let nextRevision = configRevision + 1
+        let snapshot = RuntimeConfigAppliedSnapshot(
+            revision: nextRevision,
+            appliedAt: Date(),
+            requiredRestart: false,
+            changedFields: patch.changedFieldNames,
+        )
+
+        if let onRuntimeConfigApplied {
+            do {
+                try await onRuntimeConfigApplied(patch, snapshot)
+            } catch let domainError as KithDomainError {
+                return DaemonResponse(requestID: requestID, result: .error(domainError))
+            } catch {
+                return errorResponse(
+                    requestID: requestID,
+                    code: .storagePersistenceFailure,
+                    summaryKey: "error.config.apply_failed",
+                    detail: "Failed to apply runtime config patch: \(error)",
+                    isRetryable: true,
+                )
+            }
+        }
+
+        if let tierOverride = patch.memoryTierOverride { _ = await memoryGovernor.setManualOverride(tierOverride) }
+        configRevision = nextRevision
+        if isRunning {
+            do {
+                try await server.broadcast(.runtimeConfigUpdated(snapshot))
+            } catch {
+                await logBestEffort(level: .warning, message: "Failed to broadcast runtimeConfigUpdated: \(error)")
+            }
+        }
+        return DaemonResponse(requestID: requestID, result: .ok(.runtimeConfigApplied(snapshot)))
+    }
+
+    private func errorResponse(
+        requestID: String,
+        code: KithErrorCode,
+        summaryKey: String,
+        detail: String,
+        isRetryable: Bool = false,
+    ) -> DaemonResponse {
+        DaemonResponse(
+            requestID: requestID,
+            result: .error(KithDomainError(
+                code: code,
+                userFacingSummaryKey: summaryKey,
+                diagnosticDetail: detail,
+                isRetryable: isRetryable,
+            )),
+        )
     }
 
     private func logBestEffort(
