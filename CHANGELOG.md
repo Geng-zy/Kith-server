@@ -154,6 +154,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Fixed actor cross-`await` reentrancy in `KithDaemonRuntime.handleApplyRuntimeConfig` with an `isApplyingRuntimeConfig` single-flight guard (`defer` release) rejecting concurrent same-revision patches with `error.config.revision_conflict`, verified via deterministic async-gate UDS regression test.
   - Added `GracefulExitCoordinator` & `GracefulExitConfirmationView` (single-flight active-lease check before quit/restart with wait/abort/cancel choices and double-click protection).
   - Added `MenuBarControlCardView`, `MenuBarControlState`, and strictly 6-action `MenuBarControlAction` backed by 22 new `zh-Hans`/`en` keys in `Localizable.xcstrings` and `L10n.swift`.
+- **Phase 6 (Step 32a) — Workbench Contracts, Character-Centric Sidebar & Long-Session Conversation ViewModel**:
+  - Added `WorkbenchContracts.swift` (`ChannelBadgeKind`, `CharacterSidebarItem`, `TimelineCursorPageRequest`, `TimelineMessageItem`, `TimelineCursorPage`, `RegretActionKind`, `RegretActionReceipt`, and 4-decimal `MicroCostFormatter`).
+  - Added `CharacterSidebarViewModel.swift` (only configured channel filters, synchronous draft flush on character switch, monotonic `loadSeq` refresh, growth-dot clearing).
+  - Added `ConversationViewModel.swift` (monotonic `requestSeq` out-of-order dropping, cursor pagination, virtual-clock 60fps/16ms streaming delta coalescing, CJK `isComposing` Return guard, `⌘S` write-lock draft revision, interrupted resume queue, and single-message regret sync).
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
