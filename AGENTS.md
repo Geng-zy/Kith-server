@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 7 细化技术规格书（docs/specs/07-avatar-and-multimodal.md）已起草，待审阅确认后启动 Step 35a`
+- **当前阶段**：`Phase 7 / Step 35a 完成（5 槽位 HEVC with Alpha 透明小人播放器、占位动效与穿透/Option 拖拽/防丢隐身浮层通过），待推进 Step 35b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
