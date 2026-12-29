@@ -124,6 +124,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 5 (Step 27a) — CoreAudio Split Routing, Anti-HFP Ducking & Single-Layer Native VPIO (`KithAI/Voice`)**:
   - Added `CoreAudioHardwareProbe` (`AudioDeviceTransport`, `AudioHardwareDeviceDescriptor`, `AudioHardwareProbe`) with memory-safe `Unmanaged<CFString>` and `AudioBufferList` CoreAudio device/transport/stream enumeration.
   - Added `SplitAudioRoutePlanner`, `SystemAVAudioEngineRouteApplier`, and `SplitAudioRouteController`: defaults Bluetooth A2DP/LE output to pair with built-in/USB mic (`.physicalIsolationNoVPIO`, avoiding 8kHz HFP ducking), enables single-layer native `AVAudioIONode.setVoiceProcessingEnabled(true)` for speaker topologies, respects explicit device overrides, and enforces `allowsSecondarySoftwareAEC == false` across both constructors and JSON decoding.
+- **Phase 5 (Step 27b, Step 27 Complete) — 3-Tier Barge-In, Push-to-Talk, Hard Mute & VAD + `SmartTurn` Controller (`KithAI/Voice`)**:
+  - Added `BargeInTurnController`, `BargeInSensitivity` (`.sensitive` / `.balanced` / `.conservative`), `BargeInThresholds`, `VoiceInputCaptureMode`, `VoiceTurnAction`, and `VoicePlaybackInterrupter`.
+  - Implemented cough-resistant sustained-speech barge-in preserving opening user syllables into the utterance buffer while instantaneously invalidating `DeliveryLockCoordinator` epochs (`.ownerBargeIn`) and invoking `VoicePlaybackInterrupter`, plus VAD + `SmartTurn` semantic pause waiting, PTT press-to-barge/release-to-commit, and hard global mute dropping all PCM frames with zero VAD calls.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.
