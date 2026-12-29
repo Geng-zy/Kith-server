@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 4（Step 22 – Step 25）已全部完成并合入 main（全渠道平等 IM 网关、OneBot/Telegram 适配器、群聊 3 硬规矩与后悔药远端同步）；待确认 Phase 5 规格书后启动 Step 26`
+- **当前阶段**：`Phase 0–5（Step 0 – Step 29）已全部完成并合入 main；准备起草 Phase 6（Step 30 – Step 34）Liquid Glass 原生桌面端规格书`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
