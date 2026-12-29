@@ -158,6 +158,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Added `WorkbenchContracts.swift` (`ChannelBadgeKind`, `CharacterSidebarItem`, `TimelineCursorPageRequest`, `TimelineMessageItem`, `TimelineCursorPage`, `RegretActionKind`, `RegretActionReceipt`, and 4-decimal `MicroCostFormatter`).
   - Added `CharacterSidebarViewModel.swift` (only configured channel filters, synchronous draft flush on character switch, monotonic `loadSeq` refresh, growth-dot clearing).
   - Added `ConversationViewModel.swift` (monotonic `requestSeq` out-of-order dropping, cursor pagination, virtual-clock 60fps/16ms streaming delta coalescing, CJK `isComposing` Return guard, `⌘S` write-lock draft revision, interrupted resume queue, and single-message regret sync).
+- **Phase 6 (Step 32b, Step 32 Complete) — Currency-Safe Markdown Workbench, Manual `ScreenCaptureKit` & `PDFKit` Preview**:
+  - Added `MessageMarkdownParser.swift` (verbatim fenced code preservation, currency `$` vs LaTeX math disambiguation, `AttributedString` inline Markdown) and `ChatWorkbenchView.swift` (`LazyVStack` bubbles, regret context menu, resume queue, gentle two-layer error card, attachment preview composer, and 18 new `zh-Hans`/`en` `.xcstrings` keys).
+  - Added `ScreenCaptureService.swift` (`allowsBackgroundOrScheduledCapture == false`, `ScreenCaptureFilterPolicy` excluding all `ownerPID == selfPID` Kith windows, `SystemScreenCaptureBackend` via `SCContentFilter` + `SCScreenshotManager.captureImage`, and preview-before-send `ScreenCaptureController`).
+  - Added `PDFPreviewCardView.swift` (`PDFDocumentInspector` bounded soft-truncated `PDFKit` text extraction + expandable `PDFKitDocumentRepresentable` card verified with CoreGraphics in-memory multi-page PDFs).
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

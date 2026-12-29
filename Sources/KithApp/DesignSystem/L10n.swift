@@ -81,6 +81,26 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case errorGentleTitle = "error.gentle.title"
     case errorGentleSubtitle = "error.gentle.subtitle"
     case errorDetailsDisclosure = "error.details.disclosure"
+
+    // Conversation workbench, regret, manual capture & PDF preview
+    case workbenchLoadOlder = "workbench.load_older"
+    case workbenchInputPlaceholder = "workbench.input.placeholder"
+    case workbenchInputSend = "workbench.input.send"
+    case workbenchInputCaptureScreen = "workbench.input.capture_screen"
+    case workbenchInputAttachPDF = "workbench.input.attach_pdf"
+    case workbenchRegretEditResend = "workbench.regret.edit_resend"
+    case workbenchRegretRegenerate = "workbench.regret.regenerate"
+    case workbenchRegretDeleteForget = "workbench.regret.delete_forget"
+    case workbenchRegretDegradedLocal = "workbench.regret.degraded_local"
+    case workbenchResumeQueueTitle = "workbench.resume_queue.title"
+    case workbenchResumeQueueResume = "workbench.resume_queue.resume"
+    case workbenchResumeQueueDiscard = "workbench.resume_queue.discard"
+    case workbenchCodeBlockLabel = "workbench.code_block.label"
+    case workbenchPreviewConfirmAttach = "workbench.preview.confirm_attach"
+    case workbenchPreviewDiscard = "workbench.preview.discard"
+    case workbenchPDFPages = "workbench.pdf.pages"
+    case workbenchPDFTruncated = "workbench.pdf.truncated"
+    case workbenchPDFToggleViewer = "workbench.pdf.toggle_viewer"
 }
 
 /// Centralized localization lookup bound strictly to `KithApp`'s `Bundle.module`.
