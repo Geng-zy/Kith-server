@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 7 / Step 38a 完成（双段 RoFormer 分离、SoulX-Singer/YingMusic-SVC A/B 适配、干声缓存自动失效与独立子目录清理通过，零 RVC），待推进 Step 38b`
+- **当前阶段**：`Phase 7 / Step 38 完成（双段 RoFormer + SoulX-Singer/YingMusic-SVC 零 RVC 翻唱与 5 项 DSP 母带混音链全部通过），待推进 Step 39a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
