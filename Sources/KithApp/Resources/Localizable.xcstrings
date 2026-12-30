@@ -324,57 +324,6 @@
         }
       }
     },
-    "common.reset": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置"
-          }
-        }
-      }
-    },
-    "common.retry": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retry"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重试"
-          }
-        }
-      }
-    },
-    "common.save": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存"
-          }
-        }
-      }
-    },
     "error.details.disclosure": {
       "extractionState": "manual",
       "localizations": {
@@ -1072,23 +1021,6 @@
         }
       }
     },
-    "menubar.status.outreach_paused": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outreach Paused"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已暂停打扰"
-          }
-        }
-      }
-    },
     "menubar.toggle_floating_panel": {
       "extractionState": "manual",
       "localizations": {
@@ -1429,23 +1361,6 @@
         }
       }
     },
-    "nav.evolution": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Personality Evolution"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人格演化"
-          }
-        }
-      }
-    },
     "nav.memory": {
       "extractionState": "manual",
       "localizations": {
@@ -1459,23 +1374,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "记忆档案"
-          }
-        }
-      }
-    },
-    "nav.settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preferences"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "偏好设置"
           }
         }
       }
@@ -2364,57 +2262,6 @@
         }
       }
     },
-    "theme.contrast.auto_corrected": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text contrast was automatically adjusted to meet WCAG AA"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已按 WCAG AA 标准自动优化文字对比度"
-          }
-        }
-      }
-    },
-    "theme.export.button": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export Theme JSON"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出主题 JSON"
-          }
-        }
-      }
-    },
-    "theme.import.button": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import Theme JSON"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入主题 JSON"
-          }
-        }
-      }
-    },
     "theme.import.invalid": {
       "extractionState": "manual",
       "localizations": {
@@ -2428,91 +2275,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "主题文件格式无效或版本不受支持"
-          }
-        }
-      }
-    },
-    "theme.palette.character_accent": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Character Accent"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "角色专属主色"
-          }
-        }
-      }
-    },
-    "theme.palette.glass_intensity": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glass Intensity"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "玻璃通透度"
-          }
-        }
-      }
-    },
-    "theme.palette.hue_shift": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hue Shift"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "色相偏移"
-          }
-        }
-      }
-    },
-    "theme.palette.saturation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saturation"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "饱和度"
-          }
-        }
-      }
-    },
-    "theme.palette.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custom Palette"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自由调色板"
           }
         }
       }
