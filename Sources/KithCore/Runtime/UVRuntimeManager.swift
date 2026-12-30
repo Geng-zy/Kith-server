@@ -55,12 +55,8 @@ public struct UVCommandOutcome: Sendable, Equatable {
     public let stderrTail: String
 
     public init(
-        exitCode: Int32,
-        terminatingSignal: Int32?,
-        wasTimedOut: Bool,
-        wasCancelled: Bool,
-        stdoutTail: String,
-        stderrTail: String,
+        exitCode: Int32, terminatingSignal: Int32?, wasTimedOut: Bool,
+        wasCancelled: Bool, stdoutTail: String, stderrTail: String,
     ) {
         self.exitCode = exitCode
         self.terminatingSignal = terminatingSignal
@@ -81,6 +77,7 @@ public actor UVRuntimeManager {
     private let mirrors: SubprocessMirrorConfig?
     private let logWindowBytes: Int
     private var installingKinds: Set<UVSubVenvKind> = []
+    private var activeRunCounts: [UVSubVenvKind: Int] = [:]
 
     public init(
         paths: KithPaths,
@@ -94,6 +91,11 @@ public actor UVRuntimeManager {
         self.proxy = proxy
         self.mirrors = mirrors
         self.logWindowBytes = max(256, logWindowBytes)
+    }
+
+    /// Returns `true` while `kind` is actively provisioning or executing a subprocess.
+    public func isBusy(kind: UVSubVenvKind) -> Bool {
+        installingKinds.contains(kind) || activeRunCounts[kind, default: 0] > 0
     }
 
     /// Resolves and validates the `PathGuard`-confined directory layout for `kind`.
@@ -144,6 +146,9 @@ public actor UVRuntimeManager {
 
         guard !installingKinds.contains(kind) else {
             throw Self.runtimeError("Sub-venv '\(kind.directoryName)' is already being provisioned.", retryable: true)
+        }
+        guard activeRunCounts[kind, default: 0] == 0 else {
+            throw Self.runtimeError("Sub-venv '\(kind.directoryName)' has active running tasks.", retryable: true)
         }
         installingKinds.insert(kind)
         defer { installingKinds.remove(kind) }
@@ -222,6 +227,15 @@ public actor UVRuntimeManager {
         onStdoutChunk: (@Sendable (Data) -> Void)? = nil,
         onStderrChunk: (@Sendable (Data) -> Void)? = nil,
     ) async throws -> UVCommandOutcome {
+        guard !installingKinds.contains(kind) else {
+            throw Self.runtimeError("Sub-venv '\(kind.directoryName)' is currently being provisioned.", retryable: true)
+        }
+        activeRunCounts[kind, default: 0] += 1
+        defer {
+            let remaining = activeRunCounts[kind, default: 1] - 1
+            activeRunCounts[kind] = remaining > 0 ? remaining : nil
+        }
+
         let fileManager = FileManager.default
         let venvLayout = try layout(for: kind)
         guard fileManager.fileExists(atPath: venvLayout.pyvenvConfigFile.path) else {
@@ -288,39 +302,31 @@ public actor UVRuntimeManager {
             let venvDir = paths.subVenvDirectory(for: kind)
             let cfgURL = venvDir.appendingPathComponent("pyvenv.cfg", isDirectory: false)
             let pythonURL = venvDir.appendingPathComponent("bin/python", isDirectory: false)
-
-            if installingKinds.contains(kind) {
-                return UVSubVenvSnapshot(
-                    kind: kind,
-                    status: .installing,
-                    venvPath: venvDir.path,
-                    pythonExecutablePath: pythonURL.path,
-                    diskUsageBytes: Self.directoryByteSize(at: venvDir, fileManager: fileManager),
-                    scanEpoch: scanEpoch,
-                )
-            }
-
             var isDir: ObjCBool = false
-            guard fileManager.fileExists(atPath: venvDir.path, isDirectory: &isDir) else {
-                return UVSubVenvSnapshot(
-                    kind: kind,
-                    status: .notInstalled,
-                    venvPath: venvDir.path,
-                    pythonExecutablePath: pythonURL.path,
-                    diskUsageBytes: 0,
-                    scanEpoch: scanEpoch,
-                )
+            let exists = fileManager.fileExists(atPath: venvDir.path, isDirectory: &isDir)
+
+            let status: UVEnvironmentStatus
+            let bytes: Int64
+            if installingKinds.contains(kind) {
+                status = .installing
+                bytes = Self.directoryByteSize(at: venvDir, fileManager: fileManager)
+            } else if !exists {
+                status = .notInstalled
+                bytes = 0
+            } else {
+                let isReady = isDir.boolValue
+                    && fileManager.fileExists(atPath: cfgURL.path)
+                    && fileManager.isExecutableFile(atPath: pythonURL.path)
+                status = isReady ? .ready : .corrupted
+                bytes = Self.directoryByteSize(at: venvDir, fileManager: fileManager)
             }
 
-            let isReady = isDir.boolValue
-                && fileManager.fileExists(atPath: cfgURL.path)
-                && fileManager.isExecutableFile(atPath: pythonURL.path)
             return UVSubVenvSnapshot(
                 kind: kind,
-                status: isReady ? .ready : .corrupted,
+                status: status,
                 venvPath: venvDir.path,
                 pythonExecutablePath: pythonURL.path,
-                diskUsageBytes: Self.directoryByteSize(at: venvDir, fileManager: fileManager),
+                diskUsageBytes: bytes,
                 scanEpoch: scanEpoch,
             )
         }
@@ -405,11 +411,15 @@ public actor UVRuntimeManager {
         }
     }
 
-    private static func directoryByteSize(at root: URL, fileManager: FileManager) -> Int64 {
+    static func directoryByteSize(
+        at root: URL,
+        fileManager: FileManager,
+        includeHidden: Bool = false,
+    ) -> Int64 {
         guard let enumerator = fileManager.enumerator(
             at: root,
             includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey],
-            options: [.skipsHiddenFiles],
+            options: includeHidden ? [] : [.skipsHiddenFiles],
         ) else {
             return 0
         }

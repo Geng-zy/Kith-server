@@ -210,6 +210,25 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case onboardingMirrorCustom = "onboarding.mirror.custom"
     case onboardingStepBadge1 = "onboarding.step_badge.step1"
     case onboardingStepBadge2 = "onboarding.step_badge.step2"
+
+    // On-demand multimodal download & non-commercial license consent
+    case multimodalConsentIMRedirectHint = "multimodal.consent.im_redirect_hint"
+    case multimodalConsentTitle = "multimodal.consent.title"
+    case multimodalConsentSubtitle = "multimodal.consent.subtitle"
+    case multimodalConsentPythonVersion = "multimodal.consent.python_version"
+    case multimodalConsentDownloadSize = "multimodal.consent.download_size"
+    case multimodalConsentSharedCacheNote = "multimodal.consent.shared_cache_note"
+    case multimodalConsentLicenseLabel = "multimodal.consent.license_label"
+    case multimodalConsentNonCommercialTitle = "multimodal.consent.non_commercial_title"
+    case multimodalConsentNonCommercialBody = "multimodal.consent.non_commercial_body"
+    case multimodalConsentNonCommercialCheckbox = "multimodal.consent.non_commercial_checkbox"
+    case multimodalConsentConfirmDownload = "multimodal.consent.confirm_download"
+    case multimodalConsentViewLicense = "multimodal.consent.view_license"
+    case multimodalKindMflux = "multimodal.kind.mflux"
+    case multimodalKindAudioSeparator = "multimodal.kind.audio_separator"
+    case multimodalKindZeroShotSVC = "multimodal.kind.zero_shot_svc"
+    case multimodalKindColab = "multimodal.kind.colab"
+    case multimodalKindMatAnyone2 = "multimodal.kind.mat_anyone_2"
 }
 
 /// Centralized localization lookup bound strictly to `KithApp`'s `Bundle.module`.

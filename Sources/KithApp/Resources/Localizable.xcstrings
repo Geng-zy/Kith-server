@@ -1140,6 +1140,295 @@
         }
       }
     },
+    "multimodal.consent.confirm_download": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm & Download"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认并开始下载"
+          }
+        }
+      }
+    },
+    "multimodal.consent.download_size": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated Download"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预估下载体积"
+          }
+        }
+      }
+    },
+    "multimodal.consent.im_redirect_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This multimodal feature is not installed or needs license consent. Please confirm in the desktop app first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该多模态能力尚未安装或需先同意许可，请前往桌面端确认后再使用。"
+          }
+        }
+      }
+    },
+    "multimodal.consent.license_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upstream License"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上游开源许可"
+          }
+        }
+      }
+    },
+    "multimodal.consent.non_commercial_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This component uses a non-commercial upstream license for personal/non-commercial use only. Explicit consent is required before download."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该组件采用非商用上游许可，仅限个人学习与非商业用途，启用前须显式勾选同意。"
+          }
+        }
+      }
+    },
+    "multimodal.consent.non_commercial_checkbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have read and agree to use this component for non-commercial purposes only"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已阅读并同意仅在非商业用途下使用该组件"
+          }
+        }
+      }
+    },
+    "multimodal.consent.non_commercial_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non-Commercial License Notice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非商用许可特别声明"
+          }
+        }
+      }
+    },
+    "multimodal.consent.python_version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolated Python"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立 Python 环境"
+          }
+        }
+      }
+    },
+    "multimodal.consent.shared_cache_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shares UV_CACHE_DIR across isolated sub-venvs with zero host directory pollution."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复用共享 UV_CACHE_DIR 缓存与独立子 venv，零污染系统目录。"
+          }
+        }
+      }
+    },
+    "multimodal.consent.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded only after your confirmation and strictly isolated inside Kith's managed runtime directory."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在您确认后按需下载，所有依赖严格隔离在应用专属目录内。"
+          }
+        }
+      }
+    },
+    "multimodal.consent.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-Demand Multimodal Runtime"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按需安装多模态运行环境"
+          }
+        }
+      }
+    },
+    "multimodal.consent.view_license": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View License"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看许可原文"
+          }
+        }
+      }
+    },
+    "multimodal.kind.audio_separator": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stem Separation (audio-separator)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伴奏与人声分离 (audio-separator)"
+          }
+        }
+      }
+    },
+    "multimodal.kind.colab": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Colab Remote GPU"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端 Colab 远程算力"
+          }
+        }
+      }
+    },
+    "multimodal.kind.mat_anyone_2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precision Video Matting (MatAnyone 2)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高精度视频抠图 (MatAnyone 2)"
+          }
+        }
+      }
+    },
+    "multimodal.kind.mflux": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Image Gen (mflux)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地生图 (mflux)"
+          }
+        }
+      }
+    },
+    "multimodal.kind.zero_shot_svc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zero-Shot Singing Cover (SVC)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "零样本歌声翻唱 (SVC)"
+          }
+        }
+      }
+    },
     "nav.evolution": {
       "extractionState": "manual",
       "localizations": {

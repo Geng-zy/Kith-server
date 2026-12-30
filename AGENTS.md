@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 7 / Step 36a 完成（5 独立子 venv 托管、uv.lock 零预览门禁、4KB 滑动日志窗与 -pgid 孙进程验尸通过），待推进 Step 36b`
+- **当前阶段**：`Phase 7 / Step 36 完成（按需共享 uv 5 子 venv、零预览锁版、许可账本、APFS pyvenv.cfg/scanEpoch 安全清理与桌面弹窗 UI 全部通过），待推进 Step 37a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
