@@ -6,6 +6,7 @@ public enum KithErrorCode: String, Sendable, Hashable, Codable {
     case securityPathTraversal = "security.path_traversal"
     case securitySSRFBlocked = "security.ssrf_blocked"
     case securityToolForbidden = "security.tool_forbidden"
+    case permissionDenied = "security.permission_denied"
     case secretStoreFailure = "secret.store_failure"
     case storageExternalVolumeOffline = "storage.external_volume_offline"
     case storagePersistenceFailure = "storage.persistence_failure"
@@ -17,6 +18,7 @@ public enum KithErrorCode: String, Sendable, Hashable, Codable {
     case daemonAlreadyRunning = "daemon.already_running"
     case daemonUnavailable = "daemon.unavailable"
     case subprocessFailed = "runtime.subprocess_failed"
+    case rateLimited = "runtime.rate_limited"
 }
 
 /// Dual-layer domain error supporting localized user summaries (.xcstrings key) and sanitized diagnostics.

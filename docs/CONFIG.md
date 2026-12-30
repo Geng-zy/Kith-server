@@ -28,14 +28,15 @@ All persistent state, configuration, caches, logs, and runtime sockets live unde
 │   ├── kithd.sock              # POSIX 0600 local-only AF_UNIX socket
 │   ├── kithd.pid               # POSIX 0600 exclusive flock PID file
 │   ├── bin/
-│   │   └── ffmpeg              # SHA-256 verified managed static binary
+│   │   ├── ffmpeg              # SHA-256 verified managed static binary
+│   │   └── uv                  # On-demand managed uv binary (subprocess-only)
 │   ├── uv/
-│   │   ├── cache/              # Shared UV_CACHE_DIR
-│   │   └── python/             # UV_PYTHON_INSTALL_DIR (managed Python only)
-│   ├── venvs/<name>/           # Per-task isolated Python virtual environments
+│   │   ├── python/             # UV_PYTHON_INSTALL_DIR (managed Python only)
+│   │   └── venvs/<name>/       # 5 task-isolated sub-venvs (venv-mflux/sep/svc/colab/matanyone2)
 │   ├── sandbox-home/           # Subprocess HOME jail
 │   └── sandbox-config/         # Subprocess XDG_CONFIG_HOME jail
 ├── cache/
+│   ├── uv/                     # Shared UV_CACHE_DIR across all 5 sub-venvs
 │   ├── tmp/                    # Subprocess TMPDIR
 │   └── xdg-cache/              # Subprocess XDG_CACHE_HOME
 ├── logs/
@@ -52,7 +53,7 @@ All persistent state, configuration, caches, logs, and runtime sockets live unde
 
 ## 2. Subprocess Isolation, Proxy & Mirror Fallback (`SubprocessEnvironment`)
 
-Every external child process (`uv`, Python workers, `ffmpeg`) executes via `ProcessGroupRunner` with host environment variables stripped and **10 protected isolation variables** forcibly hijacked (attempts to override any of these via `extraVariables` throw `.securityPathTraversal`):
+Every external child process (`uv`, Python workers, `ffmpeg`) executes via `ProcessGroupRunner` with host environment variables stripped and **12 protected isolation variables** forcibly hijacked (attempts to override any of these via `extraVariables` throw `.securityPathTraversal`):
 
 | Protected Variable | Hijacked Value | Purpose |
 | :--- | :--- | :--- |
@@ -62,9 +63,11 @@ Every external child process (`uv`, Python workers, `ffmpeg`) executes via `Proc
 | `XDG_CACHE_HOME` | `<KITH_ROOT>/cache/xdg-cache` | Isolates XDG cache writes |
 | `HF_HOME` | `<MODELS_ROOT>/hf-cache` | Redirects Hugging Face root |
 | `HUGGINGFACE_HUB_CACHE` | `<MODELS_ROOT>/hf-cache/hub` | Prevents pinned `huggingface_hub` cache leaks |
-| `UV_CACHE_DIR` | `<KITH_ROOT>/runtime/uv/cache` | Shares wheel/package cache across venvs |
+| `HF_HUB_DISABLE_XET` | `1` | Disables Xet transport to guarantee deterministic HTTP/LFS downloads & mirror stability |
+| `UV_CACHE_DIR` | `<KITH_ROOT>/cache/uv` | Shares wheel/package cache across all 5 isolated sub-venvs |
 | `UV_PYTHON_INSTALL_DIR` | `<KITH_ROOT>/runtime/uv/python` | Isolates managed Python installs |
 | `UV_PYTHON_PREFERENCE` | `only-managed` | Blocks system/Homebrew Python leakage |
+| `UV_NO_CONFIG` | `1` | Ignores host/project `uv.toml` files to keep execution hermetically isolated |
 | `PYTHONNOUSERSITE` | `1` | Blocks `<HOME>/.local` site-packages |
 
 ### Proxy Configuration (`SubprocessProxyConfig`)

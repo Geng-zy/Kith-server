@@ -79,7 +79,7 @@ public struct SubprocessMirrorConfig: Sendable, Equatable {
 }
 
 /// Sanitized, sandboxed environment variable table for external subprocesses (`uv`, Python, `ffmpeg`).
-/// Strips unrelated host environment variables and hijacks all 10 isolation paths into `KithPaths`.
+/// Strips unrelated host environment variables and hijacks all 12 isolation/runtime keys into `KithPaths`.
 public struct SubprocessEnvironment: Sendable, Equatable {
     public static let protectedKeys: Set<String> = [
         "HOME",
@@ -88,9 +88,11 @@ public struct SubprocessEnvironment: Sendable, Equatable {
         "XDG_CACHE_HOME",
         "HF_HOME",
         "HUGGINGFACE_HUB_CACHE",
+        "HF_HUB_DISABLE_XET",
         "UV_CACHE_DIR",
         "UV_PYTHON_INSTALL_DIR",
         "UV_PYTHON_PREFERENCE",
+        "UV_NO_CONFIG",
         "PYTHONNOUSERSITE",
     ]
 
@@ -122,9 +124,11 @@ public struct SubprocessEnvironment: Sendable, Equatable {
             "XDG_CACHE_HOME": paths.xdgCacheDir.path,
             "HF_HOME": paths.hfCacheDir.path,
             "HUGGINGFACE_HUB_CACHE": hfHubCachePath,
+            "HF_HUB_DISABLE_XET": "1",
             "UV_CACHE_DIR": paths.uvCacheDir.path,
             "UV_PYTHON_INSTALL_DIR": paths.uvPythonInstallDir.path,
             "UV_PYTHON_PREFERENCE": "only-managed",
+            "UV_NO_CONFIG": "1",
             "PYTHONNOUSERSITE": "1",
         ]
 
