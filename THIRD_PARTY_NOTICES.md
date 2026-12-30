@@ -30,10 +30,10 @@
 | 组件 / 模型名称 | 基线版本 | 用途定位 | 分发与隔离方式 | 上游许可证 | 合规边界约束 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `astral-sh/uv` | `0.14.0` | 托管 Python 与 5 槽任务级独立子 venv 管理器（`venv-mflux`/`venv-sep`/`venv-svc`/`venv-colab`/`venv-matanyone2`） | 按需外部独立二进制（绝不捆绑入库或静态链接），经 `ProcessGroupRunner`（`setpgid`）与 `KithPaths` 环境变量劫持隔离调用 | Apache-2.0 OR MIT | 共享 `UV_CACHE_DIR`（`<KITH_ROOT>/cache/uv`）与 `UV_PYTHON_INSTALL_DIR`（`<KITH_ROOT>/runtime/uv/python`），锁死 `UV_PYTHON_PREFERENCE=only-managed` / `UV_NO_CONFIG=1` 与 `uv.lock` 零预览门禁，严禁污染宿主目录 |
-| `mflux` | `0.25.0` | Apple Silicon 本地 MLX 图像生成引擎 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程 | MIT | 严禁 IM 端静默下载 |
+| `mflux` | `0.25.0` | Apple Silicon 本地 MLX 图像生成引擎 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程 | MIT | 严禁 IM 端静默下载；强制 `--low-ram`、三档动态 `--mlx-cache-limit-gb`、`HF_HUB_OFFLINE=1` 与 `truststore` 隔离 |
 | `FLUX 3 Image Klein` | 上游官方版 | 进阶本地图像生成模型权重 | 按需外部下载，不入仓库 | 上游专属/非商业或特定权重许可（以官方页为准） | 首次启用前桌面端强制许可确认弹窗 |
 | `Qwen-Image 2.1` | 上游官方版 | 进阶本地图像生成与编辑模型权重 | 按需外部下载，不入仓库 | 上游 Qwen 模型许可（以官方页为准） | 首次启用前桌面端强制许可确认弹窗 |
-| `google-colab-cli` | `0.8.1` | Google Colab 远程 GPU 生图卸载工具 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程 | Apache-2.0 | 仅经用户授权后触发远程执行 |
+| `google-colab-cli` | `0.8.1` | Google Colab 远程 GPU 生图卸载工具 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程（绝不捆绑入库，经 `-pgid` 回收） | Apache-2.0 | 仅经用户授权后触发远程执行；正常结束、报错或取消均无条件销毁远端 VM 防费用泄漏 |
 | `audio-separator` | `0.49.2` | 翻唱双段 RoFormer 人声/伴奏/混响分离 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程 | MIT | 仅作为独立子进程运行 |
 | `Soul-AILab/SoulX-Singer` | 上游锁 Commit | 零样本歌声转换（SVC 模式） | 按需 `uv` 子 venv（`Python 3.12.16` 兼容隔离）独立子进程 | Apache-2.0 | 不入仓库；与现代栈子 venv 隔离防依赖冲突 |
 | `GiantAILab/YingMusic-SVC` | 上游锁 Commit | 零样本歌声转换（SVC 备选引擎） | 按需 `uv` 子 venv（`Python 3.12.16` 兼容隔离）独立子进程 | MIT | 不入仓库；与现代栈子 venv 隔离防依赖冲突 |
