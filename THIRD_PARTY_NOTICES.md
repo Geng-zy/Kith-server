@@ -21,6 +21,24 @@
 | `asg017/sqlite-vec` | `v0.1.9` (`e9f598ab`) | 本地嵌入式 Float32 向量余弦检索扩展（最终实机选定） | 静态 C 合并目标（`Sources/CSQLiteVec` + GRDB `prepareDatabase` 连接级 `sqlite3_vec_init`） | MIT OR Apache-2.0 | 规避 macOS 系统 `libsqlite3` 禁用 `sqlite3_load_extension` / 弃用 `sqlite3_auto_extension` 与 `.app/Contents/Frameworks` 硬编码路径摩擦 |
 | `sqliteai/sqlite-vector` | `1.2.0` | 原评估主选向量扩展（已弃用，未接入） | 未引入 | Apache-2.0 | 实测其 Swift 包硬编码 `.app/Contents/Frameworks/vector.framework` 且依赖 macOS 系统 SQLite 缺失的 `sqlite3_load_extension` |
 
+### SwiftPM 传递依赖与内嵌组件（与 `Package.resolved` 15 项精确锁版 100% 对账）
+
+以下全部 11 项传递依赖均由上述 4 个直连 SwiftPM 包拉入，全部精确锁定稳定正式版（0 预览版、0 GPL/AGPL 静态链接）：
+
+| `Package.resolved` Identity | 上游仓库 | 锁定正式版本 | 上游许可证 | 备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| `eventsource` | `mattt/EventSource` | `1.6.1` | MIT | `swift-huggingface` 传递依赖 |
+| `swift-asn1` | `apple/swift-asn1` | `1.8.1` | Apache-2.0（含 Swift Runtime Library Exception） | `swift-crypto` 传递依赖 |
+| `swift-collections` | `apple/swift-collections` | `1.7.8` | Apache-2.0（含 Swift Runtime Library Exception） | MLX / Transformers 集合数据结构传递依赖 |
+| `swift-crypto` | `apple/swift-crypto` | `4.5.2` | Apache-2.0（含 Swift Runtime Library Exception） | `swift-transformers` / `mlx-swift-lm` 传递依赖 |
+| `swift-huggingface` | `huggingface/swift-huggingface` | `1.0.2` | Apache-2.0 | `mlx-swift-lm` / `mlx-audio-swift` 模型拉取元数据传递依赖 |
+| `swift-jinja` | `huggingface/swift-jinja` | `3.4.0` | Apache-2.0 | `swift-transformers` 对话模板引擎传递依赖 |
+| `swift-numerics` | `apple/swift-numerics` | `1.1.1` | Apache-2.0（含 Swift Runtime Library Exception） | `mlx-swift` 数值类型传递依赖 |
+| `swift-syntax` | `swiftlang/swift-syntax` | `603.0.2` | Apache-2.0（含 Swift Runtime Library Exception） | 编译期 Swift 宏传递依赖 |
+| `swift-transformers` | `huggingface/swift-transformers` | `1.4.0` | Apache-2.0 | `mlx-swift-lm` / `mlx-audio-swift` 分词器传递依赖 |
+| `yyjson` | `ibireme/yyjson` | `0.13.0` | MIT | `mlx-swift-lm` 高性能 JSON C 传递依赖 |
+| `zstd` | `facebook/zstd` | `1.6.0` | BSD-3-Clause（双许可中选用 BSD-3-Clause，零 GPL 静态链接） | `mlx-swift` / 模型权重压缩传递依赖 |
+
 ---
 
 ## 二、按需外部下载与独立进程隔离组件清单
