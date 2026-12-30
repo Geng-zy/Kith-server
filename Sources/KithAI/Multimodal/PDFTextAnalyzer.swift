@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
+import Darwin
 import Foundation
 import KithContracts
 import KithCore
@@ -66,6 +67,23 @@ public enum PDFTextAnalyzer: Sendable {
                 code: .securityPathTraversal,
                 userFacingSummaryKey: "error.security.path_traversal",
                 diagnosticDetail: "PDF URL escapes allowed roots.",
+            )
+        }
+        var st = stat()
+        guard Darwin.lstat(safeURL.path, &st) == 0, (st.st_mode & S_IFMT) == S_IFREG else {
+            throw KithDomainError(
+                code: .securityPathTraversal,
+                userFacingSummaryKey: "error.security.path_traversal",
+                diagnosticDetail: "PDF target must be a regular file inside allowed roots.",
+            )
+        }
+        let attrs = try FileManager.default.attributesOfItem(atPath: safeURL.path)
+        let fileSize = (attrs[.size] as? NSNumber)?.intValue ?? 0
+        guard fileSize > 0, fileSize <= maxPDFBytes else {
+            throw KithDomainError(
+                code: .invalidContractFormat,
+                userFacingSummaryKey: "error.gentle.title",
+                diagnosticDetail: "PDF file size (\(fileSize) bytes) is empty or exceeds 50 MB limit before mapping.",
             )
         }
         let data = try Data(contentsOf: safeURL, options: [.mappedIfSafe])
