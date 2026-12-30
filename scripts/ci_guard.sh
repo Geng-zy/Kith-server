@@ -367,6 +367,181 @@ else
   fail "KithApp zero-hardcoded UI string guard failed."
 fi
 
+echo "=== 8. 100% MITNC-1.1 SPDX License Header Coverage ==="
+if python3 - <<'PY'
+import glob, sys
+
+expected_spdx = "SPDX-License-Identifier: LicenseRef-MITNC-1.1"
+swift_files = ["Package.swift"] + sorted(glob.glob("Sources/**/*.swift", recursive=True)) + sorted(glob.glob("Tests/**/*.swift", recursive=True))
+missing = []
+for path in swift_files:
+    try:
+        head = open(path, encoding="utf-8").read().splitlines()[:5]
+    except OSError as exc:
+        missing.append(f"{path} (read error: {exc})")
+        continue
+    if not any(expected_spdx in line for line in head):
+        missing.append(path)
+
+if missing:
+    for item in missing:
+        print(f"[MISSING_SPDX] {item}", file=sys.stderr)
+    sys.exit(1)
+
+print(f"Verified {len(swift_files)}/{len(swift_files)} Swift files carry {expected_spdx}.")
+PY
+then
+  pass "100% MITNC-1.1 SPDX header coverage passed."
+else
+  fail "One or more Swift files are missing SPDX-License-Identifier: LicenseRef-MITNC-1.1."
+fi
+
+echo "=== 9. Dependency / THIRD_PARTY_NOTICES Reconciliation & Zero RVC/GPL Static Links ==="
+if python3 - <<'PY'
+import glob, json, re, sys
+
+resolved = json.load(open("Package.resolved", encoding="utf-8"))
+pins = resolved.get("pins", [])
+notices_text = open("THIRD_PARTY_NOTICES.md", encoding="utf-8").read().lower()
+
+prerelease_re = re.compile(r"(alpha|beta|rc|dev|nightly)", re.IGNORECASE)
+forbidden_pkg_tokens = ["anthro" + "pic", "clau" + "de", "rvc", "rubberband", "gpl"]
+
+errors = []
+if not pins:
+    errors.append("Package.resolved contains zero pins.")
+
+for pin in pins:
+    ident = (pin.get("identity") or "").strip()
+    ident_lower = ident.lower()
+    location_lower = (pin.get("location") or "").lower()
+    state = pin.get("state") or {}
+    version = (state.get("version") or "").strip()
+    branch = (state.get("branch") or "").strip()
+
+    if not ident:
+        errors.append("Package.resolved entry missing identity.")
+        continue
+    if branch:
+        errors.append(f"[BRANCH_PIN] {ident} uses forbidden branch '{branch}'.")
+    if not version or prerelease_re.search(version):
+        errors.append(f"[PRERELEASE_PIN] {ident} has empty or prerelease version '{version}'.")
+    for tok in forbidden_pkg_tokens:
+        if tok in ident_lower or tok in location_lower:
+            errors.append(f"[FORBIDDEN_PACKAGE] {ident} ({location_lower}) matches forbidden token '{tok}'.")
+    if ident_lower not in notices_text:
+        errors.append(f"[UNLISTED_NOTICE] Package.resolved pin '{ident}' ({version}) is missing from THIRD_PARTY_NOTICES.md.")
+
+if not glob.glob("Sources/CSQLiteVec/**/*", recursive=True):
+    errors.append("[MISSING_VENDORED] Sources/CSQLiteVec directory is missing.")
+elif "sqlite-vec" not in notices_text:
+    errors.append("[UNLISTED_NOTICE] Vendored sqlite-vec is missing from THIRD_PARTY_NOTICES.md.")
+
+def strip_comments_preserving_strings(src: str) -> str:
+    out, i, n = [], 0, len(src)
+    while i < n:
+        if src[i:i+3] == '"""':
+            out.append('"""')
+            i += 3
+            while i < n and src[i:i+3] != '"""':
+                if src[i] == '\\' and i + 1 < n:
+                    out.append(src[i:i+2]); i += 2
+                else:
+                    out.append(src[i]); i += 1
+            if i < n:
+                out.append('"""'); i += 3
+            continue
+        if src[i] == '"':
+            out.append('"'); i += 1
+            while i < n and src[i] != '"':
+                if src[i] == '\\' and i + 1 < n:
+                    out.append(src[i:i+2]); i += 2
+                else:
+                    out.append(src[i]); i += 1
+            if i < n:
+                out.append('"'); i += 1
+            continue
+        if src[i:i+2] == "//":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if src[i:i+2] == "/*":
+            depth = 1
+            i += 2
+            while i < n and depth > 0:
+                if src[i:i+2] == "/*":
+                    depth += 1; i += 2
+                elif src[i:i+2] == "*/":
+                    depth -= 1; i += 2
+                else:
+                    if src[i] == "\n":
+                        out.append("\n")
+                    i += 1
+            continue
+        out.append(src[i])
+        i += 1
+    return "".join(out)
+
+rvc_code_re = re.compile(r"\b(?:rvc|rvc_webui|retrieval[-_]based[-_]voice[-_]conversion)\b", re.IGNORECASE)
+for path in ["Package.swift"] + sorted(glob.glob("Sources/**/*.swift", recursive=True)):
+    cleaned = strip_comments_preserving_strings(open(path, encoding="utf-8").read())
+    for m in rvc_code_re.finditer(cleaned):
+        line_no = cleaned.count("\n", 0, m.start()) + 1
+        errors.append(f"[FORBIDDEN_RVC_CODE] {path}:{line_no}: detected forbidden RVC reference '{m.group(0)}' in code/manifest.")
+
+if errors:
+    for err in errors:
+        print(err, file=sys.stderr)
+    sys.exit(1)
+
+print(f"Verified all {len(pins)} Package.resolved pins + vendored sqlite-vec reconciled in THIRD_PARTY_NOTICES.md, 0 prerelease, 0 RVC/GPL static links.")
+PY
+then
+  pass "Dependency / THIRD_PARTY_NOTICES reconciliation and zero RVC/GPL static link check passed."
+else
+  fail "Dependency / THIRD_PARTY_NOTICES reconciliation or zero RVC/GPL check failed."
+fi
+
+echo "=== 10. Governance & Living Documentation Completeness + License Baseline ==="
+REQUIRED_DOCS=(
+  "LICENSE"
+  "THIRD_PARTY_NOTICES.md"
+  "CONTRIBUTING.md"
+  "SECURITY.md"
+  "README.md"
+  "ARCHITECTURE.md"
+  "CHANGELOG.md"
+  "AGENTS.md"
+  "docs/API.md"
+  "docs/CONFIG.md"
+  "docs/UPGRADING.md"
+  "docs/DEV_SIGNING.md"
+  "docs/BENCHMARKS.md"
+)
+doc_errors=0
+for doc in "${REQUIRED_DOCS[@]}"; do
+  if [[ ! -s "$doc" ]]; then
+    echo "[MISSING_DOC] Required governance/living doc missing or empty: $doc" >&2
+    doc_errors=$((doc_errors + 1))
+  fi
+done
+
+if ! grep -q "MIT + No Capture" LICENSE || ! grep -q "1.1" LICENSE || ! grep -q "LicenseRef-MITNC-1.1" LICENSE; then
+  echo "[LICENSE_DRIFT] LICENSE must declare MIT + No Capture License 1.1 (LicenseRef-MITNC-1.1)." >&2
+  doc_errors=$((doc_errors + 1))
+fi
+
+if ! bash -n scripts/ci_guard.sh || ! bash -n scripts/xcode_test_gate.sh; then
+  echo "[SCRIPT_SYNTAX] Shell syntax validation failed for CI scripts." >&2
+  doc_errors=$((doc_errors + 1))
+fi
+
+if (( doc_errors > 0 )); then
+  fail "Governance/living doc completeness or license/script baseline check failed ($doc_errors issue(s))."
+else
+  pass "All 13 governance & living docs present/non-empty, MITNC-1.1 baseline intact, and CI scripts syntax-clean."
+fi
+
 if (( failures > 0 )); then
   echo "CI guard finished with $failures failure(s)." >&2
   exit 1

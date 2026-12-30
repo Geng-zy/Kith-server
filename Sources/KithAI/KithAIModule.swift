@@ -34,4 +34,15 @@ public enum KithAIModule: Sendable {
             values: values,
         )
     }
+
+    /// Applies an `MLX.Memory.cacheLimit` budget in bytes, clears GPU cache, and restores the prior limit.
+    @discardableResult
+    public static func applyAndClearMLXCacheLimit(bytes: Int) -> (previousLimit: Int, appliedLimit: Int) {
+        let previous = Memory.cacheLimit
+        Memory.cacheLimit = max(0, bytes)
+        let applied = Memory.cacheLimit
+        Memory.clearCache()
+        Memory.cacheLimit = previous
+        return (previous, applied)
+    }
 }

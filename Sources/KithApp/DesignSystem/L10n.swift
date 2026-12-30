@@ -9,9 +9,7 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case appName = "app.name"
     case navWorkbench = "nav.workbench"
     case navMemory = "nav.memory"
-    case navEvolution = "nav.evolution"
     case navStorage = "nav.storage"
-    case navSettings = "nav.settings"
 
     // Curated Liquid Glass theme presets
     case themePresetAuroraMistName = "theme.preset.aurora_mist.name"
@@ -23,18 +21,10 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case themePresetMidnightVelvetName = "theme.preset.midnight_velvet.name"
     case themePresetMidnightVelvetDesc = "theme.preset.midnight_velvet.desc"
 
-    // Appearance, custom palette, contrast & import/export
+    // Appearance & theme import validation
     case themeAppearanceSystem = "theme.appearance.system"
     case themeAppearanceLight = "theme.appearance.light"
     case themeAppearanceDark = "theme.appearance.dark"
-    case themePaletteTitle = "theme.palette.title"
-    case themePaletteHueShift = "theme.palette.hue_shift"
-    case themePaletteSaturation = "theme.palette.saturation"
-    case themePaletteGlassIntensity = "theme.palette.glass_intensity"
-    case themePaletteCharacterAccent = "theme.palette.character_accent"
-    case themeContrastAutoCorrected = "theme.contrast.auto_corrected"
-    case themeExportButton = "theme.export.button"
-    case themeImportButton = "theme.import.button"
     case themeImportInvalid = "theme.import.invalid"
 
     // Window & 6-item menu bar control card
@@ -51,7 +41,6 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case menuBarStatusHealthHealthy = "menubar.status.health_healthy"
     case menuBarStatusHealthDegraded = "menubar.status.health_degraded"
     case menuBarStatusHealthOffline = "menubar.status.health_offline"
-    case menuBarStatusOutreachPaused = "menubar.status.outreach_paused"
     case menuBarActionPauseOutreach = "menubar.action.pause_outreach"
     case menuBarActionResumeOutreach = "menubar.action.resume_outreach"
     case menuBarActionQuitKith = "menubar.action.quit_kith"
@@ -74,10 +63,7 @@ public enum L10nKey: String, CaseIterable, Sendable, Codable {
     case leaseKindBackupOrMigration = "lease.kind.backup_or_migration"
 
     // Common buttons & gentle two-layer error templates
-    case commonSave = "common.save"
     case commonCancel = "common.cancel"
-    case commonRetry = "common.retry"
-    case commonReset = "common.reset"
     case commonCopySanitizedDiagnostics = "common.copy_sanitized_diagnostics"
     case errorGentleTitle = "error.gentle.title"
     case errorGentleSubtitle = "error.gentle.subtitle"
