@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 7 / Step 37 完成（MediaRouter + mflux/云端 SSRF/Colab 三轨生图后端全部通过），待推进 Step 38a`
+- **当前阶段**：`Phase 7 / Step 38a 完成（双段 RoFormer 分离、SoulX-Singer/YingMusic-SVC A/B 适配、干声缓存自动失效与独立子目录清理通过，零 RVC），待推进 Step 38b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
