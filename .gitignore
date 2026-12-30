@@ -10,9 +10,9 @@ DerivedData/
 secrets.enc
 kith_master_handoff.md
 kith_air_master_guide.md
-models/
-runtime/
-cache/
+/models/
+/runtime/
+/cache/
 *.safetensors
 *.pth
 *.index

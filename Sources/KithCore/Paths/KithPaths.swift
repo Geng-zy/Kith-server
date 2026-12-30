@@ -122,25 +122,41 @@ public struct KithPaths: Sendable, Equatable {
         managedBinDir.appendingPathComponent("ffmpeg", isDirectory: false)
     }
 
+    public var managedUVFile: URL {
+        managedBinDir.appendingPathComponent("uv", isDirectory: false)
+    }
+
     public var uvRootDir: URL {
         runtimeDir.appendingPathComponent("uv", isDirectory: true)
     }
 
+    public var uvRuntimeDir: URL {
+        uvRootDir
+    }
+
     public var uvCacheDir: URL {
-        uvRootDir.appendingPathComponent("cache", isDirectory: true)
+        cacheDir.appendingPathComponent("uv", isDirectory: true)
     }
 
     public var uvPythonInstallDir: URL {
-        uvRootDir.appendingPathComponent("python", isDirectory: true)
+        uvRuntimeDir.appendingPathComponent("python", isDirectory: true)
+    }
+
+    public var uvVenvsDir: URL {
+        uvRuntimeDir.appendingPathComponent("venvs", isDirectory: true)
     }
 
     public var venvsDir: URL {
-        runtimeDir.appendingPathComponent("venvs", isDirectory: true)
+        uvVenvsDir
     }
 
     public func venvDirectory(named name: String) throws -> URL {
         try Self.validateIdentifier(name, fieldName: "venvName")
-        return venvsDir.appendingPathComponent(name, isDirectory: true)
+        return uvVenvsDir.appendingPathComponent(name, isDirectory: true)
+    }
+
+    public func subVenvDirectory(for kind: UVSubVenvKind) -> URL {
+        uvVenvsDir.appendingPathComponent(kind.directoryName, isDirectory: true)
     }
 
     public var sandboxHomeDir: URL {

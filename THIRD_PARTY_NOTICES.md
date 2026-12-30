@@ -29,7 +29,7 @@
 
 | 组件 / 模型名称 | 基线版本 | 用途定位 | 分发与隔离方式 | 上游许可证 | 合规边界约束 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `astral-sh/uv` | `0.14.0` | 托管 Python 与任务级独立子 venv 管理器 | 外部独立二进制，环境变量经 `KithPaths` 劫持 | Apache-2.0 OR MIT | 共享 `UV_CACHE_DIR`，严禁污染宿主目录 |
+| `astral-sh/uv` | `0.14.0` | 托管 Python 与 5 槽任务级独立子 venv 管理器（`venv-mflux`/`venv-sep`/`venv-svc`/`venv-colab`/`venv-matanyone2`） | 按需外部独立二进制（绝不捆绑入库或静态链接），经 `ProcessGroupRunner`（`setpgid`）与 `KithPaths` 环境变量劫持隔离调用 | Apache-2.0 OR MIT | 共享 `UV_CACHE_DIR`（`<KITH_ROOT>/cache/uv`）与 `UV_PYTHON_INSTALL_DIR`（`<KITH_ROOT>/runtime/uv/python`），锁死 `UV_PYTHON_PREFERENCE=only-managed` / `UV_NO_CONFIG=1` 与 `uv.lock` 零预览门禁，严禁污染宿主目录 |
 | `mflux` | `0.25.0` | Apple Silicon 本地 MLX 图像生成引擎 | 按需 `uv` 子 venv（`Python 3.14.11`）独立子进程 | MIT | 严禁 IM 端静默下载 |
 | `FLUX 3 Image Klein` | 上游官方版 | 进阶本地图像生成模型权重 | 按需外部下载，不入仓库 | 上游专属/非商业或特定权重许可（以官方页为准） | 首次启用前桌面端强制许可确认弹窗 |
 | `Qwen-Image 2.1` | 上游官方版 | 进阶本地图像生成与编辑模型权重 | 按需外部下载，不入仓库 | 上游 Qwen 模型许可（以官方页为准） | 首次启用前桌面端强制许可确认弹窗 |
