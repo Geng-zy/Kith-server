@@ -173,7 +173,7 @@ echo "[PASS] Packaged $BUNDLE_COUNT SwiftPM resource bundles into Contents/Resou
 
 echo "=== 3. Inside-out Hardened Runtime Signing (No App Sandbox) ==="
 TIMESTAMP_ARGS=(--timestamp=none)
-if [[ "$SIGN_IDENTITY" != "-" ]]; then
+if [[ "$SIGN_IDENTITY" == "Developer ID Application:"* || "${KITH_CODESIGN_TIMESTAMP:-0}" == "1" ]]; then
   TIMESTAMP_ARGS=(--timestamp)
 fi
 /usr/bin/xattr -cr "$APP_DIR"

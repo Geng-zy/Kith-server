@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 9 / Step 43a 完成（ReleaseUpdateChecker + Hardened Runtime package_dmg.sh 与真机打包验收通过），待审阅后启动 Step 43b`
+- **当前阶段**：`Phase 9 / Step 43 完成（ReleaseUpdateChecker + package_dmg.sh + verify_release_bundle.sh 5 项全检 + 冷启动/加密搬家回归全绿），待审阅后启动 Step 44a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
