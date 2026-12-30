@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 8 细化技术规格书（docs/specs/08-verification-benchmark-and-security.md）已起草，待审阅确认后启动 Step 40a`
+- **当前阶段**：`Phase 8 / Step 40a 完成（ProcessMemoryMetrics 物理内存采样与零敏感泄露脱敏诊断 .zip 打包器通过真 unzip 全条目零泄露自证），待推进 Step 40b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
