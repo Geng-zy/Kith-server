@@ -1,0 +1,221 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+name: Kith-server Release (DMG & Homebrew Tap)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Strict MAJOR.MINOR.PATCH release version (e.g. 1.0.0)"
+        required: true
+        type: string
+        default: "1.0.0"
+      dry_run:
+        description: "Build, verify, render Cask, and upload artifacts without publishing Release/Tap"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-macos-arm64:
+    name: Build, Verify & Release macOS arm64 DMG + Homebrew Cask
+    runs-on: xcode-27
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Resolve and validate strict SemVer release metadata
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            [[ "$REF_NAME" == v* ]] || { echo "[FAIL] Release tag must start with 'v' (got: $REF_NAME)." >&2; exit 1; }
+            VERSION="${REF_NAME#v}"
+            DRY_RUN="false"
+          else
+            VERSION="${INPUT_VERSION#v}"
+            DRY_RUN="${INPUT_DRY_RUN:-true}"
+          fi
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "[FAIL] Only strict stable MAJOR.MINOR.PATCH versions are allowed (got: '$VERSION')." >&2
+            exit 1
+          fi
+          {
+            echo "version=$VERSION"
+            echo "tag=v$VERSION"
+            echo "dmg_name=Kith-${VERSION}-arm64.dmg"
+            echo "dry_run=$DRY_RUN"
+          } >> "$GITHUB_OUTPUT"
+          echo "[PASS] Resolved release version=$VERSION tag=v$VERSION dry_run=$DRY_RUN"
+
+      - name: Auto-select latest stable Xcode (Swift >= 6.3) & verify Metal Toolchain
+        run: |
+          set -euo pipefail
+          best_app=""
+          best_key="00000.00000.00000.00000"
+          for app in /Applications/Xcode*.app; do
+            [[ -d "$app" ]] || continue
+            lower_name=$(basename "$app" | tr '[:upper:]' '[:lower:]')
+            if [[ "$lower_name" == *beta* || "$lower_name" == *rc* || "$lower_name" == *release_candidate* ]]; then
+              continue
+            fi
+            swift_bin="$app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+            xcodebuild_bin="$app/Contents/Developer/usr/bin/xcodebuild"
+            [[ -x "$swift_bin" && -x "$xcodebuild_bin" ]] || continue
+            swift_ver=$("$swift_bin" --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            [[ -n "$swift_ver" ]] || continue
+            s_major=${swift_ver%%.*}
+            s_minor=${swift_ver#*.}
+            if (( s_major < 6 || (s_major == 6 && s_minor < 3) )); then continue; fi
+            xcode_ver=$(DEVELOPER_DIR="$app/Contents/Developer" "$xcodebuild_bin" -version 2>/dev/null | sed -nE 's/^Xcode ([0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+            x_major=${xcode_ver%%.*}
+            x_minor=${xcode_ver#*.}
+            sort_key=$(printf '%05d.%05d.%05d.%05d' "$s_major" "$s_minor" "${x_major:-0}" "${x_minor:-0}")
+            if [[ "$sort_key" > "$best_key" ]]; then
+              best_key="$sort_key"
+              best_app="$app"
+            fi
+          done
+          [[ -n "$best_app" ]] || { echo "[FAIL] No stable Xcode (Swift >= 6.3) found." >&2; exit 1; }
+          sudo xcode-select -s "$best_app/Contents/Developer"
+          xcodebuild -version
+          swift --version
+          xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+
+      - name: Run static governance guard and mandatory xcodebuild MLX test gate
+        run: |
+          set -euo pipefail
+          bash scripts/ci_guard.sh
+          bash scripts/xcode_test_gate.sh
+
+      - name: Package Hardened Runtime Kith.app and UDZO DMG
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          KITH_SIGN_IDENTITY: ${{ vars.KITH_SIGN_IDENTITY || '-' }}
+        run: |
+          set -euo pipefail
+          bash scripts/package_dmg.sh --version "$VERSION" --output-dir dist
+
+      - name: Run 5-gate release bundle verification
+        env:
+          DMG_NAME: ${{ steps.meta.outputs.dmg_name }}
+        run: |
+          set -euo pipefail
+          bash scripts/verify_release_bundle.sh \
+            --app dist/Kith.app \
+            --dmg "dist/${DMG_NAME}" \
+            --checksums dist/SHA256SUMS.txt
+
+      - name: Render and syntax-check Homebrew Tap Cask
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          DMG_NAME: ${{ steps.meta.outputs.dmg_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/Casks
+          python3 - <<'PY'
+          import os, re, sys
+          version = os.environ["VERSION"]
+          dmg_name = os.environ["DMG_NAME"]
+          checksum_lines = open("dist/SHA256SUMS.txt", encoding="utf-8").read().splitlines()
+          sha = None
+          for line in checksum_lines:
+              m = re.match(r"^([0-9a-f]{64})\s+\*?(.+)$", line.strip())
+              if m and m.group(2) == dmg_name:
+                  sha = m.group(1)
+                  break
+          if not sha:
+              print(f"[FAIL] Could not extract 64-hex SHA-256 for {dmg_name}.", file=sys.stderr)
+              sys.exit(1)
+          template = open("packaging/homebrew/kith.rb", encoding="utf-8").read()
+          rendered, v_count = re.subn(r'^(\s*version\s+)"[^"]+"', rf'\1"{version}"', template, count=1, flags=re.MULTILINE)
+          rendered, s_count = re.subn(r'^(\s*sha256\s+):no_check', rf'\1"{sha}"', rendered, count=1, flags=re.MULTILINE)
+          assert v_count == 1 and s_count == 1, f"Template substitution mismatch: v={v_count}, s={s_count}"
+          assert ":no_check" not in rendered, "Rendered Cask must not contain :no_check"
+          assert f'version "{version}"' in rendered and f'sha256 "{sha}"' in rendered
+          with open("dist/Casks/kith.rb", "w", encoding="utf-8") as out:
+              out.write(rendered)
+          print(f"[PASS] Rendered dist/Casks/kith.rb (version={version}, sha256={sha[:12]}...)")
+          PY
+          /usr/bin/ruby -c dist/Casks/kith.rb
+
+      - name: Upload release and audit artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: kith-release-v${{ steps.meta.outputs.version }}-arm64
+          if-no-files-found: error
+          path: |
+            dist/Kith-${{ steps.meta.outputs.version }}-arm64.dmg
+            dist/SHA256SUMS.txt
+            dist/Casks/kith.rb
+
+      - name: Publish GitHub Release (idempotent)
+        if: steps.meta.outputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          DMG_NAME: ${{ steps.meta.outputs.dmg_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/${DMG_NAME}" dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" "dist/${DMG_NAME}" dist/SHA256SUMS.txt \
+              --title "Kith ${TAG}" \
+              --generate-notes
+          fi
+
+      - name: Sync rendered Cask to Homebrew Tap (graceful skip without token)
+        if: steps.meta.outputs.dry_run != 'true'
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAP_REPO: Geng-zy/homebrew-tap
+        run: |
+          set -euo pipefail
+          if [[ -z "$TAP_TOKEN" ]]; then
+            echo "[INFO] HOMEBREW_TAP_TOKEN secret is not configured; skipping automatic Tap push."
+            echo "[INFO] Configure Settings -> Secrets -> HOMEBREW_TAP_TOKEN, or download dist/Casks/kith.rb from this run's artifacts and push it to ${TAP_REPO}."
+            exit 0
+          fi
+          TAP_WORK="$(mktemp -d)"
+          cleanup() { rm -rf "$TAP_WORK"; }
+          trap cleanup EXIT
+          ASKPASS="$TAP_WORK/git-askpass.sh"
+          cat <<'EOF' > "$ASKPASS"
+          #!/usr/bin/env bash
+          case "$1" in
+            *Username*) printf '%s\n' "x-access-token" ;;
+            *) printf '%s\n' "${TAP_TOKEN}" ;;
+          esac
+          EOF
+          chmod 0700 "$ASKPASS"
+          GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ASKPASS" \
+            git clone --depth 1 "https://github.com/${TAP_REPO}.git" "$TAP_WORK/tap"
+          mkdir -p "$TAP_WORK/tap/Casks"
+          cp dist/Casks/kith.rb "$TAP_WORK/tap/Casks/kith.rb"
+          cd "$TAP_WORK/tap"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/kith.rb
+          if git diff --cached --quiet; then
+            echo "[INFO] Homebrew Tap Cask is already up to date for v${VERSION}."
+            exit 0
+          fi
+          git commit -m "chore(cask): update kith to v${VERSION}"
+          GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ASKPASS" git push origin HEAD
+          echo "[PASS] Synced Casks/kith.rb v${VERSION} to ${TAP_REPO}."

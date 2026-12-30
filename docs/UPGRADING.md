@@ -58,10 +58,31 @@ On database open, `CharacterDatabaseStore` runs `PRAGMA quick_check`:
 
 ---
 
-## 5. Rolling Backups & Encrypted Migration Bundles (Planned — Phase 2 Step 16)
+## 5. Rolling Backups & Encrypted Migration Bundles
 
-Planned Phase 2 Step 16 will complete the end-to-end backup and rollback workflow under `<KITH_ROOT>/backups/`:
+`Kith-server v1.0.0` ships with an end-to-end backup, verification, and rollback workflow rooted under `<KITH_ROOT>/backups/`:
 
-- **7-Day Rolling Local Snapshots**: Consistent online snapshots created via SQLite `VACUUM INTO` (safe under active WAL traffic) without stopping `KithDaemon`.
-- **Encrypted Migration Bundles**: Portable archive containing character databases, `owner_card.json`, settings, and passphrase-encrypted `secrets.enc` (AES-256-GCM + PBKDF2-HMAC-SHA256) with read-only pre-import verification and automatic pre-restore safety backup.
+- **7-Day Rolling Local Snapshots (`RollingSnapshotManager`)**: Creates consistent online SQLite snapshots via `VACUUM INTO` (safe under active WAL traffic without stopping `KithDaemon`), automatically prunes snapshots older than the 7-day retention window, and captures dedicated `pre-restore` and `pre-fresh-start` safety baselines before destructive or restore operations.
+- **Encrypted Migration Bundles (`EncryptedMigrationArchive`)**: Exports and restores portable `.kma` archives containing character databases, `owner_card.json`, configuration, and passphrase-encrypted secrets (AES-256-GCM + PBKDF2-HMAC-SHA256) with strict Zip-Slip path containment, read-only pre-import verification (`verifyArchive`) that rejects wrong passphrases or tampered archives before mutating local data, and automatic pre-restore safety backups.
 - **Tombstone Anti-Resurrection**: Restoring or merging older snapshots respects the `memory_deletions` tombstone ledger so physically deleted messages, facts, or traits never reappear.
+
+---
+
+## 6. Upgrading `Kith-server` Releases (`v1.0.0+`)
+
+- **Non-Intrusive Update Checks (`ReleaseUpdateChecker`)**: `Kith-server` checks GitHub Releases over HTTPS with hop-by-hop `SSRFGuard` validation, strictly ignores draft and prerelease tags, and only surfaces an in-app SemVer update notice when a newer stable release is available. It never executes silent self-updates or background binary downloads.
+- **Channel A — GitHub Releases `.dmg`**:
+  1. Quit **Kith.app** from the menu bar (which gracefully shuts down `KithDaemon`).
+  2. Download the new `Kith-<version>-arm64.dmg` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Geng-zy/Kith-server/releases) and verify integrity with `shasum -a 256 -c SHA256SUMS.txt`.
+  3. Mount the `.dmg` and replace `/Applications/Kith.app`. All user data and encrypted secrets stored under `<KITH_ROOT>` are preserved automatically and migrated forward on launch.
+- **Channel B — Homebrew Tap Cask**:
+  ```bash
+  brew upgrade --cask kith
+  ```
+- **Source-Built Release Bundle Verification**: When building `.app` / `.dmg` bundles locally from source via `scripts/package_dmg.sh`, verify all 5 release gates before replacing an existing installation:
+  ```bash
+  bash scripts/verify_release_bundle.sh \
+    --app dist/Kith.app \
+    --dmg dist/Kith-<version>-arm64.dmg \
+    --checksums dist/SHA256SUMS.txt
+  ```

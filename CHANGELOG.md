@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-31
+
 ### Added
 - **Phase 0 — Repository Governance & Stable Dependency Lock**:
   - Established public repository governance (`AGENTS.md`, `LICENSE` under `LicenseRef-MITNC-1.0`, `THIRD_PARTY_NOTICES.md`), completed 127/127 legacy audit batches, froze the slimmed v1.0 architecture blueprint (`kith_build_blueprint.md`), and locked exact stable dependencies (`mlx-swift 0.33.1`, `mlx-swift-lm 3.33.0`, `mlx-audio-swift 0.2.2`, `GRDB.swift 7.12.1`).
@@ -229,6 +231,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Phase 8 (Step 42b, Phase 8 Complete) — Release-Grade 10-Check Static Compliance Gate & Full Dependency Notice Reconciliation**:
   - Reconciled `THIRD_PARTY_NOTICES.md` with all 15 exact-pinned packages in `Package.resolved` (4 direct + 11 transitive SwiftPM packages verified against live upstream license files, plus vendored `sqlite-vec v0.1.9`, 0 prerelease, 0 GPL static links).
   - Upgraded `scripts/ci_guard.sh` from 7 to 10 macOS+Linux portable release-grade checks: `#8` 100% `SPDX-License-Identifier: LicenseRef-MITNC-1.1` coverage across all Swift files, `#9` `Package.resolved` zero-prerelease & `THIRD_PARTY_NOTICES.md` 100% reconciliation + zero code/manifest RVC/GPL static links, and `#10` 13-file governance & living-doc completeness + `MITNC-1.1` license baseline + CI script `bash -n` syntax validation.
+- **Phase 9 (Step 43a) — Sparkle-Free Release Update Checker & Hardened Runtime `.app`/`.dmg` Packaging**:
+  - Added `Sources/KithCore/Release/ReleaseUpdateChecker.swift` (`SemanticVersion`, `ReleaseUpdateNotice`, `ReleaseUpdateStatus`, `ReleaseUpdateTransport`, `URLSessionReleaseUpdateTransport`, `ReleaseUpdateChecker`) with hop-by-hop HTTPS + `SSRFGuard` redirect checking (`<= 3` hops, `<= 256 KiB`), draft/prerelease filtering, and `brew upgrade --cask kith` notice generation, plus offline `ReleaseUpdateCheckerTests`.
+  - Added `scripts/package_dmg.sh` to build `arm64` Release `KithApp`/`KithDaemon`, embed SwiftPM resource bundles (`mlx-swift_Cmlx.bundle`/`default.metallib` & `KithServer_KithApp.bundle`) and conditional `Contents/Frameworks/libswiftCompatibilitySpan.dylib` for macOS 15 compatibility, apply inside-out Hardened Runtime signing (no App Sandbox), and package `Kith-<version>-arm64.dmg` (UDZO) + `SHA256SUMS.txt` (with `/dist/` ignored in `.gitignore`).
+- **Phase 9 (Step 43b, Step 43 Complete) — 5-Gate Release Bundle Verification & Release Readiness Regression**:
+  - Refined `scripts/package_dmg.sh` timestamp handling so `--timestamp` is enabled only for `Developer ID Application:` identities (or `KITH_CODESIGN_TIMESTAMP=1`), keeping ad-hoc and local self-signed identities 100% offline-safe (`--timestamp=none`).
+  - Added `scripts/verify_release_bundle.sh` enforcing all 5 automated release gates: DMG SHA-256 + `hdiutil verify` + read-only mount inspection (`Kith.app` & `/Applications` symlink), pure `arm64` `lipo` verification, `codesign --verify --deep --strict` + Hardened Runtime `runtime` flag checks, `plistlib` XML entitlements validation (`com.apple.security.app-sandbox == false`), and `Info.plist` / `default.metallib` (`> 1 MB`) / compiled `en`/`zh-Hans` `.lproj` / conditional `libswiftCompatibilitySpan.dylib` + rpath checks.
+  - Added `Tests/KithDaemonTests/ReleaseReadinessRegressionTests.swift` verifying zero-restart cold-start UDS hot-config unlock and full dual-character memory + owner card + tombstone -> AES-256-GCM migration export -> wipe -> read-only verify -> restore round-trip.
+- **Phase 9 (Step 44a) — Homebrew Tap Cask Template & Automated Dual-Channel Release Workflow**:
+  - Added `packaging/homebrew/kith.rb` standard Homebrew Cask template (`depends_on macos: ">= :sequoia"`, `depends_on arch: :arm64`, `uninstall quit`, `zap trash`, and unsigned first-launch `caveats`), validated with `/usr/bin/ruby -c`.
+  - Added `.github/workflows/release.yml` supporting `v*.*.*` tag releases and `workflow_dispatch` (`version` + `dry_run`) on Apple Silicon `xcode-27` runners: strict SemVer prerelease blocking, `ci_guard.sh` + `xcode_test_gate.sh`, `package_dmg.sh` + `verify_release_bundle.sh`, automated SHA-256 Cask rendering (`ruby -c`), artifact upload, idempotent `gh release` publishing, and graceful-skip Homebrew Tap synchronization via `GIT_ASKPASS`.
+- **Phase 9 (Step 44b, v1.0.0 Engineering Closeout) — Final Release Documentation & Changelog Archival**:
+  - Rewrote `README.md` into the complete v1.0.0 release edition covering all 7 layers, GitHub Releases `.dmg` + Homebrew Tap Cask dual-channel installation, unsigned macOS 3-step first launch, 3-tier Apple Silicon memory matrix aligned with `docs/BENCHMARKS.md`, on-demand download / zero-local-GPU (Cloud API / Open in Colab) guidance, source build/packaging gates, and full governance/documentation navigation.
+  - Archived all Phase 0–9 release history under `## [1.0.0] - 2026-12-31` in `CHANGELOG.md` (preserving an empty `## [Unreleased]` header for post-v1.0.0 work).
+  - Updated `docs/UPGRADING.md` to document shipped v1.0.0 `RollingSnapshotManager` / `EncryptedMigrationArchive` capabilities and added Section 6 covering v1.0.0 SemVer update notices (`ReleaseUpdateChecker`), Homebrew/DMG upgrade paths, and `verify_release_bundle.sh` verification.
 
 ### Changed
 - Upgraded project source-available license from `MITNC-1.0` to **`MIT + No Capture License (MITNC-1.1)`** (`LicenseRef-MITNC-1.1`) across `LICENSE`, all SPDX file headers, and governance documentation, and replaced literal synthetic test tokens with runtime-constructed strings to eliminate Secret Scanning false positives.

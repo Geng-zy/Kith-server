@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 0–8（Step 0 – Step 42）已全部完成并合入 main；准备起草 Phase 9（Step 43 – Step 44）Hardened Runtime 打包、Homebrew Tap Cask 自动化与 v1.0.0 发布规格书`
+- **当前阶段**：`v1.0.0（Phase 0–9，Step 0 – Step 44）全部工程实现、打包自检、发布流水线与文档已全部合入 main，就绪等待维护者触发 v1.0.0 Tag 正式发布`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

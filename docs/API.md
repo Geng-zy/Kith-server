@@ -210,6 +210,10 @@ Key retrieval entrypoints in `KithMemory`:
 - `ProcessMemorySnapshot` & `ProcessMemoryMetrics` (`Sources/KithCore/Diagnostics/ProcessMemoryMetrics.swift`): captures current-process Mach `TASK_VM_INFO` `phys_footprint` and `resident_size` alongside `HardwareMemoryTier`, numeric `osVersionString`, and CPU `architecture` with zero hostnames, hardware identifiers, or usernames.
 - `DiagnosticTextSanitizer`, `DiagnosticBundleInput`, `DiagnosticBundleReceipt`, & `DiagnosticBundleExporter` (`Sources/KithCore/Diagnostics/DiagnosticBundleExporter.swift`): exports zero-leakage `0600` `.zip` diagnostic archives via `ProcessGroupRunner` + `/usr/bin/ditto` (zero `/bin/sh -c`), enforcing `LogRedactor` + bare bot-token redaction, `<KITH_ROOT>`/`<HOME>`/`<USER>` path scrubbing, recursive JSONL chat-body stripping (`[REDACTED_CHAT_CONTENT]`), `PathGuard` + `Darwin.lstat(S_IFREG)` log-only filtering (rejecting `.sqlite*`, `secrets.enc`, and out-of-bounds files), pre-spawn output-path validation, and unconditional `defer` staging cleanup.
 
+### Lightweight Release Update Checker (`KithCore/Release`)
+
+- `SemanticVersion`, `ReleaseUpdateNotice`, `ReleaseUpdateStatus`, `ReleaseUpdateTransport`, `URLSessionReleaseUpdateTransport`, & `ReleaseUpdateChecker` (`Sources/KithCore/Release/ReleaseUpdateChecker.swift`): Sparkle-free GitHub Releases stable-version checker enforcing strict `MAJOR.MINOR.PATCH` parsing (ignoring `draft`, `prerelease`, and prerelease suffixes), hop-by-hop HTTPS + `SSRFGuard` redirect validation (`<= 3` hops, `<= 256 KiB` body cap, 10s timeout), HTTPS `html_url` validation, and non-intrusive `brew upgrade --cask kith` upgrade copy without auto-downloading or executing remote binaries.
+
 ### Tool Security Tiers (`ToolSecurityTier`)
 
 - `.l0ReadOnly` — Read-only queries (exposed to LLM, no confirmation).
