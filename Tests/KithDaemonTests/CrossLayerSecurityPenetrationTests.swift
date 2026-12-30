@@ -152,7 +152,7 @@ struct CrossLayerSecurityPenetrationTests {
         let zipSlipURL = paths.backupsDir.appendingPathComponent("zip-slip.kma")
         try buildCraftedZipSlipArchive(relativePath: "../../etc/pwned").write(to: zipSlipURL)
         do {
-            _ = try await EncryptedMigrationArchive.verifyArchive(at: zipSlipURL, encryption: .unencrypted)
+            _ = try EncryptedMigrationArchive.verifyArchive(at: zipSlipURL, encryption: .unencrypted)
             Issue.record("Expected Zip-Slip archive rejection on verifyArchive")
         } catch let error as KithDomainError {
             #expect(error.code == .securityPathTraversal || error.code == .invalidContractFormat)
