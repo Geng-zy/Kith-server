@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 7 / Step 35a 完成（5 槽位 HEVC with Alpha 透明小人播放器、占位动效与穿透/Option 拖拽/防丢隐身浮层通过），待推进 Step 35b`
+- **当前阶段**：`Phase 7 / Step 35 完成（Step 35a 透明小人播放器/浮层 + Step 35b 免下载 Vision+Metal 时序平滑抠图与 ManagedFFmpeg HEVC Alpha 封装全部通过），待推进 Step 36a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---

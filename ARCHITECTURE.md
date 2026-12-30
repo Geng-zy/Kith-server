@@ -213,3 +213,15 @@ flowchart LR
   - `ColdStartOnboardingViewModel` & `ColdStartOnboardingView` provide a top-level encrypted-archive restore shortcut, Step 1 instant desktop chat unlock (explicit three-state `SecretPatchState` hot-applied with `requiredRestart == false`), and Step 2 optional IM binding (`validateBotAndOwnerNotEqual` hard-blocking self-reply loops) + strictly on-demand single TCC permission prompts.
   - `KithDesktopAppController` & `KithDesktopRootView` assemble all Phase 6 modules under strict `KithContracts`/`KithCore`-only isolation and provide pure local-UDS bridges (`applyHotConfigOverUDS`, `queryActiveLeasesOverUDS`) plus a deterministic `makePreviewDemo()` fixture factory.
   - `KithAppEntry` runs as a native `@main struct KithAppEntry: App` pairing `WindowGroup(id: "main-workbench")` (driving `AppActivationCoordinator` `.regular` ↔ `.accessory`) with `MenuBarExtra(.window)` hosting the 6-item `MenuBarControlCardView`.
+
+---
+
+## 10. Transparent Desktop Avatar & On-Demand Multimodal Pipeline (`KithApp/Avatar`, `KithAI/Multimodal`)
+
+- **5-Slot HEVC-with-Alpha Transparent Desktop Avatar (`KithContracts`, `KithApp/Avatar`)**:
+  - `MultimodalContracts` defines pure `Sendable` screen-space geometry (`AvatarRect`, `AvatarDisplayBounds`, `AvatarOverlayGeometry`), stealth/lock policy (`AvatarVisibilityPolicy`), playback state (`AvatarPlaybackState`), and deterministic `AvatarOverlayGeometryPolicy` (18pt magnetic edge snapping, multi-display hot-unplug anti-loss clamping, full-screen/screen-sharing stealth, and audio-envelope speaking resolution).
+  - `AvatarAlphaPlayerView` pairs `AVQueuePlayer` + `AVPlayerLooper` + transparent `AVPlayerLayer` (`isOpaque = false`, `backgroundColor = .clear`) behind `AvatarRendererAdapter` (`AvatarRenderer`) with a zero-asset breathing luminous orb fallback (`AvatarPlaceholderOrbView`).
+  - `AvatarOverlayPanelController` drives a borderless `.nonactivatingPanel` click-through `NSPanel` (`ignoresMouseEvents == true` default, temporary Option `⌥` drag/scale unlock suppressed by `stayPutLocked`, `sharingType = .none` stealth, `isolated deinit` monitor cleanup, zero impact on `AppActivationCoordinator`).
+- **Zero-Download Vision + Metal Alpha Matting & HEVC Alpha Muxing (`KithAI/Multimodal`)**:
+  - `VisionAlphaMattingPipeline` runs native macOS `VNGenerateForegroundInstanceMaskRequest` (falling back to `VNGeneratePersonSegmentationRequest`) with per-pixel `AlphaMaskTemporalSmoother` EMA flicker suppression and `CIContext(mtlDevice:)` + `CIBlendWithMask` linear-mask compositing into true-alpha RGBA frames without downloading external weights.
+  - `AvatarMotionPromptTemplates` generates 5-slot seamless chroma-key loop prompts, and `AvatarHEVCAlphaTranscoder` validates character IDs/patterns/containment strictly within `<charactersDir>/<characterID>/avatars/*.mov` via `PathGuard` before invoking `ManagedFFmpeg` (`-protocol_whitelist file,pipe`, `hevc_videotoolbox -alpha_quality 0.75 -tag:v hvc1 -movflags +faststart`) and tightening output permissions to `0600`.
