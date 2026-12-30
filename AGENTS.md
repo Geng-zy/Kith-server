@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 8 / Step 42b 完成（Phase 8 全 3 大步 6 子步全部通过，10 项发布级 ci_guard.sh 全仓零违规），待终审后封版合入 main`
+- **当前阶段**：`Phase 0–8（Step 0 – Step 42）已全部完成并合入 main；准备起草 Phase 9（Step 43 – Step 44）Hardened Runtime 打包、Homebrew Tap Cask 自动化与 v1.0.0 发布规格书`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
