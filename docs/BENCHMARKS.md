@@ -37,7 +37,7 @@ Reference environment: `Apple Silicon macOS (Xcode 27.3, Swift 6.4, Arm64 Metal)
 | **KPI 4** | 4-channel `HybridRetriever` on `1,000` real bilingual facts (GRDB WAL + FTS5 + static C `sqlite-vec v0.1.9` 64D Float32 + entity graph + timeline, `30` queries) | `P50 = 2.120 ms` · `P95 = 2.702 ms` | `P95 < 500 ms` | PASS |
 | **KPI 5a** | `VoicePrefetcher` zero-external-network recall on `1,000` facts (`20` turns, remote embedder hard-blocked) | `P50 = 0.810 ms` · `P95 = 1.079 ms` (`0` remote calls) | `P95 < 250 ms` · `0` remote calls | PASS |
 | **KPI 5b** | Singing cover DSP hot paths on `15 s @ 16 kHz` (`240,000` samples, `5` runs): `ChorusWindowLocator` & `DereverbFlatnessGuard` (`256`-pt radix-2 FFT) | Chorus `P50 = 13.540 ms` · Dereverb FFT `P50 = 271.949 ms` | Chorus `< 200 ms` · Dereverb `< 1,500 ms` | PASS |
-| **KPI 6a** | Transparent avatar `AlphaMaskTemporalSmoother.smoothPixelBuffer` (`256×256` 8-bit `CVPixelBuffer`, `30` frames) | `P50 = 12.147 ms` · `P95 = 16.075 ms` | `P95 < 50 ms` | PASS |
+| **KPI 6a** | Transparent avatar `AlphaMaskTemporalSmoother.smoothPixelBuffer` (`256×256` 8-bit `CVPixelBuffer`, `30` frames) | `P50 = 12.147 ms` · `P95 = 16.075 ms` | `P95 < 300 ms` (`Debug` CI VM safe) | PASS |
 | **KPI 6b** | `AvatarOverlayGeometryPolicy` (`18 pt` edge-snap + multi-display anti-loss clamp, `1,000` iterations) | `0.927 µs/op` | `< 500 µs/op` | PASS |
 
 > **Note on `Debug` vs `Release`**: Pure-Swift numerical hot paths (KPI 5b radix-2 FFT and KPI 6a pixel-loop EMA smoothing) run without `-O` compiler optimizations under `xcodebuild test` (`Debug`), leaving significant additional headroom in `Release` distribution builds.

@@ -156,9 +156,18 @@ public enum SSRFGuard: Sendable {
             return false
         }
 
-        var v4 = in_addr()
-        if Darwin.inet_pton(AF_INET, cleaned, &v4) == 1 {
-            return isAllowedIPv4(UInt32(bigEndian: v4.s_addr))
+        if isCanonicalDecimalIPv4(cleaned) {
+            var v4 = in_addr()
+            if Darwin.inet_pton(AF_INET, cleaned, &v4) == 1 {
+                return isAllowedIPv4(UInt32(bigEndian: v4.s_addr))
+            }
+            return false
+        }
+
+        // Reject all non-canonical IPv4 notations (octal `0177.0.0.1`, integer `2130706433`,
+        // hex `0x7f000001`, short `127.1`) to eliminate inet_pton vs inet_aton parser differentials.
+        if parseNonCanonicalIPv4(cleaned) != nil {
+            return false
         }
 
         var v6 = in6_addr()
@@ -294,7 +303,36 @@ public enum SSRFGuard: Sendable {
         var v4 = in_addr()
         if Darwin.inet_pton(AF_INET, cleaned, &v4) == 1 { return true }
         var v6 = in6_addr()
-        return Darwin.inet_pton(AF_INET6, cleaned, &v6) == 1
+        if Darwin.inet_pton(AF_INET6, cleaned, &v6) == 1 { return true }
+        return parseNonCanonicalIPv4(cleaned) != nil
+    }
+
+    private static func isCanonicalDecimalIPv4(_ host: String) -> Bool {
+        let parts = host.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 4 else { return false }
+        for part in parts {
+            guard !part.isEmpty, part.count <= 3,
+                  part.allSatisfy(\.isASCII), part.allSatisfy(\.isNumber)
+            else { return false }
+            if part.count > 1, part.first == "0" { return false }
+            guard let val = Int(part), val >= 0, val <= 255 else { return false }
+        }
+        return true
+    }
+
+    /// Parses legacy/obfuscated IPv4 literals (octal `0177.0.0.1`, integer `2130706433`, hex `0x7f000001`,
+    /// short `127.1`) so SSRF checks block them deterministically before DNS resolution.
+    private static func parseNonCanonicalIPv4(_ host: String) -> UInt32? {
+        guard !host.isEmpty,
+              host.unicodeScalars.allSatisfy({ scalar in
+                  let v = scalar.value
+                  return (v >= 0x30 && v <= 0x39) || (v >= 0x61 && v <= 0x66) || (v >= 0x41 && v <= 0x46)
+                      || scalar == "x" || scalar == "X" || scalar == "."
+              })
+        else { return nil }
+        var addr = in_addr()
+        guard Darwin.inet_aton(host, &addr) == 1 else { return nil }
+        return UInt32(bigEndian: addr.s_addr)
     }
 
     private static func isSameOrigin(_ lhs: URL, _ rhs: URL) -> Bool {
