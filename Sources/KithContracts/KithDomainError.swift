@@ -17,6 +17,7 @@ public enum KithErrorCode: String, Sendable, Hashable, Codable {
     case daemonAlreadyRunning = "daemon.already_running"
     case daemonUnavailable = "daemon.unavailable"
     case subprocessFailed = "runtime.subprocess_failed"
+    case rateLimited = "runtime.rate_limited"
 }
 
 /// Dual-layer domain error supporting localized user summaries (.xcstrings key) and sanitized diagnostics.
