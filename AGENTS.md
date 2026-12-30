@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 0–7（Step 0 – Step 39）已全部完成并合入 main；准备起草 Phase 8（Step 40 – Step 42）脱敏诊断包、量化 Benchmark、恶劣环境压测与安全合规审计规格书`
+- **当前阶段**：`Phase 8 细化技术规格书（docs/specs/08-verification-benchmark-and-security.md）已起草，待审阅确认后启动 Step 40a`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
