@@ -6,7 +6,7 @@
 
 ## 1. 当前进度锚点
 
-- **当前阶段**：`Phase 9 细化技术规格书（docs/specs/09-packaging-and-v1-release.md）已起草，待审阅确认后启动 Step 43a`
+- **当前阶段**：`Phase 9 / Step 43a 完成（ReleaseUpdateChecker + Hardened Runtime package_dmg.sh 与真机打包验收通过），待审阅后启动 Step 43b`
 - **进度同步要求**：每完成一个正式施工步骤，须在同一 Commit 更新本锚点与相关文档。
 
 ---
